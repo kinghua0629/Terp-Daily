@@ -1,15 +1,15 @@
 ---
 type: source
 tags: [source, events, ical]
-updated: 2026-12-25
-sources: [raw/2026-11-02-feed-probe.md]
+updated: 2026-12-26
+sources: [raw/2026-11-02-feed-probe.md, raw/2026-12-26-beta-3-ideas-request.md]
 ---
 # TerpLink public events (terplink.umd.edu)
 
 Campus Labs Engage instance listing student-org and campus public events. Category: Events. Kind: `ical`.
 Replaces calendar.umd.edu, which has no feed → [[terplink-instead-of-calendar]].
 
-- Feed: `https://terplink.umd.edu/events.ics` (also `events.rss`, which embeds dates in HTML microformats — the ICS is cleaner).
+- Feed: `https://terplink.umd.edu/events.ics` (also `events.rss`, which embeds dates in HTML microformats — the ICS is cleaner). The RSS is only used for posters, see [[story-images]].
 - Folded lines, UTC `DTSTART/DTEND`, `UID` = event URL, `X-HOSTS`, multiple `CATEGORIES`.
 - DESCRIPTION ends with "Additional Information can be found at: <url>" — stripped by the parser.
 - Volume: hundreds of events over ~6 weeks. Parser keeps only events starting between 12 h ago and 60 days ahead (7 until 2026-12-25, which left one event over winter break instead of 45),

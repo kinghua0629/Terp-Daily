@@ -10,8 +10,8 @@ struct FetchResult: Sendable {
 struct FeedFetcher: Sendable {
     static let userAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) UMDEvents/1.0"
 
-    static func download(_ url: URL, limit: Int? = nil) async throws -> Data {
-        var request = URLRequest(url: url, timeoutInterval: 20)
+    static func download(_ url: URL, limit: Int? = nil, timeout: TimeInterval = 20) async throws -> Data {
+        var request = URLRequest(url: url, timeoutInterval: timeout)
         request.setValue(userAgent, forHTTPHeaderField: "User-Agent")
         guard let limit else {
             let (data, response) = try await URLSession.shared.data(for: request)
@@ -37,9 +37,18 @@ struct FeedFetcher: Sendable {
     }
 
     func fetch(_ source: FeedSource, trackedIDs: Set<String> = []) async throws -> [FetchedItem] {
+        async let posters = source.id == CampusFeeds.eventsID ? Self.posters() : []
         let data = try await Self.download(source.url, limit: source.byteLimit)
         let items = try parse(data, source: source, trackedIDs: trackedIDs)
-        return CampusFeeds.adjust(items, sourceID: source.id, trackedIDs: trackedIDs)
+        let adjusted = CampusFeeds.adjust(items, sourceID: source.id, trackedIDs: trackedIDs)
+        return FeedImage.addingPosters(to: adjusted, from: await posters)
+    }
+
+    /// Empty when the request fails: events matter more than their posters. The short timeout keeps
+    /// a slow answer from using up a background refresh.
+    private static func posters() async -> [FetchedItem] {
+        guard let data = try? await download(CampusFeeds.postersURL, timeout: 8) else { return [] }
+        return (try? RSSParser.parse(data, sourceID: CampusFeeds.eventsID)) ?? []
     }
 
     private func parse(_ data: Data, source: FeedSource, trackedIDs: Set<String>) throws -> [FetchedItem] {

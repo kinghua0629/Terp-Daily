@@ -24,21 +24,24 @@ final class CalendarAccess {
 
     func reload() {
         hasCalendarAccess = EKEventStore.authorizationStatus(for: .event) == .fullAccess
-        let classes = AppSettings.shared.classes
-        guard hasCalendarAccess || !classes.isEmpty else {
-            schedule = nil
-            return
-        }
-        let now = Date()
+        schedule = Self.schedule(from: store)
+    }
+
+    /// Also used by Siri, which runs without the app's views.
+    static func schedule(from store: EKEventStore = EKEventStore(), now: Date = .now) -> Schedule? {
+        let hasCalendarAccess = EKEventStore.authorizationStatus(for: .event) == .fullAccess
+        let settings = AppSettings.shared
+        let classes = settings.classes
+        guard hasCalendarAccess || !classes.isEmpty else { return nil }
         let window = now.addingTimeInterval(-86400)..<now.addingTimeInterval(EventPlanning.horizon + 86400)
         var blocks = Schedule.classBlocks(classes, in: window)
-        blocks += FinalExam.all(for: classes).filter { window.contains($0.start) }
-            .map { Schedule.Block(start: $0.start, end: $0.end, title: $0.title, url: nil) }
+        blocks += FinalExam.all(for: classes, corrections: settings.examCorrections).filter { window.contains($0.start) }
+            .map { Schedule.Block(start: $0.start, end: $0.end, title: $0.title, url: nil, place: $0.place, kind: .exam) }
         if hasCalendarAccess {
             let query = store.predicateForEvents(withStart: window.lowerBound, end: window.upperBound, calendars: nil)
-            blocks += store.events(matching: query).compactMap(Self.block)
+            blocks += store.events(matching: query).compactMap(block)
         }
-        schedule = Schedule(window: window, blocks: blocks)
+        return Schedule(window: window, blocks: blocks)
     }
 
     /// Holidays, birthdays and deadlines are all-day entries. They don't occupy the day.

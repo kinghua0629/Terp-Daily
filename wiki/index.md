@@ -7,7 +7,7 @@ Format: `[[page]]` — one-line summary.
 - [[overview]] — what the app is, constraints, how it works, current status
 - [[gotchas]] — bugs hit, simulator limitations, lessons learned
 - [[improvement-backlog]] — fixed and open bugs, plus feature ideas, from the 2026-12-25 review
-- [[beta-3-ideas]] — activities between classes, schedule corrections and widget options after Beta 2
+- [[beta-3-ideas]] — activities between classes, schedule corrections and widget options after Beta 2; all built
 
 ## Sources (entities)
 - [[maryland-today]] — official news; HTML scrape (no RSS), dates from article pages
@@ -20,8 +20,9 @@ Format: `[[page]]` — one-line summary.
 - [[umd-engineering]] — Clark School; HTML scrape, truncated titles and date-prefixed cards
 
 ## Components
+- [[today]] — what's next, and events that fit before it
 - [[event-planning]] — bookmarks, reminders, schedule matching, calendar drafts and widgets
-- [[class-schedule]] — section lookup on umd.io, term dates, busy time, final exams
+- [[class-schedule]] — section lookup on umd.io, term dates, busy time, changes, final exams and corrections
 - [[registration-deadlines]] — add, drop and refund dates with reminders
 - [[siri]] — App Intents, spoken phrases, what Siri can answer
 - [[campus-map]] — building data, codes, matching event locations and classes
@@ -75,3 +76,4 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-26-siri-exams-request.md` — Siri and final exam reminder requests, with the exam rules
 - `raw/2026-12-26-next-ideas-probe.md` — request for further ideas, with Spring 2027 registration dates
 - `raw/2026-12-26-registration-deadlines-request.md` — deadline reminder request, with the Spring 2027 dates
+- `raw/2026-12-26-beta-3-ideas-request.md` — request to build the Beta 3 ideas, with poster and section probes

@@ -34,7 +34,8 @@ enum WidgetPublisher {
                 location: article.location, freeFood: article.hasFreeFood,
                 allDay: article.isAllDay ? true : nil)
         }.sorted { ($0.start, $0.story.id) < ($1.start, $1.story.id) }.prefix(150)  // one timeline entry each
-        let news = visible.first { $0.category == .news }.map { CampusSnapshot.Story(id: $0.id, title: $0.listTitle) }
-        return CampusSnapshot(events: Array(events), news: news)
+        let news = visible.lazy.filter { $0.category == .news }.prefix(3)
+            .map { CampusSnapshot.Story(id: $0.id, title: $0.listTitle) }
+        return CampusSnapshot(events: Array(events), news: news.first, moreNews: Array(news.dropFirst()))
     }
 }

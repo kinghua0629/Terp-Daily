@@ -6,25 +6,59 @@ struct FinalExam: Identifiable, Equatable, Sendable {
     let course: String
     let start: Date
     let end: Date
+    /// Only when the user entered it.
+    var place: String?
+    /// The user set the time, so it no longer comes from the timetable.
+    var hasOwnTime = false
 
     var title: String { String(localized: "\(course) final exam") }
 
     func overlaps(_ other: FinalExam) -> Bool { id != other.id && start < other.end && other.start < end }
 
-    /// Exams the Registrar's timetable gives for these classes, earliest first.
-    static func all(for sections: [ClassSection]) -> [FinalExam] {
-        sections.compactMap(FinalExam.init).sorted { ($0.start, $0.id) < ($1.start, $1.id) }
+    /// Exams the Registrar's timetable gives for these classes, with the user's corrections by section ID, earliest first.
+    static func all(for sections: [ClassSection], corrections: [String: ExamCorrection] = [:]) -> [FinalExam] {
+        sections.compactMap { FinalExam($0, correction: corrections[$0.id]) }.sorted { ($0.start, $0.id) < ($1.start, $1.id) }
     }
 
     /// Nil when the timetable doesn't settle it. A missing time is better than a wrong one.
-    init?(_ section: ClassSection) {
-        guard let slot = ExamTimetable.all[section.term]?.slot(for: section),
-            let start = slot.date(at: slot.start), let end = slot.date(at: slot.end)
-        else { return nil }
+    init?(_ section: ClassSection, correction: ExamCorrection? = nil) {
+        guard correction?.noFinal != true, let times = correction?.times ?? Self.estimate(section) else { return nil }
         id = "\(section.term)|\(section.course)"
         course = section.course
-        self.start = start
-        self.end = end
+        start = times.lowerBound
+        end = times.upperBound
+        hasOwnTime = correction?.times != nil
+        if let room = correction?.room, !room.isEmpty { place = room }
+    }
+
+    private static func estimate(_ section: ClassSection) -> Range<Date>? {
+        guard let slot = ExamTimetable.all[section.term]?.slot(for: section),
+            let start = slot.date(at: slot.start), let end = slot.date(at: slot.end), end > start
+        else { return nil }
+        return start..<end
+    }
+}
+
+/// What the user knows better than the timetable. Stored per section, so picking another section starts over.
+struct ExamCorrection: Codable, Equatable, Sendable {
+    var noFinal = false
+    /// Nil keeps the time from the timetable.
+    var start: Date?
+    var minutes = 120
+    var room = ""
+
+    /// "irb0324" → "IRB 0324", the form the campus map knows. Chinese keyboards drop the space.
+    static func tidyRoom(_ text: String) -> String {
+        let text = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let match = text.uppercased().wholeMatch(of: #/([A-Z]{3})[\s-]*([A-Z]?\d{3,4}[A-Z]?)/#) else { return text }
+        return "\(match.1) \(match.2)"
+    }
+
+    var isEmpty: Bool { !noFinal && start == nil && room.isEmpty }
+
+    var times: Range<Date>? {
+        guard let start, minutes > 0 else { return nil }
+        return start..<start.addingTimeInterval(Double(minutes) * 60)
     }
 }
 

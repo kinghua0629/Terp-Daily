@@ -1,8 +1,8 @@
 ---
 type: component
 tags: [images, ui, fetching]
-updated: 2026-12-25
-sources: [raw/2026-12-25-feed-images.md, raw/2026-12-25-images-map-request.md]
+updated: 2026-12-26
+sources: [raw/2026-12-25-feed-images.md, raw/2026-12-25-images-map-request.md, raw/2026-12-26-beta-3-ideas-request.md]
 ---
 # Story images
 
@@ -11,4 +11,4 @@ sources: [raw/2026-12-25-feed-images.md, raw/2026-12-25-images-map-request.md]
 - **Size**: publishers send up to 2 MB for a small square, so `ImageLoader` shrinks photos while decoding. Downloads stay in a 150 MB disk cache that iOS can clear.
 - **Missing photos** take no space and are tried again after the next refresh. Low Data Mode skips downloads.
 - Photos are hidden from VoiceOver: feeds rarely describe them and the title says what the story is.
-- TerpLink events have no photos. `FeedImage.addingPosters` could match them from TerpLink's RSS but isn't used.
+- **Event posters** come from TerpLink's RSS, fetched next to its calendar and matched by event number (`FeedImage.addingPosters`). Only the picture is used; the calendar decides everything else. If that request fails or takes over 8 seconds, events arrive without posters and stored ones are kept. 21 of 53 events had one on 2026-12-26.

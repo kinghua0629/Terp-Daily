@@ -6,7 +6,7 @@ sources: [raw/2026-12-26-feature-ideas-probe.md, raw/2026-12-26-siri-exams-reque
 ---
 # Ideas after Beta 2
 
-Proposals from reviewing `60700af`. None are implemented or scheduled.
+Proposals from reviewing `60700af`. **All of them were built on 2026-12-26**, after the Beta 3 release. The text below is the original proposal; how it works now is in [[today]], [[class-schedule]] (changes and exam corrections), [[event-planning]] (widget) and [[story-images]] (posters).
 
 ## What can I do before my next class?
 

@@ -4,6 +4,9 @@ import Foundation
 enum CampusFeeds {
     static let alertsID = "umd-alerts"
     static let gamesID = "umterps-games"
+    static let eventsID = "terplink-events"
+    /// The same events as the calendar, with posters. Dates there are harder to read, so only the pictures are used.
+    static let postersURL = URL(string: "https://terplink.umd.edu/events.rss")!
 
     static func adjust(_ items: [FetchedItem], sourceID: String, now: Date = .now, trackedIDs: Set<String> = []) -> [FetchedItem] {
         switch sourceID {

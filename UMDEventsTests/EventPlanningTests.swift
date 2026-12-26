@@ -196,4 +196,44 @@ struct EventPlanningTests {
         #expect(reloaded.count == 4)
         #expect(reloaded.allSatisfy { $0.isSaved })
     }
+
+    @Test func widgetCanShowFoodOrHeadlinesOnly() throws {
+        func event(_ title: String, _ hours: Double, food: Bool) -> CampusSnapshot.Event {
+            .init(story: .init(id: "a|\(title)", title: title), start: now.addingTimeInterval(hours * 3600), location: nil, freeFood: food)
+        }
+        let story = CampusSnapshot.Story(id: "n|1", title: "News")
+        let snapshot = CampusSnapshot(events: [event("Talk", 1, food: false), event("Pizza", 2, food: true)], news: story,
+                                      moreNews: [.init(id: "n|2", title: "More")])
+        #expect(snapshot.next(at: now)?.story.title == "Talk")
+        #expect(snapshot.next(at: now, freeFoodOnly: true)?.story.title == "Pizza")
+        #expect(snapshot.next(at: now.addingTimeInterval(7200), freeFoodOnly: true) == nil)
+        #expect(snapshot.changes(from: now).count == 3 && snapshot.changes(from: now, freeFoodOnly: true).count == 2)
+        #expect(snapshot.headlines.map(\.title) == ["News", "More"])
+        // Written by the previous version
+        let old = try JSONDecoder().decode(CampusSnapshot.self, from: Data(#"{"events":[],"news":{"id":"n|1","title":"News"}}"#.utf8))
+        #expect(old.headlines == [story] && !old.isEmpty)
+        #expect(CampusSnapshot(events: [], news: nil).isEmpty)
+    }
+
+    @Test func postersOnlyAddPictures() throws {
+        let rss = """
+            <rss version="2.0"><channel>
+            <item><title>Other title</title><guid>https://terplink.umd.edu/event/123</guid><link>https://terplink.umd.edu/event/123</link>
+            <enclosure url="https://se-images.campuslabs.com/clink/images/a.png?preset=med-w" length="1" type="image/jpeg" /></item>
+            <item><title>Not in the calendar</title><link>https://terplink.umd.edu/event/9</link>
+            <enclosure url="https://se-images.campuslabs.com/clink/images/b.png" length="1" type="image/jpeg" /></item>
+            </channel></rss>
+            """
+        let stories = try RSSParser.parse(Data(rss.utf8), sourceID: CampusFeeds.eventsID)
+        let events = [
+            FetchedItem(sourceID: CampusFeeds.eventsID, guid: "https://terplink.umd.edu/event/123", title: "Talk", summary: "", eventStart: now),
+            FetchedItem(sourceID: CampusFeeds.eventsID, guid: "https://terplink.umd.edu/event/1234", title: "Game", summary: "", eventStart: now),
+        ]
+        let result = FeedImage.addingPosters(to: events, from: stories)
+        #expect(result.map(\.title) == ["Talk", "Game"] && result.map(\.eventStart) == [now, now])
+        #expect(result[0].imageURL?.absoluteString == "https://se-images.campuslabs.com/clink/images/a.png?preset=med-w")
+        #expect(result[1].imageURL == nil)
+        #expect(FeedImage.addingPosters(to: events, from: []) == events)
+        #expect(CampusFeeds.eventsID == "terplink-events")  // Part of every stored event's ID
+    }
 }

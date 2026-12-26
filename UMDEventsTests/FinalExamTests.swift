@@ -104,4 +104,51 @@ struct FinalExamTests {
         #expect(answer.text.contains("CMSC132"))
         #expect(CampusAnswers.finalExams([section("CMSC132", [2], 11, term: "202708")], now: now).rows.isEmpty)
     }
+
+    @Test @MainActor func correctionsReplaceTheTimetable() throws {
+        let classes = [section("CMSC132", [2], 11), section("CMSC250", [2], 9), section("HIST200", [5], 18)]
+        let own = try #require(FinalExam(classes[1])).start.addingTimeInterval(86_400)
+        let corrections = [
+            classes[0].id: ExamCorrection(room: "IRB 0324"),
+            classes[1].id: ExamCorrection(start: own, minutes: 90),
+            classes[2].id: ExamCorrection(noFinal: true),
+        ]
+        let exams = FinalExam.all(for: classes, corrections: corrections)
+        #expect(exams.map(\.course) == ["CMSC132", "CMSC250"])
+        #expect(exams[0].place == "IRB 0324" && !exams[0].hasOwnTime && exams[0].start == FinalExam(classes[0])?.start)
+        #expect(exams[1].start == own && exams[1].end == own.addingTimeInterval(5400) && exams[1].hasOwnTime)
+        // A time can also be entered where the timetable has none.
+        #expect(FinalExam(classes[2], correction: ExamCorrection(start: own))?.start == own)
+
+        let requests = EventReminders.requests(for: [], lead: 0, exams: exams, examLead: 86_400, now: now)
+        #expect(requests.count == 4)
+        #expect(requests[0].content.body.contains("IRB 0324"))
+        let answer = CampusAnswers.finalExams(classes, corrections: corrections, now: now)
+        #expect(answer.text.contains("Brendan Iribe Center 0324"))
+        #expect(answer.rows.map(\.title) == ["CMSC132", "CMSC250"])
+    }
+
+    @Test func roomsMatchTheMap() {
+        for text in ["IRB0324", " irb 0324 ", "IRB-0324"] { #expect(ExamCorrection.tidyRoom(text) == "IRB 0324") }
+        #expect(ExamCorrection.tidyRoom("Cole Field House") == "Cole Field House")
+        #expect(ExamCorrection.tidyRoom(" ") == "")
+    }
+
+    @Test @MainActor func correctionsAreKeptPerSection() throws {
+        let name = "FinalExamTests.corrections"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defaults.removePersistentDomain(forName: name)
+        defer { defaults.removePersistentDomain(forName: name) }
+        let settings = AppSettings(defaults: defaults)
+        var moved = section("CMSC132", [2], 11)
+        settings.addClass(moved)
+        settings.examCorrections[moved.id] = ExamCorrection(room: "IRB 0324")
+        // A new time for the same section keeps it, another section starts over.
+        moved.meetings[0].start += 60
+        settings.addClass(moved)
+        #expect(AppSettings(defaults: defaults).examCorrections[moved.id]?.room == "IRB 0324")
+        moved.number = "0201"
+        settings.addClass(moved)
+        #expect(AppSettings(defaults: defaults).examCorrections.isEmpty)
+    }
 }

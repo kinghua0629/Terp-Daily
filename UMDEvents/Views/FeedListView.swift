@@ -45,8 +45,18 @@ struct FeedListView: View {
         }
     }
 
+    /// Only on All, and only while nothing narrows the list.
+    private var today: TodayPlan? {
+        guard category == nil, !globalSearch, searchText.isEmpty, !filters.isActive else { return nil }
+        let wantsEvents = settings.interests.contains(.events)
+        let events = articles.filter { $0.isSaved || (wantsEvents && settings.isEnabled(id: $0.sourceID)) }
+        let plan = TodayPlan(articles: events, schedule: calendar.schedule, now: now)
+        return plan.isEmpty ? nil : plan
+    }
+
     var body: some View {
-        let visible = visibleArticles
+        let today = today
+        let visible = today.map { plan in visibleArticles.filter { !plan.lists($0) } } ?? visibleArticles
         // The first story gets a large picture, like a front page. Search results stay compact.
         let leadID = globalSearch || !searchText.isEmpty ? nil : visible.first?.id
         List {
@@ -55,6 +65,7 @@ struct FeedListView: View {
             } else if !Summarizer.isAvailable {
                 Section { AIStatusBanner(status: Summarizer.status) }
             }
+            if let today { TodaySection(plan: today, now: now) }
             ForEach(visible) { article in
                 NavigationLink(value: article.id) {
                     ArticleRow(article: article, isLead: article.id == leadID)
@@ -118,7 +129,7 @@ struct FeedListView: View {
         }
         .overlay {
             Group {
-                if visible.isEmpty {
+                if visible.isEmpty && today == nil {
                     if environment.isRefreshing && articles.isEmpty {
                         ProgressView("Loading…")
                     } else if !searchText.isEmpty || filters.isActive {

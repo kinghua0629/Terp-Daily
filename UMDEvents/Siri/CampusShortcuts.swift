@@ -36,6 +36,13 @@ struct CampusShortcuts: AppShortcutsProvider {
             ],
             shortTitle: "Next Class", systemImageName: "backpack")
         AppShortcut(
+            intent: BeforeNextClassIntent(),
+            phrases: [
+                "What can I do before my next class in \(.applicationName)",
+                "What fits my schedule today in \(.applicationName)",
+            ],
+            shortTitle: "Before Next Class", systemImageName: "calendar.badge.checkmark")
+        AppShortcut(
             intent: FinalExamsIntent(),
             phrases: [
                 "When are my finals in \(.applicationName)",
