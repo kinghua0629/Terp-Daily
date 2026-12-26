@@ -80,3 +80,12 @@ Probed final exams, deadlines, TerpLink posters, menus, buses and library hours.
 
 ## [2026-12-26] change | Siri and final exam reminders
 Added six App Intents with English and Chinese phrases, and exam times for saved classes with overlap warnings and reminders. 13 new tests. Checked in the simulator: two actions run from Shortcuts, a building opened on the map, the exam list in Chinese, and an exam reminder delivered. Speaking to Siri still needs a device. See [[siri]], [[class-schedule]].
+
+## [2026-12-26] query | What to build after Beta 2
+Reviewed the schedule, filters, Siri actions and widget snapshot. Proposed recommendations between classes and compared four independent additions in [[beta-3-ideas]].
+
+## [2026-12-26] query | What to add after beta 2
+Confirmed that the Spring 2027 registration dates are posted, so deadlines with reminders come first. Menus are still unreachable. See [[improvement-backlog]].
+
+## [2026-12-26] change | Registration deadline reminders
+Added the Spring 2027 add, drop, refund and withdrawal dates with a page in More and reminders the user can choose per deadline. 6 new tests. Checked in the simulator in Chinese: the list, the number of scheduled reminders, switching one off, and opening the list from a sample notification. A real deadline reminder firing at 9 a.m. wasn't seen. See [[registration-deadlines]].

@@ -13,6 +13,8 @@ final class AppSettings {
         static let known = "knownSourceIDs"
         static let reminder = "eventReminderLead"
         static let examReminder = "examReminderLead"
+        static let deadlineReminder = "deadlineReminderLead"
+        static let deadlineChoices = "deadlineChoices"
         static let changes = "notifySavedChanges"
         static let alerts = "notifySafetyAlerts"
         static let classes = "classSections"
@@ -54,6 +56,25 @@ final class AppSettings {
         didSet { defaults.set(examReminderLead, forKey: Keys.examReminder) }
     }
 
+    /// Seconds before a registration deadline; 0 turns reminders off. Nil until the user picks.
+    var deadlineReminderLead: TimeInterval? {
+        didSet { defaults.set(deadlineReminderLead, forKey: Keys.deadlineReminder) }
+    }
+
+    /// Until the user picks, only people who added classes for a term with deadlines are reminded.
+    var deadlineLead: TimeInterval {
+        if let deadlineReminderLead { return deadlineReminderLead }
+        let terms = Set(RegistrationDeadline.all.map(\.term))
+        return classes.contains { terms.contains($0.term) } ? ReminderDays.day.rawValue : 0
+    }
+
+    /// Deadline kinds the user switched on or off.
+    var deadlineChoices: [String: Bool] {
+        didSet { defaults.set(deadlineChoices, forKey: Keys.deadlineChoices) }
+    }
+
+    func reminds(_ kind: RegistrationDeadline.Kind) -> Bool { deadlineChoices[kind.key] ?? kind.remindsByDefault }
+
     /// Notify when a bookmarked event is moved or cancelled.
     var notifySavedChanges: Bool {
         didSet { defaults.set(notifySavedChanges, forKey: Keys.changes) }
@@ -87,7 +108,10 @@ final class AppSettings {
         refreshInterval = interval > 0 ? interval : 3600
         eventReminderLead = defaults.object(forKey: Keys.reminder) == nil ? 1800 : defaults.double(forKey: Keys.reminder)
         examReminderLead = defaults.object(forKey: Keys.examReminder) == nil
-            ? ExamReminderLead.day.rawValue : defaults.double(forKey: Keys.examReminder)
+            ? ReminderDays.day.rawValue : defaults.double(forKey: Keys.examReminder)
+        deadlineReminderLead = defaults.object(forKey: Keys.deadlineReminder) == nil
+            ? nil : defaults.double(forKey: Keys.deadlineReminder)
+        deadlineChoices = defaults.dictionary(forKey: Keys.deadlineChoices) as? [String: Bool] ?? [:]
         notifySavedChanges = defaults.object(forKey: Keys.changes) == nil || defaults.bool(forKey: Keys.changes)
         notifySafetyAlerts = defaults.object(forKey: Keys.alerts) == nil || defaults.bool(forKey: Keys.alerts)
         classes = defaults.data(forKey: Keys.classes)

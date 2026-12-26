@@ -2,7 +2,7 @@
 type: synthesis
 tags: [backlog, bugs, ideas]
 updated: 2026-12-26
-sources: [raw/2026-12-25-event-planning.md, raw/2026-12-25-bug-fix-request.md, raw/2026-12-26-feature-ideas-probe.md]
+sources: [raw/2026-12-25-event-planning.md, raw/2026-12-25-bug-fix-request.md, raw/2026-12-26-feature-ideas-probe.md, raw/2026-12-26-next-ideas-probe.md]
 ---
 # Improvement backlog
 
@@ -23,6 +23,7 @@ Requested in `raw/2026-12-25-bug-fix-request.md`. Each has a test in `UMDEventsT
 - `http://` custom feeds are accepted, but there is no App Transport Security exception, so they fail.
 
 ## Added on 2026-12-26
+- [[registration-deadlines]] for Spring 2027.
 - [[siri]], and final exam times with reminders ([[class-schedule]]).
 
 ## Added on 2026-12-25
@@ -31,12 +32,13 @@ Requested in `raw/2026-12-25-bug-fix-request.md`. Each has a test in `UMDEventsT
 - 60-day event window ([[terplink-events]]), saved-event reminders and change alerts ([[event-planning]]).
 
 ## Ideas, in suggested order
+For a follow-up focused on daily use after Siri and exams shipped, see [[beta-3-ideas]].
+
 Reviewed on 2026-12-26 with data probes (`raw/2026-12-26-feature-ideas-probe.md`).
-1. Registration deadlines (schedule adjustment, last day to drop) as events with reminders, from the Registrar.
-2. TerpLink posters: 17 of 52 events have one. `FeedImage.addingPosters` already matches them but isn't called ([[story-images]]).
-3. Reading the stored `content` in the app, translating it, and translating list titles in one go.
-4. A daily AI brief ([[summarizer]]). Needs a real device to test.
-5. Smaller: away games as an option, summer terms, today's library hours on the [[campus-map]], course GPA from PlanetTerp, stories in Spotlight, a Control Center button.
+1. TerpLink posters: 17 of 52 events have one. `FeedImage.addingPosters` already matches them but isn't called ([[story-images]]).
+2. Reading the stored `content` in the app, translating it, and translating list titles in one go.
+3. A daily AI brief ([[summarizer]]). Needs a real device to test.
+4. Smaller: away games as an option, summer terms, today's library hours on the [[campus-map]], course GPA from PlanetTerp, stories in Spotlight, a Control Center button, a next-class widget.
 
 ## Blocked
 - Dining hall menus: the menu site didn't respond to the probe. Try again on another network and during the semester.

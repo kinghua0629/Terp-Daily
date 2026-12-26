@@ -17,6 +17,8 @@ final class AppEnvironment {
     var pendingArticleID: String?
     /// Building Siri was asked to show on the campus map.
     var pendingBuildingID: String?
+    /// A deadline reminder was tapped.
+    var pendingDeadlines = false
 
     private init() {
         do {
@@ -65,7 +67,8 @@ final class AppEnvironment {
         let settings = AppSettings.shared
         await EventReminders.sync(
             container: container, lead: settings.eventReminderLead,
-            exams: FinalExam.all(for: settings.classes), examLead: settings.examReminderLead)
+            exams: FinalExam.all(for: settings.classes), examLead: settings.examReminderLead,
+            deadlines: RegistrationDeadline.all.filter { settings.reminds($0.kind) }, deadlineLead: settings.deadlineLead)
     }
 
     /// On-demand summary for the article currently on screen.

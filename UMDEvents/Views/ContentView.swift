@@ -110,13 +110,22 @@ struct ContentView: View {
         }
         .onChange(of: environment.pendingBuildingID, initial: true) { _, id in
             guard let id else { return }
-            showSettings = false
-            var path = NavigationPath()
-            path.append(CampusMapRoute(buildingID: id))
-            selection = .more
-            paths[.more] = path
+            openInMore(CampusMapRoute(buildingID: id))
             environment.pendingBuildingID = nil
         }
+        .onChange(of: environment.pendingDeadlines, initial: true) { _, pending in
+            guard pending else { return }
+            openInMore(RegistrationDeadlinesRoute())
+            environment.pendingDeadlines = false
+        }
+    }
+
+    private func openInMore(_ route: some Hashable) {
+        showSettings = false
+        var path = NavigationPath()
+        path.append(route)
+        selection = .more
+        paths[.more] = path
     }
 
     private func feed(_ tab: AppTab) -> some View {
@@ -138,10 +147,14 @@ struct ContentView: View {
                     }
                 }
                 NavigationLink(value: CampusMapRoute()) { Label("Campus Map", systemImage: "map") }
+                NavigationLink(value: RegistrationDeadlinesRoute()) {
+                    Label("Registration Deadlines", systemImage: "calendar.badge.clock")
+                }
             }
             .navigationTitle("More")
             .toolbar { settingsButton }
             .navigationDestination(for: FeedCategory.self) { list(.category($0)) }
+            .navigationDestination(for: RegistrationDeadlinesRoute.self) { _ in RegistrationDeadlinesView() }
             .navigationDestination(for: CampusMapRoute.self) { CampusMapView(route: $0).id($0) }
             .navigationDestination(for: String.self) { id in
                 ArticleDetailView(articleID: id)

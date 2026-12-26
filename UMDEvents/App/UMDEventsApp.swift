@@ -43,7 +43,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
 
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 didReceive response: UNNotificationResponse) async {
-        guard let id = response.notification.request.content.userInfo[Notifier.articleIDKey] as? String else { return }
+        let info = response.notification.request.content.userInfo
+        if info[Notifier.deadlinesKey] != nil {
+            await MainActor.run { AppEnvironment.shared.pendingDeadlines = true }
+        }
+        guard let id = info[Notifier.articleIDKey] as? String else { return }
         await MainActor.run { AppEnvironment.shared.pendingArticleID = id }
     }
 }

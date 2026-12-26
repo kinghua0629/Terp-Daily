@@ -139,7 +139,8 @@ struct ExamTimetable: Sendable {
         evening: [2: "2027-05-17", 3: "2027-05-18", 4: "2027-05-19", 6: "2027-05-14"])
 }
 
-enum ExamReminderLead: TimeInterval, CaseIterable, Identifiable {
+/// How early to remind about exams and registration deadlines.
+enum ReminderDays: TimeInterval, CaseIterable, Identifiable {
     case off = 0
     case day = 86_400
     case threeDays = 259_200

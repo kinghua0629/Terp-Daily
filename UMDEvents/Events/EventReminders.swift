@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 import UserNotifications
 
-/// Local notifications before bookmarked events and final exams start. `sync` rebuilds the whole set from the store, so
+/// Local notifications before bookmarked events, final exams and registration deadlines. `sync` rebuilds the whole set from the store, so
 /// saving, unsaving, rescheduling and cancelling all go through the same path.
 @MainActor
 enum EventReminders {
@@ -10,14 +10,18 @@ enum EventReminders {
     /// iOS keeps at most 64 pending notifications per app. The rest are added as earlier ones fire.
     static let limit = 60
 
-    static func sync(container: ModelContainer, lead: TimeInterval, exams: [FinalExam], examLead: TimeInterval) async {
+    static func sync(
+        container: ModelContainer, lead: TimeInterval, exams: [FinalExam], examLead: TimeInterval,
+        deadlines: [RegistrationDeadline], deadlineLead: TimeInterval
+    ) async {
         let center = UNUserNotificationCenter.current()
         let pending = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
         // No suspension from here on, so overlapping syncs can't restore a reminder that was just removed.
         // A fresh context sees what the background writer committed.
         let descriptor = FetchDescriptor<Article>(predicate: #Predicate { $0.isSaved && $0.eventStart != nil })
         guard let saved = try? ModelContext(container).fetch(descriptor) else { return }
-        let wanted = requests(for: saved, lead: lead, exams: exams, examLead: examLead)
+        let wanted = requests(
+            for: saved, lead: lead, exams: exams, examLead: examLead, deadlines: deadlines, deadlineLead: deadlineLead)
         center.removePendingNotificationRequests(
             withIdentifiers: Array(Set(pending).subtracting(wanted.map(\.identifier))))
         wanted.forEach(add)
@@ -31,7 +35,8 @@ enum EventReminders {
     }
 
     static func requests(
-        for events: [Article], lead: TimeInterval, exams: [FinalExam] = [], examLead: TimeInterval = 0, now: Date = .now
+        for events: [Article], lead: TimeInterval, exams: [FinalExam] = [], examLead: TimeInterval = 0,
+        deadlines: [RegistrationDeadline] = [], deadlineLead: TimeInterval = 0, now: Date = .now
     ) -> [UNNotificationRequest] {
         let saved = events.compactMap { event in fireDate(for: event, lead: lead, now: now).map { date in
             let content = UNMutableNotificationContent()
@@ -41,7 +46,7 @@ enum EventReminders {
             content.userInfo = [Notifier.articleIDKey: event.id]
             return request(prefix + event.id, content, at: date)
         } }
-        return (saved + requests(for: exams, lead: examLead, now: now))
+        return (saved + requests(for: exams, lead: examLead, now: now) + requests(for: deadlines, lead: deadlineLead, now: now))
             .sorted { ($0.date, $0.request.identifier) < ($1.date, $1.request.identifier) }
             .prefix(limit)
             .map(\.request)
@@ -60,6 +65,28 @@ enum EventReminders {
                 content.body = String(localized: "\(time). Check Testudo for the room and any changes.")
                 content.threadIdentifier = "umd-exams"
                 return request("\(prefix)exam|\(exam.id)|\(Int(before))", content, at: date)
+            }
+        }
+    }
+
+    /// One at 9 a.m. on the chosen day and one on the last day. Deadlines on the same day share a notification.
+    private static func requests(
+        for deadlines: [RegistrationDeadline], lead: TimeInterval, now: Date
+    ) -> [(date: Date, request: UNNotificationRequest)] {
+        guard lead > 0 else { return [] }
+        return Dictionary(grouping: deadlines, by: \.day).values.flatMap { group in
+            [Int(lead / 86_400), 0].compactMap { days in
+                let last = group[0].date(hour: 9)
+                guard let date = AcademicTerm.campusCalendar.date(byAdding: .day, value: -days, to: last), date > now
+                else { return nil }
+                let content = UNMutableNotificationContent()
+                let day = last.formatted(.dateTime.weekday(.wide).month().day().onCampus)
+                content.title = days == 0
+                    ? String(localized: "Registration deadline today") : String(localized: "Registration deadline: \(day)")
+                content.body = group.map(\.kind.title).joined(separator: "\n")
+                content.threadIdentifier = "umd-deadlines"
+                content.userInfo = [Notifier.deadlinesKey: true]
+                return request("\(prefix)deadline|\(group[0].day)|\(days)", content, at: date)
             }
         }
     }
