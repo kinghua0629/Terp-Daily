@@ -1,23 +1,46 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
-struct AgendaEntry: TimelineEntry {
-    let date: Date
-    let event: CampusSnapshot.Event?
-    let news: CampusSnapshot.Story?
+enum AgendaContent: String, AppEnum {
+    case event, freeFood, news
+
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Widget Content"
+    static let caseDisplayRepresentations: [AgendaContent: DisplayRepresentation] = [
+        .event: "Next Event", .freeFood: "Free Food", .news: "Campus News",
+    ]
 }
 
-struct AgendaProvider: TimelineProvider {
+/// Shown by "Edit Widget". Widgets added before this existed keep the next event.
+struct AgendaIntent: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "Widget Content"
+    static let description = IntentDescription("Choose what the widget shows.")
+
+    @Parameter(title: "Show", default: .event) var content: AgendaContent
+}
+
+struct AgendaEntry: TimelineEntry {
+    let date: Date
+    var content = AgendaContent.event
+    let event: CampusSnapshot.Event?
+    var headlines: [CampusSnapshot.Story] = []
+    /// Nothing was downloaded yet, as opposed to nothing matching the choice.
+    var isEmpty = false
+
+    var news: CampusSnapshot.Story? { headlines.first }
+}
+
+struct AgendaProvider: AppIntentTimelineProvider {
     func placeholder(in context: Context) -> AgendaEntry {
         AgendaEntry(
             date: .now,
             event: .init(
                 story: .init(id: "sample", title: "Student Organization Fair"),
                 start: .now.addingTimeInterval(3600), location: "STAMP", freeFood: true),
-            news: .init(id: "sample", title: "Campus news"))
+            headlines: [.init(id: "sample", title: "Campus news")])
     }
 
-    private func snapshot() -> CampusSnapshot {
+    private func stored() -> CampusSnapshot {
         guard let file = CampusSnapshot.file, let data = try? Data(contentsOf: file),
             let value = try? JSONDecoder().decode(CampusSnapshot.self, from: data)
         else {
@@ -26,19 +49,22 @@ struct AgendaProvider: TimelineProvider {
         return value
     }
 
-    func getSnapshot(in context: Context, completion: @escaping (AgendaEntry) -> Void) {
-        if context.isPreview { return completion(placeholder(in: context)) }
-        let value = snapshot()
-        let now = Date()
-        completion(AgendaEntry(date: now, event: value.next(at: now), news: value.news))
+    private func entry(_ value: CampusSnapshot, content: AgendaContent, at date: Date) -> AgendaEntry {
+        AgendaEntry(
+            date: date, content: content,
+            event: content == .news ? nil : value.next(at: date, freeFoodOnly: content == .freeFood),
+            headlines: value.headlines, isEmpty: value.isEmpty)
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<AgendaEntry>) -> Void) {
-        let value = snapshot()
-        let entries = value.changes(from: .now).map {
-            AgendaEntry(date: $0, event: value.next(at: $0), news: value.news)
-        }
-        completion(Timeline(entries: entries, policy: .never))
+    func snapshot(for configuration: AgendaIntent, in context: Context) async -> AgendaEntry {
+        context.isPreview ? placeholder(in: context) : entry(stored(), content: configuration.content, at: .now)
+    }
+
+    func timeline(for configuration: AgendaIntent, in context: Context) async -> Timeline<AgendaEntry> {
+        let value = stored(), content = configuration.content, now = Date()
+        // Headlines only change when the app writes a new snapshot, which reloads the widget.
+        let dates = content == .news ? [now] : value.changes(from: now, freeFoodOnly: content == .freeFood)
+        return Timeline(entries: dates.map { entry(value, content: content, at: $0) }, policy: .never)
     }
 }
 
@@ -49,7 +75,12 @@ struct CampusWidgetView: View {
     var body: some View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 5) {
-                if let event = entry.event {
+                if entry.isEmpty {
+                    Text("UMD Events").font(.headline)
+                    Text("Open the app to refresh campus updates.").font(.caption)
+                } else if entry.content == .news, family == .systemMedium {
+                    headlineList
+                } else if let event = entry.event {
                     HStack {
                         Text(event.start, format: event.timeFormat(at: entry.date))
                             .foregroundStyle(.red)
@@ -65,11 +96,14 @@ struct CampusWidgetView: View {
                     if let location = event.location, family != .accessoryRectangular {
                         Label(location, systemImage: "mappin").font(.caption).foregroundStyle(.secondary).lineLimit(1)
                     }
+                } else if entry.content == .freeFood {
+                    Label("Free Food", systemImage: "fork.knife").font(.caption.bold()).foregroundStyle(.secondary)
+                    Text("No upcoming events mention free food.").font(.subheadline)
                 } else if let news = entry.news {
                     headline(news)
                 } else {
                     Text("UMD Events").font(.headline)
-                    Text("Open the app to refresh campus updates.").font(.caption)
+                    Text("No campus news right now.").font(.caption)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -81,8 +115,20 @@ struct CampusWidgetView: View {
                 }
             }
         }
-        .widgetURL(entry.event?.story.url ?? entry.news?.url)
+        .widgetURL(entry.event?.story.url ?? (entry.content == .freeFood ? nil : entry.news?.url))
         .containerBackground(.background, for: .widget)
+    }
+
+    /// Medium size has room for three.
+    @ViewBuilder private var headlineList: some View {
+        Label("Campus News", systemImage: "newspaper").font(.caption.bold()).foregroundStyle(.secondary)
+        ForEach(entry.headlines, id: \.id) { news in
+            if let url = news.url {
+                Link(destination: url) {
+                    Text(news.title).font(.subheadline.weight(.semibold)).lineLimit(entry.headlines.count > 2 ? 1 : 2)
+                }
+            }
+        }
     }
 
     @ViewBuilder
@@ -95,11 +141,11 @@ struct CampusWidgetView: View {
 @main
 struct CampusWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: CampusSnapshot.kind, provider: AgendaProvider()) {
+        AppIntentConfiguration(kind: CampusSnapshot.kind, intent: AgendaIntent.self, provider: AgendaProvider()) {
             CampusWidgetView(entry: $0)
         }
         .configurationDisplayName("UMD Events")
-        .description("See the next campus event and the latest news.")
+        .description("See the next campus event, free food or the latest news.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
 }

@@ -94,7 +94,7 @@ extension Schedule {
                     guard let start = calendar.date(bySettingHour: meeting.start / 60, minute: meeting.start % 60, second: 0, of: date),
                         let end = calendar.date(bySettingHour: meeting.end / 60, minute: meeting.end % 60, second: 0, of: date)
                     else { continue }
-                    blocks.append(Block(start: start, end: end, title: section.course, url: nil, place: meeting.place))
+                    blocks.append(Block(start: start, end: end, title: section.course, url: nil, place: meeting.place, kind: .classMeeting))
                 }
             }
             guard let next = calendar.date(byAdding: .day, value: 1, to: date) else { break }

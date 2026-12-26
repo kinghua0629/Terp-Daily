@@ -62,7 +62,8 @@ enum EventReminders {
                 let time = exam.start.formatted(.dateTime.weekday(.wide).month().day().hour().minute().onCampus)
                 let content = UNMutableNotificationContent()
                 content.title = exam.title
-                content.body = String(localized: "\(time). Check Testudo for the room and any changes.")
+                content.body = exam.place.map { String(localized: "\(time), in \($0). Check Testudo for any changes.") }
+                    ?? String(localized: "\(time). Check Testudo for the room and any changes.")
                 content.threadIdentifier = "umd-exams"
                 return request("\(prefix)exam|\(exam.id)|\(Int(before))", content, at: date)
             }

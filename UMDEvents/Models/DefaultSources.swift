@@ -29,7 +29,7 @@ enum DefaultSources {
             byteLimit: 250_000
         ),
         FeedSource(
-            id: "terplink-events",
+            id: CampusFeeds.eventsID,
             name: "TerpLink Events",
             url: URL(string: "https://terplink.umd.edu/events.ics")!,
             kind: .ical,

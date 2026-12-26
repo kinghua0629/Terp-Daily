@@ -89,3 +89,6 @@ Confirmed that the Spring 2027 registration dates are posted, so deadlines with 
 
 ## [2026-12-26] change | Registration deadline reminders
 Added the Spring 2027 add, drop, refund and withdrawal dates with a page in More and reminders the user can choose per deadline. 6 new tests. Checked in the simulator in Chinese: the list, the number of scheduled reminders, switching one off, and opening the list from a sample notification. A real deadline reminder firing at 9 a.m. wasn't seen. See [[registration-deadlines]].
+
+## [2026-12-26] change | Beta 3 ideas
+Built all five proposals in [[beta-3-ideas]]: the [[today]] section with a Siri action, a check for class changes, exam corrections ([[class-schedule]]), widget choices ([[event-planning]]) and event posters ([[story-images]]). 17 new tests. Checked in the simulator in Chinese with sample events and a sample exam; class changes and posters used live data. Showing free food in the widget and calendar entries in Today were only covered by tests. Not tried on a real iPhone.

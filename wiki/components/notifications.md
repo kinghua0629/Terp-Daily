@@ -24,5 +24,7 @@ New [[umd-alerts]] from the last 24 hours are posted one by one before the slow 
 ## Final exams
 See [[class-schedule]]. IDs are `reminder|exam|<term>|<course>|<seconds before>`. On the first launch none were pending when notifications were allowed; they were scheduled at the next sync (refresh or schedule change).
 
+Exam reminders name the room once the user has entered it ([[class-schedule]]).
+
 ## Registration deadlines
 See [[registration-deadlines]]. IDs are `reminder|deadline|<day>|<days before>`. They carry `Notifier.deadlinesKey` instead of an article ID.

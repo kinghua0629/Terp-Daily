@@ -136,6 +136,28 @@
           }
         }
       }
+    },
+    "What can I do before my next class in ${applicationName}" : {
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "What can I do before my next class in ${applicationName}",
+              "What fits my schedule today in ${applicationName}"
+            ]
+          }
+        },
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "在${applicationName}看下节课之前能做什么",
+              "${applicationName}今天有什么活动来得及参加"
+            ]
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

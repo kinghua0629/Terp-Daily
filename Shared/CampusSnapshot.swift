@@ -45,6 +45,11 @@ struct CampusSnapshot: Codable, Equatable {
 
     let events: [Event]
     let news: Story?
+    /// The headlines after `news`. Optional so older snapshots still decode.
+    var moreNews: [Story]?
+
+    var headlines: [Story] { (news.map { [$0] } ?? []) + (moreNews ?? []) }
+    var isEmpty: Bool { events.isEmpty && news == nil }
 
     static func articleID(from url: URL) -> String? {
         guard url.scheme == "umdevents", url.host == "article",
@@ -55,10 +60,12 @@ struct CampusSnapshot: Codable, Equatable {
         return id
     }
 
-    func next(at date: Date) -> Event? { events.first { $0.start > date } }
+    func next(at date: Date, freeFoodOnly: Bool = false) -> Event? {
+        events.first { $0.start > date && ($0.freeFood || !freeFoodOnly) }
+    }
 
-    func changes(from now: Date) -> [Date] {
+    func changes(from now: Date, freeFoodOnly: Bool = false) -> [Date] {
         // A single timeline entry per start time, including the final empty state.
-        [now] + Set(events.map(\.start).filter { $0 > now }).sorted()
+        [now] + Set(events.filter { $0.freeFood || !freeFoodOnly }.map(\.start).filter { $0 > now }).sorted()
     }
 }

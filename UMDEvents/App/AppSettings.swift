@@ -18,6 +18,7 @@ final class AppSettings {
         static let changes = "notifySavedChanges"
         static let alerts = "notifySafetyAlerts"
         static let classes = "classSections"
+        static let examCorrections = "examCorrections"
     }
 
     var hasCompletedWelcome: Bool {
@@ -86,7 +87,18 @@ final class AppSettings {
 
     /// The user's class sections. Kept on the device.
     var classes: [ClassSection] {
-        didSet { defaults.set(try? JSONEncoder().encode(classes), forKey: Keys.classes) }
+        didSet {
+            defaults.set(try? JSONEncoder().encode(classes), forKey: Keys.classes)
+            let ids = Set(classes.map(\.id))
+            if examCorrections.keys.contains(where: { !ids.contains($0) }) {
+                examCorrections = examCorrections.filter { ids.contains($0.key) }
+            }
+        }
+    }
+
+    /// Exam details the user entered, by section ID.
+    var examCorrections: [String: ExamCorrection] {
+        didSet { defaults.set(try? JSONEncoder().encode(examCorrections), forKey: Keys.examCorrections) }
     }
 
     /// Sources fetched successfully at least once (their backlog is never notified).
@@ -116,6 +128,8 @@ final class AppSettings {
         notifySafetyAlerts = defaults.object(forKey: Keys.alerts) == nil || defaults.bool(forKey: Keys.alerts)
         classes = defaults.data(forKey: Keys.classes)
             .flatMap { try? JSONDecoder().decode([ClassSection].self, from: $0) } ?? []
+        examCorrections = defaults.data(forKey: Keys.examCorrections)
+            .flatMap { try? JSONDecoder().decode([String: ExamCorrection].self, from: $0) } ?? [:]
         knownSourceIDs = Set(defaults.stringArray(forKey: Keys.known) ?? [])
     }
 

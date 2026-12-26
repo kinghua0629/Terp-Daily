@@ -67,7 +67,7 @@ final class AppEnvironment {
         let settings = AppSettings.shared
         await EventReminders.sync(
             container: container, lead: settings.eventReminderLead,
-            exams: FinalExam.all(for: settings.classes), examLead: settings.examReminderLead,
+            exams: FinalExam.all(for: settings.classes, corrections: settings.examCorrections), examLead: settings.examReminderLead,
             deadlines: RegistrationDeadline.all.filter { settings.reminds($0.kind) }, deadlineLead: settings.deadlineLead)
     }
 

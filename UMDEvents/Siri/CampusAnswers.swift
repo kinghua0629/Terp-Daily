@@ -94,9 +94,7 @@ enum CampusAnswers {
         guard let next else { return (CampusAnswer(text: String(localized: "You have no upcoming classes.")), nil) }
 
         let building = next.place.flatMap(CampusBuilding.classroom)
-        let room = next.place?.split(separator: " ").dropFirst().joined(separator: " ") ?? ""
-        // "Brendan Iribe Center 0324" is easier to follow by ear than "IRB 0324".
-        let place = building.map { room.isEmpty ? $0.name : "\($0.name) \(room)" } ?? next.place ?? ""
+        let place = spokenPlace(next.place ?? "")
         let time: String
         let text: String
         if next.start <= now {
@@ -113,22 +111,56 @@ enum CampusAnswers {
         return (CampusAnswer(text: text), building)
     }
 
-    static func finalExams(_ sections: [ClassSection], now: Date = .now) -> CampusAnswer {
+    /// The same plan as the Today section.
+    static func beforeNextClass(_ articles: [Article], schedule: Schedule?, disabled: Set<String>, now: Date = .now) -> CampusAnswer {
+        let plan = TodayPlan(articles: articles.filter { $0.isSaved || !disabled.contains($0.sourceID) }, schedule: schedule, now: now)
+        let lines = plan.suggestions.map { line($0, now: now, onCampus: true) }.joined(separator: "; ")
+        let rows = plan.suggestions.map { row($0, now: now, onCampus: true) }
+        guard plan.isChecked else {
+            let hint = String(localized: "I can’t check what fits until you add your classes in Settings, under Class Schedule.")
+            return CampusAnswer(text: rows.isEmpty ? hint : hint + " " + String(localized: "Coming up: \(lines)."), rows: rows)
+        }
+        guard let deadline = plan.deadline else {
+            return CampusAnswer(
+                text: rows.isEmpty
+                    ? String(localized: "You have nothing else scheduled today, but no campus events fit.")
+                    : String(localized: "You have nothing else scheduled today. These events fit: \(lines)."),
+                rows: rows)
+        }
+        let time = moment(deadline.start, now: now)
+        return CampusAnswer(
+            text: rows.isEmpty
+                ? String(localized: "No campus events fit before \(deadline.title) at \(time).")
+                : String(localized: "Before \(deadline.title) at \(time), these events fit: \(lines)."),
+            rows: rows)
+    }
+
+    static func finalExams(_ sections: [ClassSection], corrections: [String: ExamCorrection] = [:], now: Date = .now) -> CampusAnswer {
         guard !sections.isEmpty else {
             return CampusAnswer(text: String(localized: "You haven’t added any classes. Add them in Settings, under Class Schedule."))
         }
-        let exams = FinalExam.all(for: sections).filter { $0.end > now }
+        let exams = FinalExam.all(for: sections, corrections: corrections).filter { $0.end > now }
         guard let next = exams.first else {
             return CampusAnswer(text: String(localized: "I don’t have exam times for your classes. Check Testudo."))
         }
+        let time = moment(next.start, now: now)
         return CampusAnswer(
-            text: String(localized: "Your next final is \(next.course), \(moment(next.start, now: now)). Check Testudo for the room and any changes."),
+            text: next.place.map { String(localized: "Your next final is \(next.course), \(time), in \(spokenPlace($0)). Check Testudo for any changes.") }
+                ?? String(localized: "Your next final is \(next.course), \(time). Check Testudo for the room and any changes."),
             rows: exams.prefix(shown).map {
-                .init(id: $0.id, title: $0.course, detail: moment($0.start, now: now), opensStory: false)
+                .init(id: $0.id, title: $0.course,
+                      detail: [moment($0.start, now: now), $0.place].compactMap { $0 }.joined(separator: " · "), opensStory: false)
             })
     }
 
     // MARK: - Pieces
+
+    /// "Brendan Iribe Center 0324" is easier to follow by ear than "IRB 0324".
+    private static func spokenPlace(_ place: String) -> String {
+        guard let building = CampusBuilding.classroom(place) else { return place }
+        let room = place.split(separator: " ").dropFirst().joined(separator: " ")
+        return room.isEmpty ? building.name : "\(building.name) \(room)"
+    }
 
     private static func upcoming(_ articles: [Article], period: FeedFilters.Period, freeFood: Bool = false,
                                  disabled: Set<String>, now: Date) -> [Article] {
@@ -144,18 +176,18 @@ enum CampusAnswers {
         return CampusAnswer(text: count + " " + lines + ".", rows: events.prefix(shown).map { row($0, now: now) })
     }
 
-    private static func line(_ event: Article, now: Date) -> String {
-        [event.listTitle, when(event, now: now), event.location].compactMap { $0 }.joined(separator: ", ")
+    private static func line(_ event: Article, now: Date, onCampus: Bool = false) -> String {
+        [event.listTitle, when(event, now: now, onCampus: onCampus), event.location].compactMap { $0 }.joined(separator: ", ")
     }
 
-    private static func row(_ event: Article, now: Date) -> CampusAnswer.Row {
+    private static func row(_ event: Article, now: Date, onCampus: Bool = false) -> CampusAnswer.Row {
         .init(id: event.id, title: event.listTitle,
-              detail: [when(event, now: now), event.location].compactMap { $0 }.joined(separator: " · "))
+              detail: [when(event, now: now, onCampus: onCampus), event.location].compactMap { $0 }.joined(separator: " · "))
     }
 
-    private static func when(_ event: Article, now: Date) -> String? {
+    private static func when(_ event: Article, now: Date, onCampus: Bool) -> String? {
         guard let start = event.eventStart else { return nil }
-        return event.isAllDay ? start.formatted(event.eventTimeFormat) : moment(start, now: now, onCampus: false)
+        return event.isAllDay ? start.formatted(event.eventTimeFormat) : moment(start, now: now, onCampus: onCampus)
     }
 
     /// Only the time for today, otherwise the day too.

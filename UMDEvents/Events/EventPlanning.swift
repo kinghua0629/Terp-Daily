@@ -45,12 +45,15 @@ enum EventPlanning {
 
 struct Schedule {
     struct Block {
+        enum Kind { case classMeeting, exam, calendar }
+
         let start: Date
         let end: Date
         let title: String
         let url: URL?
-        /// Classes only, like "IRB 0324".
+        /// Classes and exams only, like "IRB 0324".
         var place: String?
+        var kind = Kind.calendar
     }
 
     enum Status: Equatable {

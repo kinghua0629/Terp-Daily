@@ -57,6 +57,7 @@ struct ContentView: View {
             WidgetPublisher.publish(container: environment.container, sources: settings.enabledSources)
         }
         .onChange(of: settings.classes) { _, _ in calendar.reload() }
+        .onChange(of: settings.examCorrections) { _, _ in calendar.reload() }
         .alert("Calendar Access", isPresented: $calendar.showPermissionHelp) {
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }

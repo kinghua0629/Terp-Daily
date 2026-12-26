@@ -33,13 +33,13 @@
         }
       }
     },
-    "See the next campus event and the latest news." : {
+    "See the next campus event, free food or the latest news." : {
       "extractionState" : "stale",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "查看下一场校园活动和最新新闻。"
+            "value" : "查看下一场校园活动、免费食物或最新新闻。"
           }
         }
       }
@@ -50,6 +50,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "UMD 校园资讯"
+          }
+        }
+      }
+    },
+    "Widget Content" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小组件内容"
+          }
+        }
+      }
+    },
+    "Next Event" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下一场活动"
+          }
+        }
+      }
+    },
+    "Choose what the widget shows." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择小组件显示的内容。"
+          }
+        }
+      }
+    },
+    "Show" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示"
+          }
+        }
+      }
+    },
+    "No upcoming events mention free food." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "近期没有提到免费食物的活动。"
+          }
+        }
+      }
+    },
+    "No campus news right now." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂时没有校园新闻。"
           }
         }
       }

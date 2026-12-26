@@ -50,13 +50,26 @@ struct NextClassIntent: AppIntent {
     }
 }
 
+struct BeforeNextClassIntent: AppIntent {
+    static let title: LocalizedStringResource = "Before My Next Class"
+    static let description = IntentDescription("Finds campus events that fit before your next class or calendar entry.")
+    // Reveals gaps in the user's day, so not from a locked iPhone.
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+
+    @MainActor func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetView {
+        let answer = CampusAnswers.beforeNextClass(
+            try storedArticles(), schedule: CalendarAccess.schedule(), disabled: AppSettings.shared.disabledSourceIDs)
+        return .result(dialog: "\(answer.text)", view: AnswerRows(rows: answer.rows))
+    }
+}
+
 struct FinalExamsIntent: AppIntent {
     static let title: LocalizedStringResource = "Final Exams"
     static let description = IntentDescription("Tells you when your final exams are.")
     static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
     @MainActor func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetView {
-        let answer = CampusAnswers.finalExams(AppSettings.shared.classes)
+        let answer = CampusAnswers.finalExams(AppSettings.shared.classes, corrections: AppSettings.shared.examCorrections)
         return .result(dialog: "\(answer.text)", view: AnswerRows(rows: answer.rows))
     }
 }

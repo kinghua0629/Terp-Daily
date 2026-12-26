@@ -1285,12 +1285,12 @@
         }
       }
     },
-    "Sections come from umd.io, an unofficial copy of the Schedule of Classes. Only the course and term are sent, and your schedule stays on this iPhone. If a class time changes, add the section again." : {
+    "Sections come from umd.io, an unofficial copy of the Schedule of Classes. Only the course and term are sent, and your schedule stays on this iPhone. Use Check for Changes to look for new times and rooms." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "班级信息来自 umd.io（非官方的 Schedule of Classes 数据）。查询时只发送课号和学期，课程表只保存在这台 iPhone 上。如果上课时间有变，请重新添加。"
+            "value" : "班级信息来自 umd.io（非官方的 Schedule of Classes 数据）。查询时只发送课号和学期，课程表只保存在这台 iPhone 上。用“检查课程变动”可以查看新的时间和教室。"
           }
         }
       }
@@ -1935,12 +1935,12 @@
         }
       }
     },
-    "Worked out from the Registrar’s timetable, for classes that have a final. You also get a reminder an hour before. Confirm the time and room in Testudo, which posts them about six weeks before the semester ends." : {
+    "Worked out from the Registrar’s timetable, for classes that have a final. You also get a reminder an hour before. Tap a class to enter the confirmed time and room. Confirm the time and room in Testudo, which posts them about six weeks before the semester ends." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "根据学校注册办公室的考试表推算，仅适用于有期末考试的课程。考前 1 小时还会再提醒一次。请在 Testudo 确认时间和考场，学校会在学期结束前约六周公布。"
+            "value" : "根据学校注册办公室的考试表推算，仅适用于有期末考试的课程。考前 1 小时还会再提醒一次。点一门课可以填写确认后的时间和考场。请在 Testudo 确认时间和考场，学校会在学期结束前约六周公布。"
           }
         }
       }
@@ -2221,6 +2221,356 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选课截止：%@"
+          }
+        }
+      }
+    },
+    "Fits your day" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天有空参加"
+          }
+        }
+      }
+    },
+    "Fits before %@ at %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%1$@”（%2$@）之前来得及参加"
+          }
+        }
+      }
+    },
+    "Now, until %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进行中，%@ 结束"
+          }
+        }
+      }
+    },
+    "Before My Next Class" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下节课之前"
+          }
+        }
+      }
+    },
+    "Finds campus events that fit before your next class or calendar entry." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查找在下一节课或下一个日程之前来得及参加的校园活动。"
+          }
+        }
+      }
+    },
+    "Before Next Class" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下节课之前"
+          }
+        }
+      }
+    },
+    "I can’t check what fits until you add your classes in Settings, under Class Schedule." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先在“设置”的“课程表”里添加课程，我才能判断哪些活动来得及参加。"
+          }
+        }
+      }
+    },
+    "Coming up: %@." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即将开始：%@。"
+          }
+        }
+      }
+    },
+    "You have nothing else scheduled today, but no campus events fit." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你今天没有其他安排了，不过也没有合适的校园活动。"
+          }
+        }
+      }
+    },
+    "You have nothing else scheduled today. These events fit: %@." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你今天没有其他安排了，可以参加：%@。"
+          }
+        }
+      }
+    },
+    "No campus events fit before %@ at %@." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%1$@”（%2$@）之前没有来得及参加的校园活动。"
+          }
+        }
+      }
+    },
+    "Before %@ at %@, these events fit: %@." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%1$@”（%2$@）之前来得及参加：%3$@。"
+          }
+        }
+      }
+    },
+    "Your next final is %@, %@, in %@. Check Testudo for any changes." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的下一场期末考试是 %1$@，%2$@，地点 %3$@。请在 Testudo 查看是否有变动。"
+          }
+        }
+      }
+    },
+    "%@, in %@. Check Testudo for any changes." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，地点 %2$@。请在 Testudo 查看是否有变动。"
+          }
+        }
+      }
+    },
+    "Checking…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查…"
+          }
+        }
+      }
+    },
+    "Check for Changes" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检查课程变动"
+          }
+        }
+      }
+    },
+    "Changes" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "课程变动"
+          }
+        }
+      }
+    },
+    "No changes found." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有发现变动。"
+          }
+        }
+      }
+    },
+    "Now listed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新信息"
+          }
+        }
+      }
+    },
+    "Update" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新"
+          }
+        }
+      }
+    },
+    "Don’t Update" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不更新"
+          }
+        }
+      }
+    },
+    "%@-%@ isn’t listed on umd.io right now. That doesn’t mean it was cancelled. Check Testudo." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "umd.io 上暂时查不到 %1$@-%2$@。这不代表课程已取消，请在 Testudo 确认。"
+          }
+        }
+      }
+    },
+    "Couldn’t check %@-%@. Try again later." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法检查 %1$@-%2$@，请稍后再试。"
+          }
+        }
+      }
+    },
+    "Time set by you" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时间由你设置"
+          }
+        }
+      }
+    },
+    "No final exam" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有期末考试"
+          }
+        }
+      }
+    },
+    "Has a Final Exam" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有期末考试"
+          }
+        }
+      }
+    },
+    "Room, like IRB 0324" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "教室，例如 IRB 0324"
+          }
+        }
+      }
+    },
+    "Set the Time Myself" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自己设置时间"
+          }
+        }
+      }
+    },
+    "Starts" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始时间"
+          }
+        }
+      }
+    },
+    "Length" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "时长"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 分钟"
+          }
+        }
+      }
+    },
+    "Enter what Testudo or your instructor says, in campus time. Reminders, schedule checks and Siri use it." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请按 Testudo 或老师的通知填写，使用学校当地时间。提醒、日程冲突检查和 Siri 都会使用这里的信息。"
+          }
+        }
+      }
+    },
+    "Remove My Changes" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除我的修改"
+          }
+        }
+      }
+    },
+    "In your schedule" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "课程表里的信息"
+          }
+        }
+      }
+    },
+    "Save Changes" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储"
           }
         }
       }
