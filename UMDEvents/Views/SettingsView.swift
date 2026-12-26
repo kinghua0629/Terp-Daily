@@ -54,6 +54,7 @@ struct SettingsView: View {
                 Section {
                     NavigationLink("Class Schedule") { ClassScheduleView() }
                         .badge(settings.classes.count)
+                    NavigationLink("Registration Deadlines") { RegistrationDeadlinesView() }
                 } footer: {
                     Text("Add your classes to see which events fit between them and when your finals are.")
                 }

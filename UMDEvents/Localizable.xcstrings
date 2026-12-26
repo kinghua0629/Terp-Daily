@@ -1994,6 +1994,236 @@
           }
         }
       }
+    },
+    "Last day to cancel registration" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消注册的最后一天"
+          }
+        }
+      }
+    },
+    "Last day to drop a course with a 100% refund" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退课全额退费的最后一天"
+          }
+        }
+      }
+    },
+    "Last day to add or drop classes" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自由加退课的最后一天"
+          }
+        }
+      }
+    },
+    "Last day to apply for graduation" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "申请毕业的最后一天"
+          }
+        }
+      }
+    },
+    "Waitlist check-in ends" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "候补名单签到结束"
+          }
+        }
+      }
+    },
+    "Last day to drop a course with a W" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退课记 W 的最后一天"
+          }
+        }
+      }
+    },
+    "Last day to withdraw from all courses" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退掉全部课程的最后一天"
+          }
+        }
+      }
+    },
+    "Last day to withdraw from all courses with a refund (%lld%%)" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退掉全部课程并退费 %lld%% 的最后一天"
+          }
+        }
+      }
+    },
+    "Drops all your courses with a 100% refund." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "退掉全部课程，可全额退费。"
+          }
+        }
+      }
+    },
+    "For dropping some courses while staying registered." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于退掉部分课程、但仍保留其他课程的情况。"
+          }
+        }
+      }
+    },
+    "Schedule adjustment ends. Also the last day to drop a course with an 80% refund." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选课调整期结束，也是退课退费 80% 的最后一天。"
+          }
+        }
+      }
+    },
+    "For graduating at the end of this semester." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于本学期末毕业的学生。"
+          }
+        }
+      }
+    },
+    "Until then, check in every business day to stay on a waitlist." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此之前，每个工作日都要签到才能保留候补名额。"
+          }
+        }
+      }
+    },
+    "For undergraduates. Graduate students can also drop or change a course until this day." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于本科生。研究生退课或更改课程也以这天为限。"
+          }
+        }
+      }
+    },
+    "No refund." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不退费。"
+          }
+        }
+      }
+    },
+    "Reminders come at 9 a.m., on the day you choose and again on the last day. Tap a bell to pick which deadlines remind you." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提醒在上午 9 点发出：你选择的提前日期一次，截止当天一次。点铃铛可以选择要提醒的事项。"
+          }
+        }
+      }
+    },
+    "The next term’s dates aren’t in the app yet." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下学期的日期还没有加入 App。"
+          }
+        }
+      }
+    },
+    "Registrar’s Dates and Deadlines" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "学校注册办公室的日期页面"
+          }
+        }
+      }
+    },
+    "For standard-length classes, as posted on December 26, 2026. Later changes aren’t picked up, 12-week, winter and summer classes have other dates, and refunds depend on your student status. Confirm with the Registrar before you decide." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于标准学期课程，按 2026 年 12 月 26 日公布的日期整理，之后的变动不会自动更新。12 周、冬季和暑期课程的日期不同，退费也因学生身份而异。做决定前请向学校注册办公室确认。"
+          }
+        }
+      }
+    },
+    "Registration Deadlines" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选课截止日期"
+          }
+        }
+      }
+    },
+    "%lld days left" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还有 %lld 天"
+          }
+        }
+      }
+    },
+    "Registration deadline today" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天是选课截止日"
+          }
+        }
+      }
+    },
+    "Registration deadline: %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选课截止：%@"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -24,7 +24,7 @@ struct ClassScheduleView: View {
                 Section {
                     ExamRows(classes: settings.classes)
                     Picker("Remind Me", selection: $settings.examReminderLead) {
-                        ForEach(ExamReminderLead.allCases) { Text($0.title).tag($0.rawValue) }
+                        ForEach(ReminderDays.allCases) { Text($0.title).tag($0.rawValue) }
                     }
                 } header: {
                     Text("Final Exams")

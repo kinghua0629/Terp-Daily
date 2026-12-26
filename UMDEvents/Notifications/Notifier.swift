@@ -10,6 +10,7 @@ struct NotificationItem: Sendable {
 
 enum Notifier {
     static let articleIDKey = "articleID"
+    static let deadlinesKey = "deadlines"
 
     @discardableResult
     static func requestAuthorization() async -> Bool {
