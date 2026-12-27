@@ -4,6 +4,18 @@
 
 A SwiftUI iPhone app for UMD news and campus events. Feeds, optional Apple Intelligence summaries, bookmarks and schedule matching run locally.
 
+## Screenshots
+
+| Today | Events | Class schedule |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/today.png" width="240" alt="The All tab with a Today section listing the next three campus events"> | <img src="docs/screenshots/events.png" width="240" alt="Events with free food and schedule filters, each marked as available"> | <img src="docs/screenshots/classes.png" width="240" alt="Two classes with their final exams and a warning that the exams overlap"> |
+| What's next, and events that fit before it | Filter by free food or your schedule | Class times, and final exams that clash |
+
+| Campus map | Registration deadlines |
+| :---: | :---: |
+| <img src="docs/screenshots/map.jpg" width="240" alt="Campus map with building codes on pins"> | <img src="docs/screenshots/deadlines.png" width="240" alt="Spring 2027 registration deadlines with reminder bells"> |
+| Find a building by name or code | Days left, with reminders you choose |
+
 ## Run and test
 
 Use Xcode with the iOS 26 SDK or later and an installed iPhone simulator runtime. No package installation or server is required. Open `UMDEvents.xcodeproj`, select the **UMDEvents** scheme and an iPhone, and press Run. Replace the simulator name below if needed.
