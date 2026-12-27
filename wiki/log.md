@@ -119,3 +119,6 @@ The app and widget are now 1.2.0 (build 3), and the changelog entry for the feat
 
 ## [2026-12-27] change | Renamed to Terp Daily
 The English name is now Terp Daily instead of UMD Events, everywhere users see it. The GitHub repository is now Terp-Daily. Identifiers and the Chinese name stay. See [[app-name]].
+
+## [2026-12-27] change | Version 1.2.1
+The app and widget are now 1.2.1 (build 4), the first version called Terp Daily ([[app-name]]). See [[ci-and-releases]].

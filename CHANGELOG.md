@@ -2,11 +2,16 @@
 
 What changed in each version of Terp Daily. Downloads and full notes are on the [releases page](https://github.com/kinghua0629/Terp-Daily/releases).
 
-## Unreleased
+## 1.2.1 (2026-12-27)
 
 ### Changed
 
 - **New name: Terp Daily.** The app was called UMD Events. Your data and settings stay, and Siri phrases use the new name. The Chinese name is still UMD 校园资讯.
+
+### Good to know
+
+- Nothing else in the app changed since 1.2.0.
+- The project on GitHub is now called Terp-Daily. Old links still work.
 
 ## 1.2.0 (2026-12-27)
 

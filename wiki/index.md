@@ -91,3 +91,4 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-27-remaining-goals-request.md` — request to finish the open goals, with data source probes
 - `raw/2026-12-27-version-1-2-0-request.md` — request for version 1.2.0
 - `raw/2026-12-27-rename-request.md` — request for a new name, with an App Store probe
+- `raw/2026-12-27-version-1-2-1-request.md` — request for version 1.2.1
