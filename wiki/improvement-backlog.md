@@ -1,8 +1,8 @@
 ---
 type: synthesis
 tags: [backlog, bugs, ideas]
-updated: 2026-12-26
-sources: [raw/2026-12-25-event-planning.md, raw/2026-12-25-bug-fix-request.md, raw/2026-12-26-feature-ideas-probe.md, raw/2026-12-26-next-ideas-probe.md]
+updated: 2026-12-27
+sources: [raw/2026-12-25-event-planning.md, raw/2026-12-25-bug-fix-request.md, raw/2026-12-26-feature-ideas-probe.md, raw/2026-12-26-next-ideas-probe.md, raw/2026-12-27-remaining-goals-request.md]
 ---
 # Improvement backlog
 
@@ -22,6 +22,10 @@ Requested in `raw/2026-12-25-bug-fix-request.md`. Each has a test in `UMDEventsT
 - Event times use the device time zone while Today/Tomorrow use Eastern.
 - `http://` custom feeds are accepted, but there is no App Transport Security exception, so they fail.
 
+## Added on 2026-12-27
+- [[daily-brief]], [[spotlight]], [[registrar-dates]] for later terms.
+- Next Class widget and Control Center button ([[event-planning]]), summer terms and course GPA ([[class-schedule]]), library hours ([[campus-map]]), away games ([[terps-home-games]]).
+
 ## Added on 2026-12-26
 - [[full-story]], its translation, and translating list titles in one go ([[translation]]).
 - [[today]], class change check and exam corrections ([[class-schedule]]), widget choices ([[event-planning]]), event posters ([[story-images]]), all from [[beta-3-ideas]].
@@ -33,12 +37,10 @@ Requested in `raw/2026-12-25-bug-fix-request.md`. Each has a test in `UMDEventsT
 - [[class-schedule]], [[terps-home-games]] and [[umd-alerts]]. Date-only events no longer show as midnight.
 - 60-day event window ([[terplink-events]]), saved-event reminders and change alerts ([[event-planning]]).
 
-## Ideas, in suggested order
-Reviewed on 2026-12-26 with data probes (`raw/2026-12-26-feature-ideas-probe.md`).
-1. A daily AI brief ([[summarizer]]). Needs a real device to test.
-2. Smaller: away games as an option, summer terms, today's library hours on the [[campus-map]], course GPA from PlanetTerp, stories in Spotlight, a Control Center button, a next-class widget.
+## Next
+Every idea with a data source is built. What's left is checking on a real iPhone: the text of the [[daily-brief]], summaries, translation, Siri by voice, notifications and background refresh ([[testing-and-debugging]]).
 
 ## Blocked
-- Dining hall menus: the menu site didn't respond to the probe. Try again on another network and during the semester.
-- Live Shuttle-UM buses: umd.io's live data no longer works, and no public replacement was found.
+- Dining hall menus: the menu site didn't respond on 2026-12-26 or 2026-12-27. Try again on another network and during the semester.
+- Live Shuttle-UM buses: umd.io's live data no longer works (checked again on 2026-12-27), and no public replacement was found.
 - iPad and Mac: a Mac Catalyst build compiles with two project settings, but the user decided on 2026-12-25 not to do it for now.

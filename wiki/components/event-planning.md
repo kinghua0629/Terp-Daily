@@ -1,8 +1,8 @@
 ---
 type: component
 tags: [events, calendar, widget]
-updated: 2026-12-26
-sources: [raw/2026-12-25-event-planning.md, raw/2026-12-26-beta-3-ideas-request.md]
+updated: 2026-12-27
+sources: [raw/2026-12-25-event-planning.md, raw/2026-12-26-beta-3-ideas-request.md, raw/2026-12-27-remaining-goals-request.md]
 ---
 # Event planning
 
@@ -25,5 +25,9 @@ When the organizer moves or cancels a bookmarked event, the pipeline posts one n
 ## Widget
 
 `UMDEventsWidget/` and the app share `Shared/Campus.entitlements` and `Shared/CampusSnapshot.swift`. The main SwiftData store stays in the app container. After refresh and source toggles the app writes a JSON snapshot to the App Group for enabled built-in sources only. Calendar blocks, bookmarks and custom feeds stay out of the snapshot. It holds the next 150 events, one timeline entry each. Edit Widget chooses the next event (default, also for widgets added earlier), free food or news (`AgendaIntent`). Medium size lists 3 headlines for news. With no matching event, free food says so instead of showing something else. The timeline advances at distinct event starts. Events in the next 6 days show the weekday, later ones the date (`CampusSnapshot.Event.timeFormat`). Changes trigger a reload. The URL scheme routes a tapped story through the same ID-based navigation as [[notifications]].
+
+**Next Class** is a second widget (`UMDEventsWidget/NextClassWidget.swift`) with the next classes and finals from [[class-schedule]]. The app writes them to their own file, `Shared/ClassAgenda.swift`, whenever classes, corrections or the exam timetable change. A class stays until it ends. Tapping it opens the building on the [[campus-map]].
+
+**Control Center**: one button opens a screen the user picks: Events, News, Search, Campus Map or Registration Deadlines (`UMDEventsWidget/CampusControl.swift`, `Shared/CampusScreen.swift`). `Shared/` is compiled into both targets, so its strings need an entry in both string catalogs ([[localization]]).
 
 See [[testing-and-debugging]] for device checks and [[bundle-identifier]] for signing.

@@ -28,6 +28,7 @@ struct SettingsView: View {
 
                 Section("Apple Intelligence") {
                     AIStatusBanner(status: Summarizer.status)
+                    if Summarizer.isAvailable { Toggle("Daily Brief", isOn: $settings.showsDailyBrief) }
                 }
 
                 Section {

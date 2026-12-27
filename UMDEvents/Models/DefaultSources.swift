@@ -1,6 +1,9 @@
 import Foundation
 
 enum DefaultSources {
+    /// Off until the user turns them on.
+    static let optional: Set<String> = [CampusFeeds.awayGamesID]
+
     static let all: [FeedSource] = [
         FeedSource(
             id: "maryland-today",
@@ -38,6 +41,13 @@ enum DefaultSources {
         FeedSource(
             id: CampusFeeds.gamesID,
             name: "Terps Home Games",
+            url: URL(string: "https://umterps.com/calendar.ashx/calendar.ics")!,
+            kind: .ical,
+            category: .events
+        ),
+        FeedSource(
+            id: CampusFeeds.awayGamesID,
+            name: "Terps Away Games",
             url: URL(string: "https://umterps.com/calendar.ashx/calendar.ics")!,
             kind: .ical,
             category: .events

@@ -2,6 +2,24 @@
 
 What changed in each version of UMD Events. Downloads and full notes are on the [releases page](https://github.com/kinghua0629/UMD-Events/releases).
 
+## Unreleased
+
+### Added
+
+- **Daily Brief.** A few sentences on the day's news and events at the top of All, written on the iPhone by Apple Intelligence. Each one opens the story it is about. Turn it off in Settings.
+- **Exam times and registration deadlines for later terms.** The app reads them from the Registrar's website once a day, including corrections.
+- **Next Class widget.** Shows your next classes and finals. Tap it to find the building on the map.
+- **Control Center button.** Opens the screen you choose, such as Events or Campus Map.
+- **Stories in Spotlight.** Find news and events from the iPhone's search.
+- **Summer terms** in Class Schedule. Classes that run for part of a term now count only on their own dates.
+- **Average GPA** for a course when you look up its sections, from PlanetTerp, a student-run site.
+- **Today's library hours** on the campus map.
+- **Terps away games**, off by default. Turn them on under Events in Settings.
+
+### Good to know
+
+- The Daily Brief needs an iPhone with Apple Intelligence and hasn't been tried on one yet.
+
 ## 1.1.0 (2026-12-26)
 
 ### Added

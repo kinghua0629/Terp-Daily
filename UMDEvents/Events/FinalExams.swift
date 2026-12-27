@@ -32,6 +32,8 @@ struct FinalExam: Identifiable, Equatable, Sendable {
     }
 
     private static func estimate(_ section: ClassSection) -> Range<Date>? {
+        // A class that ends early isn't part of the exam period.
+        if let last = section.last, let term = AcademicTerm.all.first(where: { $0.id == section.term }), last < term.last { return nil }
         guard let slot = ExamTimetable.all[section.term]?.slot(for: section),
             let start = slot.date(at: slot.start), let end = slot.date(at: slot.end), end > start
         else { return nil }
@@ -62,10 +64,10 @@ struct ExamCorrection: Codable, Equatable, Sendable {
     }
 }
 
-/// Exam times from https://registrar.umd.edu/registration/register-classes/final-exams (checked 2026-12-26).
-/// Each term's page appears a few months ahead; add it here together with the dates in `AcademicTerm`.
-struct ExamTimetable: Sendable {
-    struct Slot: Hashable, Sendable {
+/// Exam times from https://registrar.umd.edu/registration/register-classes/final-exams.
+/// `RegistrarDates` reads them from there once a day; the table below (checked 2026-12-26) covers a first launch offline.
+struct ExamTimetable: Codable, Equatable, Sendable {
+    struct Slot: Codable, Hashable, Sendable {
         /// "yyyy-MM-dd"
         let day: String
         /// Minutes after midnight, campus time.
@@ -80,7 +82,7 @@ struct ExamTimetable: Sendable {
         }
     }
 
-    struct Standard: Sendable {
+    struct Standard: Codable, Hashable, Sendable {
         /// When the class starts, in minutes after midnight.
         let starts: ClosedRange<Int>
         let slot: Slot
@@ -106,7 +108,8 @@ struct ExamTimetable: Sendable {
         return table.first { $0.starts.contains(lecture.start) }?.slot
     }
 
-    static let all = ["202701": spring2027]
+    static let bundled = ["202701": spring2027]
+    static var all: [String: ExamTimetable] { bundled.merging(RegistrarDates.current.exams) { $1 } }
 
     private static let spring2027 = ExamTimetable(
         monWedFri: [

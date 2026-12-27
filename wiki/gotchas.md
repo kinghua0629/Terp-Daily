@@ -1,7 +1,7 @@
 ---
 type: synthesis
 tags: [gotchas, lessons]
-updated: 2026-12-25
+updated: 2026-12-27
 sources: [raw/2026-11-02-simulator-findings.md, raw/2026-11-02-feed-probe.md]
 ---
 # Gotchas & lessons learned
@@ -38,3 +38,5 @@ Default expiry must leave explicitly requested past periods and saved items acce
 - **An `async` method on a SwiftData model leaves the caller's actor** unless it takes `isolation: isolated (any Actor)? = #isolation`. See `Article.enrich`.
 - **Widening the event window made the widget ambiguous**: "Fri 12:00" was fine for 7 days but not for 60. Check every place that shows a time when a range changes. ([[event-planning]])
 - **`LabeledContent` with an empty value loses its accessibility label** inside a `NavigationLink`: VoiceOver had nothing to read. Use `.badge(count)`. ([[class-schedule]])
+- **State about a system index must live in that index**: a fingerprint in UserDefaults says "unchanged" on a restored iPhone whose Spotlight index is empty. Use the index's client state. ([[spotlight]])
+- **A section footer in a plain list isn't small** as it is in a grouped one: set the font. ([[daily-brief]])

@@ -13,7 +13,7 @@ Format: `[[page]]` — one-line summary.
 - [[maryland-today]] — official news; HTML scrape (no RSS), dates from article pages
 - [[diamondback]] — student newspaper; WordPress RSS with full content
 - [[terplink-events]] — public events ICS; 12 h–60 d window, not auto-summarized
-- [[terps-home-games]] — umterps.com calendar; home games shown as events
+- [[terps-home-games]] — umterps.com calendar; home games shown as events, away games as an option
 - [[umd-alerts]] — safety alerts; limited download, no AI, own notifications
 - [[maryland-athletics]] — umterps.com RSS; sports
 - [[umd-cs]] — CS department RSS at /feeds/news/all (beware the HTML "rss.xml")
@@ -21,16 +21,19 @@ Format: `[[page]]` — one-line summary.
 
 ## Components
 - [[today]] — what's next, and events that fit before it
-- [[event-planning]] — bookmarks, reminders, schedule matching, calendar drafts and widgets
-- [[class-schedule]] — section lookup on umd.io, term dates, busy time, changes, final exams and corrections
+- [[daily-brief]] — a few AI sentences on the day, each linked to its story
+- [[event-planning]] — bookmarks, reminders, schedule matching, calendar drafts, widgets and the Control Center button
+- [[class-schedule]] — section lookup, summer and part-term dates, course GPA, busy time, changes, final exams and corrections
 - [[registration-deadlines]] — add, drop and refund dates with reminders
+- [[registrar-dates]] — downloading exam times and deadlines, and when a page is rejected
 - [[siri]] — App Intents, spoken phrases, what Siri can answer
-- [[campus-map]] — building data, codes, matching event locations and classes
+- [[campus-map]] — building data, codes, matching event locations and classes, library hours
 - [[story-images]] — where photos come from, sizes, caching
 - [[refresh-pipeline]] — fetch → insert → prune → fill dates → summarize → notify
 - [[summarizer]] — Foundation Models, @Generable summary, language and fallback rules
 - [[translation]] — on-device translation of stories and list titles for non-English systems
 - [[full-story]] — the whole text in the app: where it comes from, format, fallbacks
+- [[spotlight]] — stories in the iPhone's search
 - [[feed-parsing]] — RSS/Atom, iCal, HTML list scraping, article extraction
 - [[data-model]] — FeedSource, Article (@Model), AppSettings
 - [[background-refresh]] — BGAppRefreshTask scheduling and debugging
@@ -84,3 +87,4 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-26-required-tests-request.md` — request to block merging until the tests pass
 - `raw/2026-12-26-full-story-request.md` — request to read whole stories in the app, with article page probes
 - `raw/2026-12-26-version-1-1-0-request.md` — request for version 1.1.0 and a changelog
+- `raw/2026-12-27-remaining-goals-request.md` — request to finish the open goals, with data source probes

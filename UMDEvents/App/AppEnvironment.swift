@@ -13,12 +13,16 @@ final class AppEnvironment {
     private(set) var isRefreshing = false
     private(set) var lastRefresh: Date?
     private(set) var lastFailures: [String: String] = [:]
+    /// Exam times and registration deadlines in use. Screens that show them read this to stay current.
+    private(set) var registrarDates = RegistrarDates.current
     /// Pending deep link from a tapped notification.
     var pendingArticleID: String?
     /// Building Siri was asked to show on the campus map.
     var pendingBuildingID: String?
     /// A deadline reminder was tapped.
     var pendingDeadlines = false
+    /// A screen the Control Center button or a shortcut asked for.
+    var pendingScreen: CampusScreen?
 
     private init() {
         do {
@@ -42,6 +46,7 @@ final class AppEnvironment {
         defer { isRefreshing = false }
 
         let settings = AppSettings.shared
+        async let datesChecked: Void = RegistrarDates.update()
         let report = await pipeline.refresh(
             sources: settings.enabledSources,
             knownSourceIDs: settings.knownSourceIDs,
@@ -53,6 +58,9 @@ final class AppEnvironment {
         lastFailures = report.failures
         lastRefresh = .now
         WidgetPublisher.publish(container: container, sources: settings.enabledSources)
+        await SpotlightIndex.update(container: container, sources: settings.enabledSources)
+        await datesChecked
+        if registrarDates != RegistrarDates.current { registrarDates = RegistrarDates.current }
         await syncReminders()
     }
 
@@ -63,12 +71,43 @@ final class AppEnvironment {
         if article.eventStart != nil { Task { await syncReminders() } }
     }
 
+    /// Call after anything that moves a class, exam or saved event. Also brings the class widget up to date.
     func syncReminders() async {
         let settings = AppSettings.shared
+        WidgetPublisher.publishClasses(settings: settings)
         await EventReminders.sync(
             container: container, lead: settings.eventReminderLead,
             exams: FinalExam.all(for: settings.classes, corrections: settings.examCorrections), examLead: settings.examReminderLead,
             deadlines: RegistrationDeadline.all.filter { settings.reminds($0.kind) }, deadlineLead: settings.deadlineLead)
+    }
+
+    private(set) var isWritingBrief = false
+    /// Failures today, so a brief that can't be written isn't tried all day.
+    @ObservationIgnored private var briefFailures: [String: Int] = [:]
+
+    /// Writes the day's brief if there isn't one yet. Only runs with the app open.
+    func updateBrief(force: Bool = false, now: Date = .now) async {
+        let settings = AppSettings.shared
+        let day = AcademicTerm.day(now), language = Summarizer.outputLocale.identifier
+        guard settings.showsDailyBrief, Summarizer.isAvailable, !isWritingBrief else { return }
+        if !force {
+            guard settings.dailyBrief?.day != day || settings.dailyBrief?.language != language, briefFailures[day, default: 0] < 2
+            else { return }
+        }
+        let enabled = Set(settings.enabledSources.map(\.id))
+        let articles = ((try? ModelContext(container).fetch(FetchDescriptor<Article>())) ?? [])
+            .filter { enabled.contains($0.sourceID) && settings.interests.contains($0.category) }
+        let items = DailyBrief.items(from: articles, now: now)
+        guard items.count >= DailyBrief.minimumItems else { return }
+        isWritingBrief = true
+        defer { isWritingBrief = false }
+        do {
+            let points = try await Summarizer.shared.brief(items)
+            guard !points.isEmpty else { return briefFailures[day, default: 0] += 1 }
+            settings.dailyBrief = DailyBrief(day: day, language: language, points: points)
+        } catch {
+            if !Summarizer.isTemporary(error) { briefFailures[day, default: 0] += 1 }
+        }
     }
 
     /// Gets the whole story for the article currently on screen, if it isn't stored yet.

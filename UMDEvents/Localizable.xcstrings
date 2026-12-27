@@ -1335,32 +1335,12 @@
         }
       }
     },
-    "Sections come from umd.io, an unofficial copy of the Schedule of Classes. Only the course and term are sent, and your schedule stays on this iPhone. Use Check for Changes to look for new times and rooms." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "班级信息来自 umd.io（非官方的 Schedule of Classes 数据）。查询时只发送课号和学期，课程表只保存在这台 iPhone 上。用“检查课程变动”可以查看新的时间和教室。"
-          }
-        }
-      }
-    },
     "Enter a course code like CMSC132 or CMSC132-0101." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "请输入课号，例如 CMSC132 或 CMSC132-0101。"
-          }
-        }
-      }
-    },
-    "No sections found for %@ this term." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "这个学期没有找到 %@ 的班级。"
           }
         }
       }
@@ -2205,32 +2185,12 @@
         }
       }
     },
-    "The next term’s dates aren’t in the app yet." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "下学期的日期还没有加入 App。"
-          }
-        }
-      }
-    },
     "Registrar’s Dates and Deadlines" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "学校注册办公室的日期页面"
-          }
-        }
-      }
-    },
-    "For standard-length classes, as posted on December 26, 2026. Later changes aren’t picked up, 12-week, winter and summer classes have other dates, and refunds depend on your student status. Confirm with the Registrar before you decide." : {
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "适用于标准学期课程，按 2026 年 12 月 26 日公布的日期整理，之后的变动不会自动更新。12 周、冬季和暑期课程的日期不同，退费也因学生身份而异。做决定前请向学校注册办公室确认。"
           }
         }
       }
@@ -2621,6 +2581,196 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "存储"
+          }
+        }
+      }
+    },
+    "Summer %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 年暑期"
+          }
+        }
+      }
+    },
+    "The next term’s dates aren’t posted yet." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下学期的日期还没有公布。"
+          }
+        }
+      }
+    },
+    "Read from the Registrar’s website %@. The app checks once a day when it refreshes." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@从教务处网站读取。App 刷新时每天检查一次。"
+          }
+        }
+      }
+    },
+    "As posted on December 26, 2026. The app couldn’t check the Registrar’s website yet." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "以 2026 年 12 月 26 日公布的内容为准。App 还没能检查教务处网站。"
+          }
+        }
+      }
+    },
+    "For standard-length classes. 12-week, winter and summer classes have other dates, and refunds depend on your student status. Confirm with the Registrar before you decide." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于标准时长的课程。12 周课程、冬季和暑期课程的日期不同，退款也取决于你的学生身份。做决定前请向教务处确认。"
+          }
+        }
+      }
+    },
+    "Sections come from umd.io, an unofficial copy of the Schedule of Classes, and from Testudo’s public listing. Only the course and term are sent, and your schedule stays on this iPhone. Use Check for Changes to look for new times and rooms." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "班级信息来自 umd.io（非官方的课程表副本）和 Testudo 的公开课程列表。只会发送课程和学期，你的课表只保存在这台 iPhone 上。点“检查课程变动”可以查找新的时间和教室。"
+          }
+        }
+      }
+    },
+    "No sections found for %@. The term’s classes may not be posted yet." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有找到 %@ 的班级。这个学期的课程可能还没有公布。"
+          }
+        }
+      }
+    },
+    "Average GPA in %@" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 平均 GPA"
+          }
+        }
+      }
+    },
+    "From PlanetTerp, a student-run, unofficial site. It covers past semesters and every instructor." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自 PlanetTerp，一个由学生运营的非官方网站。数据包含以往学期和所有老师。"
+          }
+        }
+      }
+    },
+    "Daily Brief" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每日简报"
+          }
+        }
+      }
+    },
+    "Rewrite" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新生成"
+          }
+        }
+      }
+    },
+    "Written by Apple Intelligence on this iPhone. It can make mistakes, so open the story to check." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 Apple 智能在这台 iPhone 上生成。内容可能有误，请打开原文核对。"
+          }
+        }
+      }
+    },
+    "Closed" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "闭馆"
+          }
+        }
+      }
+    },
+    "Loading today’s hours…" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加载今天的开放时间…"
+          }
+        }
+      }
+    },
+    "All Library Hours" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有图书馆的开放时间"
+          }
+        }
+      }
+    },
+    "Screen" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "页面"
+          }
+        }
+      }
+    },
+    "Open Screen" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开页面"
+          }
+        }
+      }
+    },
+    "Opens a part of UMD Events, such as the campus map." : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开 UMD Events 的某个页面，例如校园地图。"
+          }
+        }
+      }
+    },
+    "Open ${screen}" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开${screen}"
           }
         }
       }

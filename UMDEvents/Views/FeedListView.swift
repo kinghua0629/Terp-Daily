@@ -54,6 +54,13 @@ struct FeedListView: View {
         return plan.isEmpty ? nil : plan
     }
 
+    /// Only today's, and only in the same place as Today.
+    private var brief: DailyBrief? {
+        guard category == nil, !globalSearch, searchText.isEmpty, !filters.isActive, settings.showsDailyBrief,
+              let brief = settings.dailyBrief, brief.day == AcademicTerm.day(now) else { return nil }
+        return brief
+    }
+
     var body: some View {
         let today = today
         let matching = visibleArticles
@@ -67,6 +74,13 @@ struct FeedListView: View {
                 Section { AIStatusBanner(status: Summarizer.status) }
             }
             if let today { TodaySection(plan: today, now: now) }
+            if let brief {
+                let ids = Set(brief.points.map(\.articleID))
+                let sources = articles.filter { ids.contains($0.id) && settings.isEnabled(id: $0.sourceID) && !$0.isCancelled }
+                if !sources.isEmpty {
+                    DailyBriefSection(brief: brief, articles: Dictionary(sources.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }))
+                }
+            }
             ForEach(visible) { article in
                 NavigationLink(value: article.id) {
                     ArticleRow(article: article, isLead: article.id == leadID)
@@ -86,6 +100,11 @@ struct FeedListView: View {
                 now = .now
                 try? await Task.sleep(for: .seconds(60))
             }
+        }
+        .onChange(of: environment.lastRefresh, initial: true) { _, refreshed in
+            // After a refresh, so the summaries it is written from are there. Not tied to this screen staying open.
+            guard category == nil, !globalSearch, refreshed != nil else { return }
+            Task { await environment.updateBrief() }
         }
         .onChange(of: calendar.schedule == nil) { _, missing in
             if missing { filters.fitsSchedule = false }

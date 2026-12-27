@@ -1,4 +1,6 @@
+import CoreSpotlight
 import EventKit
+import SwiftData
 import SwiftUI
 
 enum AppTab: Hashable {
@@ -52,12 +54,18 @@ struct ContentView: View {
         .environment(calendar)
         .onOpenURL { url in
             if let id = CampusSnapshot.articleID(from: url) { environment.pendingArticleID = id }
+            if let id = ClassAgenda.buildingID(from: url) { environment.pendingBuildingID = id }
+        }
+        .onContinueUserActivity(CSSearchableItemActionType) { activity in
+            environment.pendingArticleID = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String
         }
         .onChange(of: settings.disabledSourceIDs) { _, _ in
             WidgetPublisher.publish(container: environment.container, sources: settings.enabledSources)
+            Task { await SpotlightIndex.update(container: environment.container, sources: settings.enabledSources) }
         }
         .onChange(of: settings.classes) { _, _ in calendar.reload() }
         .onChange(of: settings.examCorrections) { _, _ in calendar.reload() }
+        .onChange(of: environment.registrarDates) { _, _ in calendar.reload() }
         .alert("Calendar Access", isPresented: $calendar.showPermissionHelp) {
             Button("Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
@@ -82,6 +90,14 @@ struct ContentView: View {
             // `-openArticle <id>` opens a story on launch (for screenshots/manual testing).
             if let i = arguments.firstIndex(of: "-openArticle"), i + 1 < arguments.count {
                 environment.pendingArticleID = arguments[i + 1]
+            }
+            // `-sampleBrief` fills the Daily Brief with plain titles: the simulator has no model to write one.
+            if arguments.contains("-sampleBrief") {
+                let stored = (try? environment.container.mainContext.fetch(FetchDescriptor<Article>())) ?? []
+                let points = DailyBrief.items(from: stored).prefix(4).compactMap { item in
+                    stored.first { $0.id == item.articleID }.map { DailyBrief.Point(articleID: $0.id, text: $0.title) }
+                }
+                settings.dailyBrief = DailyBrief(day: AcademicTerm.day(.now), language: "en", points: Array(points))
             }
             #else
             let skipPrompt = false
@@ -119,6 +135,23 @@ struct ContentView: View {
             openInMore(RegistrationDeadlinesRoute())
             environment.pendingDeadlines = false
         }
+        .onChange(of: environment.pendingScreen, initial: true) { _, screen in
+            guard let screen else { return }
+            open(screen)
+            environment.pendingScreen = nil
+        }
+    }
+
+    private func open(_ screen: CampusScreen) {
+        switch screen {
+        case .map: return openInMore(CampusMapRoute())
+        case .deadlines: return openInMore(RegistrationDeadlinesRoute())
+        case .events: selection = .category(.events)
+        case .news: selection = .category(.news)
+        case .search: selection = .search
+        }
+        showSettings = false
+        paths[selection] = NavigationPath()
     }
 
     private func openInMore(_ route: some Hashable) {

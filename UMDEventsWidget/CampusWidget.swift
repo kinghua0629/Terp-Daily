@@ -139,6 +139,14 @@ struct CampusWidgetView: View {
 }
 
 @main
+struct CampusWidgets: WidgetBundle {
+    var body: some Widget {
+        CampusWidget()
+        NextClassWidget()
+        CampusControl()
+    }
+}
+
 struct CampusWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(kind: CampusSnapshot.kind, intent: AgendaIntent.self, provider: AgendaProvider()) {

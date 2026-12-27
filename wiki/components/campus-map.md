@@ -1,8 +1,8 @@
 ---
 type: component
 tags: [map, ui, events, classes]
-updated: 2026-12-25
-sources: [raw/2026-12-25-images-map-request.md]
+updated: 2026-12-27
+sources: [raw/2026-12-25-images-map-request.md, raw/2026-12-27-remaining-goals-request.md]
 ---
 # Campus map
 
@@ -14,4 +14,5 @@ More → Campus Map: an Apple map with 152 campus places. Code: `UMDEvents/Map/C
 - **Markers** show the building code, because names only fit when zoomed in. One kind is shown at a time by default; all 152 overlap at campus scale.
 - **Events**: `CampusBuilding.matching(location:)` reads the organizer's free text ("Baltimore Room, Stamp"). A match opens this map, anything else still opens an Apple Maps search. A bare code needs a room number, since KEY or CAR can be ordinary words. See [[event-planning]].
 - **Classes**: My Classes shows the buildings of the sections saved in [[class-schedule]].
+- **Library hours**: a library shows today's hours, read from the menu of lib.umd.edu when it is tapped and kept for an hour (`UMDEvents/Map/LibraryHours.swift`). The block names its date; any other day than today is ignored. Hornbake has two entries. Shady Grove isn't on this campus. Without an answer only the link to all hours is shown.
 - **Directions** open Apple Maps, which asks for the location itself. The app needs no location permission, so the map doesn't show where you are.

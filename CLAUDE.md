@@ -20,7 +20,8 @@ python3 tools/wiki_lint.py
   `project.pbxproj` edit. `UMDEvents/Info.plist` is excluded from resources there and merged with generated keys.
 - Hitting the real feeds without the simulator: compile a top-level `main.swift` together with `UMDEvents/Fetching/*.swift`,
   `UMDEvents/Models/FeedSource.swift`, `UMDEvents/Models/DefaultSources.swift` and `UMDEvents/Events/EventPlanning.swift` using `swiftc` (all macOS-compatible).
-- DEBUG-only launch flags for `xcrun simctl launch`: `-skipNotificationPrompt`, `-openArticle <articleID>`;
+- DEBUG-only launch flags for `xcrun simctl launch`: `-skipNotificationPrompt`, `-openArticle <articleID>`,
+  `-sampleBrief` (Daily Brief with plain titles, since the simulator has no model);
   add `-AppleLanguages "(zh-Hans)"` to test Chinese. Screenshot and sqlite recipes: `wiki/guides/testing-and-debugging.md`.
 - Simulator can't exercise AI summaries (`modelNotReady`) or translation (every pair `.unsupported`, so the
   button is force-shown under `targetEnvironment(simulator)`). Verify those on a device.

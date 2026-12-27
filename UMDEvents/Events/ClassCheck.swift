@@ -37,14 +37,20 @@ struct ClassCheck: Sendable {
     private mutating func add(_ section: ClassSection, listed: [ClassSection]?) {
         guard let listed else { return failed.append(section) }
         // Term, course and number all have to match: the lookup also returns longer section numbers.
-        guard let match = listed.first(where: { $0.id == section.id }) else { return missing.append(section) }
+        guard var match = listed.first(where: { $0.id == section.id }) else { return missing.append(section) }
+        if match.first == nil {
+            // The page with the dates may just have failed to load.
+            match.first = section.first
+            match.last = section.last
+        }
         if section.isScheduled(differentlyFrom: match) { changes.append(.init(saved: section, listed: match)) }
     }
 }
 
 extension ClassSection {
-    /// Times or rooms differ. A new instructor alone isn't worth asking about.
+    /// Times, rooms or dates differ. A new instructor alone isn't worth asking about.
     func isScheduled(differentlyFrom other: ClassSection) -> Bool {
         Set(meetings) != Set(other.meetings) || (lectureHasNoTime == true) != (other.lectureHasNoTime == true)
+            || first != other.first || last != other.last
     }
 }

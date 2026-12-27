@@ -7,6 +7,7 @@ struct RegistrationDeadlinesView: View {
     @Environment(AppEnvironment.self) private var environment
 
     var body: some View {
+        let checked = environment.registrarDates.checked
         let deadlines = RegistrationDeadline.upcoming()
         let terms = AcademicTerm.all.filter { term in deadlines.contains { $0.term == term.id } }
         List {
@@ -26,15 +27,22 @@ struct RegistrationDeadlinesView: View {
                 }
             }
             if deadlines.isEmpty {
-                Text("The next term’s dates aren’t in the app yet.").foregroundStyle(.secondary)
+                Text("The next term’s dates aren’t posted yet.").foregroundStyle(.secondary)
             }
 
             Section {
-                Link(destination: RegistrationDeadline.page) {
+                Link(destination: RegistrationDeadline.page(for: terms.first?.id)) {
                     Label("Registrar’s Dates and Deadlines", systemImage: "safari")
                 }
             } footer: {
-                Text("For standard-length classes, as posted on December 26, 2026. Later changes aren’t picked up, 12-week, winter and summer classes have other dates, and refunds depend on your student status. Confirm with the Registrar before you decide.")
+                VStack(alignment: .leading, spacing: 8) {
+                    if let checked {
+                        Text("Read from the Registrar’s website \(checked.formatted(.relative(presentation: .named))). The app checks once a day when it refreshes.")
+                    } else {
+                        Text("As posted on December 26, 2026. The app couldn’t check the Registrar’s website yet.")
+                    }
+                    Text("For standard-length classes. 12-week, winter and summer classes have other dates, and refunds depend on your student status. Confirm with the Registrar before you decide.")
+                }
             }
         }
         .navigationTitle("Registration Deadlines")
