@@ -101,3 +101,6 @@ Every push to `main` that passes the tests now updates one `nightly` pre-release
 
 ## [2026-12-26] change | Tests required before merging
 Added a GitHub ruleset that blocks merging into `main` until the `test` check passes ([[ci-and-releases]]).
+
+## [2026-12-26] change | README screenshots
+Added five screenshots to the README at the user's request, taken in the simulator with live events and two real Spring 2027 sections. How to retake them: [[testing-and-debugging]].
