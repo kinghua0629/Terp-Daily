@@ -1,15 +1,15 @@
 ---
 type: guide
 tags: [guide, testing]
-updated: 2026-12-25
+updated: 2026-12-26
 sources: [raw/2026-11-02-simulator-findings.md]
 ---
 # Testing & debugging
 
-Current verification status: see [[overview]].
+Current verification status: see [[overview]]. GitHub runs the tests too, see [[ci-and-releases]].
 
 ```sh
-# unit tests (Swift Testing, 59 tests)
+# unit tests (Swift Testing)
 xcodebuild test -scheme UMDEvents -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath build
 # launch in Chinese, skip the notification prompt, open a story directly (DEBUG-only flags)
 xcrun simctl launch <device> com.kinghua.UMDEvents -AppleLanguages "(zh-Hans)" -AppleLocale zh_CN \
