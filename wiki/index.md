@@ -80,3 +80,4 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-26-beta-3-ideas-request.md` — request to build the Beta 3 ideas, with poster and section probes
 - `raw/2026-12-26-github-actions-request.md` — request for test and packaging Actions, with runner findings
 - `raw/2026-12-26-nightly-request.md` — request for a nightly build of every commit
+- `raw/2026-12-26-required-tests-request.md` — request to block merging until the tests pass

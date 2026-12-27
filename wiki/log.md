@@ -98,3 +98,6 @@ Added a workflow that runs the tests on pull requests and `main`, and adds an un
 
 ## [2026-12-26] change | Nightly builds
 Every push to `main` that passes the tests now updates one `nightly` pre-release ([[ci-and-releases]]). The publish step was only rehearsed with a stand-in for `gh`. The earlier workflow ran on GitHub: all tests pass with Xcode 26.6.
+
+## [2026-12-26] change | Tests required before merging
+Added a GitHub ruleset that blocks merging into `main` until the `test` check passes ([[ci-and-releases]]).

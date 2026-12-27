@@ -2,7 +2,7 @@
 type: guide
 tags: [guide, ci, releases]
 updated: 2026-12-26
-sources: [raw/2026-12-26-github-actions-request.md, raw/2026-12-26-nightly-request.md]
+sources: [raw/2026-12-26-github-actions-request.md, raw/2026-12-26-nightly-request.md, raw/2026-12-26-required-tests-request.md]
 ---
 # CI and releases
 
@@ -10,6 +10,13 @@ sources: [raw/2026-12-26-github-actions-request.md, raw/2026-12-26-nightly-reque
 
 - **test**: all tests and the wiki lint, on every pull request, push to `main` and published release. A failed run keeps its `.xcresult` for 7 days.
 - **package**: after the tests pass, builds an unsigned `.ipa`. A push to `main` updates the nightly; a published release gets `UMDEvents-<tag>-unsigned.ipa`.
+
+## Merging needs passing tests
+The GitHub ruleset "Tests must pass on main" requires the `test` check, for administrators too. It is a repository setting (Settings → Rules → Rulesets), not a file here.
+
+- Commits that haven't passed can't be pushed straight to `main` either, so every change needs a pull request.
+- The check is matched by the job's name. Renaming `test` in the workflow, or skipping it for some files, leaves pull requests waiting forever until the ruleset is changed too.
+- The tests compile a debug build. The release build is only compiled after merging, for the nightly.
 
 ## Nightly
 One pre-release called `nightly` is updated after every push to `main` that passes the tests, so its page and download link stay the same. Its tag moves to the commit that was built; run `git fetch --tags --force` to follow it.
