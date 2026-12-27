@@ -29,7 +29,8 @@ Format: `[[page]]` — one-line summary.
 - [[story-images]] — where photos come from, sizes, caching
 - [[refresh-pipeline]] — fetch → insert → prune → fill dates → summarize → notify
 - [[summarizer]] — Foundation Models, @Generable summary, language and fallback rules
-- [[translation]] — on-device Translate button for non-English systems
+- [[translation]] — on-device translation of stories and list titles for non-English systems
+- [[full-story]] — the whole text in the app: where it comes from, format, fallbacks
 - [[feed-parsing]] — RSS/Atom, iCal, HTML list scraping, article extraction
 - [[data-model]] — FeedSource, Article (@Model), AppSettings
 - [[background-refresh]] — BGAppRefreshTask scheduling and debugging
@@ -81,3 +82,4 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-26-github-actions-request.md` — request for test and packaging Actions, with runner findings
 - `raw/2026-12-26-nightly-request.md` — request for a nightly build of every commit
 - `raw/2026-12-26-required-tests-request.md` — request to block merging until the tests pass
+- `raw/2026-12-26-full-story-request.md` — request to read whole stories in the app, with article page probes

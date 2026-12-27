@@ -1,7 +1,7 @@
 ---
 type: component
 tags: [component, swiftdata]
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 # Data model
 
@@ -16,7 +16,7 @@ updated: 2026-12-25
   - state: `enriched`, `isRead`, `notified`, `isSaved`, `hasFreeFood`, `isCancelled`
 - `categoryRaw` is stored as a String so `#Predicate` can filter on it.
 - Helpers: `apply(page:)`, `apply(summary:language:)`, `apply(translatedTitle:summary:language:)`,
-  `displaySummary`, `fallbackSummary`, `listTitle`, `needsPageFetch`.
+  `displaySummary`, `fallbackSummary`, `listTitle`, `needsPageFetch`, `fullText` ([[full-story]]).
 - Schema changes so far are additive (lightweight migration). Use a `VersionedSchema` before any rename or removal.
 - `AppSettings` (UserDefaults): disabled source IDs, custom sources, notify categories (default news/sports/department),
   refresh interval (default 1 h), `knownSourceIDs`, `eventReminderLead` (seconds, default 1800, 0 = off), `notifySavedChanges` (default on).

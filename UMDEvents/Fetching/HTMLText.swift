@@ -31,12 +31,16 @@ enum HTMLText {
         return String(s[range])
     }
 
+    /// Drops comments and elements that aren't body text, such as scripts and figures.
+    static func withoutHidden(_ html: String) -> String {
+        replace(hiddenBlocks, in: replace(comments, in: html, with: ""), with: " ")
+    }
+
     /// Converts an HTML fragment to readable plain text.
     static func plain(_ html: String) -> String {
         var s = html
         if s.contains("<") {
-            s = replace(comments, in: s, with: "")
-            s = replace(hiddenBlocks, in: s, with: " ")
+            s = withoutHidden(s)
             s = replace(blockBreak, in: s, with: "\n")
             s = replace(tag, in: s, with: "")
         }

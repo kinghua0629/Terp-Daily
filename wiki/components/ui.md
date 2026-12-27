@@ -12,7 +12,7 @@ updated: 2026-12-26
 - `ArticleRow`: unread dot, source, ✨ when an AI summary exists, relative date (hidden when `dateIsEstimated`),
   `listTitle`, event time/location, 3-line summary, and a photo when there is one ([[story-images]]).
 - `ArticleDetailView`: title, [[translation]] button, date or event info, `SummaryCard` (AI or original, key points,
-  "Summarizing on device…"), "Read Full Article" (SFSafariViewController), share. Marks the article read and
+  "Summarizing on device…"), the [[full-story]] under an "Open Original Page" button ("Read Full Article" when there is no text; both open SFSafariViewController), share. Marks the article read and
   summarizes on demand.
 - `WelcomeView`: first-run welcome with category interests, Get Started and Explore Everything. Preferences persist in UserDefaults and can be changed in Settings. Notification permission is requested after completion.
 - `SettingsView`: editable interests, AI status, per-category notification toggles, refresh interval, test notification, per-source

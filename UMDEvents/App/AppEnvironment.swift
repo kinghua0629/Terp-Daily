@@ -71,6 +71,15 @@ final class AppEnvironment {
             deadlines: RegistrationDeadline.all.filter { settings.reminds($0.kind) }, deadlineLead: settings.deadlineLead)
     }
 
+    /// Gets the whole story for the article currently on screen, if it isn't stored yet.
+    func loadFullText(_ article: Article) async {
+        guard article.needsFullText, let url = article.link else { return }
+        let result = await ArticleTextExtractor.load(url)
+        if case .retryLater = result, article.enriched { return }
+        article.finishEnrichment(result)
+        try? container.mainContext.save()
+    }
+
     /// On-demand summary for the article currently on screen.
     func summarize(_ article: Article) async {
         guard Summarizer.isAvailable, !article.hasAISummary, !article.isSafetyAlert else { return }

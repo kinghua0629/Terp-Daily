@@ -2,6 +2,7 @@ import SwiftUI
 
 /// The top of the All tab: what's next, then events that fit before it. Times are campus time.
 struct TodaySection: View {
+    @Environment(AppSettings.self) private var settings
     let plan: TodayPlan
     let now: Date
 
@@ -28,7 +29,7 @@ struct TodaySection: View {
 
     private func row(_ event: Article) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(event.listTitle).font(.headline).lineLimit(2)
+            Text(settings.showsOriginalTitles ? event.title : event.listTitle).font(.headline).lineLimit(2)
             HStack(spacing: 6) {
                 if event.hasFreeFood {
                     Image(systemName: "fork.knife").foregroundStyle(.green).accessibilityLabel("Free Food")
