@@ -56,7 +56,8 @@ struct FeedListView: View {
 
     var body: some View {
         let today = today
-        let visible = today.map { plan in visibleArticles.filter { !plan.lists($0) } } ?? visibleArticles
+        let matching = visibleArticles
+        let visible = today.map { plan in matching.filter { !plan.lists($0) } } ?? matching
         // The first story gets a large picture, like a front page. Search results stay compact.
         let leadID = globalSearch || !searchText.isEmpty ? nil : visible.first?.id
         List {
@@ -79,6 +80,7 @@ struct FeedListView: View {
             }
         }
         .listStyle(.plain)
+        .modifier(TitleTranslation(articles: matching))
         .task {
             while !Task.isCancelled {
                 now = .now
@@ -189,6 +191,7 @@ struct AIStatusBanner: View {
 
 struct ArticleRow: View {
     @Environment(CalendarAccess.self) private var calendar
+    @Environment(AppSettings.self) private var settings
     @Environment(\.dynamicTypeSize) private var typeSize
     let article: Article
     var isLead = false
@@ -234,7 +237,7 @@ struct ArticleRow: View {
     }
 
     @ViewBuilder private var details: some View {
-        Text(article.listTitle)
+        Text(settings.showsOriginalTitles ? article.title : article.listTitle)
             .font(.headline)
             .lineLimit(3)
         if let start = article.eventStart {

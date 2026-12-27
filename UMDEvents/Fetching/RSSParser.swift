@@ -110,7 +110,7 @@ final class RSSParser: NSObject, XMLParserDelegate {
         let summaryHTML = f["description"] ?? f["summary"] ?? ""
         let contentHTML = f["content:encoded"] ?? f["content"]
         var summary = HTMLText.plain(summaryHTML)
-        let content = contentHTML.map { String(HTMLText.plain($0).prefix(Self.maxContentLength)) }
+        let content = contentHTML.map { StoryText.fromFragment($0) }
         if summary.isEmpty, let content { summary = content }
 
         let image = media.lazy.compactMap { FeedImage.resolve($0, base: link) }.first

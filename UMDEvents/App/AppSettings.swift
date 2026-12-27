@@ -19,6 +19,7 @@ final class AppSettings {
         static let alerts = "notifySafetyAlerts"
         static let classes = "classSections"
         static let examCorrections = "examCorrections"
+        static let originalTitles = "showsOriginalTitles"
     }
 
     var hasCompletedWelcome: Bool {
@@ -101,6 +102,14 @@ final class AppSettings {
         didSet { defaults.set(try? JSONEncoder().encode(examCorrections), forKey: Keys.examCorrections) }
     }
 
+    /// Lists show original titles even where there is a translation.
+    var showsOriginalTitles: Bool {
+        didSet { defaults.set(showsOriginalTitles, forKey: Keys.originalTitles) }
+    }
+
+    /// The same choice for code outside the main actor, such as notifications and widgets.
+    nonisolated static var prefersOriginalTitles: Bool { UserDefaults.standard.bool(forKey: "showsOriginalTitles") }
+
     /// Sources fetched successfully at least once (their backlog is never notified).
     var knownSourceIDs: Set<String> {
         didSet { defaults.set(Array(knownSourceIDs), forKey: Keys.known) }
@@ -130,6 +139,7 @@ final class AppSettings {
             .flatMap { try? JSONDecoder().decode([ClassSection].self, from: $0) } ?? []
         examCorrections = defaults.data(forKey: Keys.examCorrections)
             .flatMap { try? JSONDecoder().decode([String: ExamCorrection].self, from: $0) } ?? [:]
+        showsOriginalTitles = defaults.bool(forKey: Keys.originalTitles)
         knownSourceIDs = Set(defaults.stringArray(forKey: Keys.known) ?? [])
     }
 

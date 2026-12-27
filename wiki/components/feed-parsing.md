@@ -1,7 +1,7 @@
 ---
 type: component
 tags: [component, parsing, networking]
-updated: 2026-12-25
+updated: 2026-12-26
 sources: [raw/2026-11-02-feed-probe.md]
 ---
 # Feed parsing & fetching
@@ -14,7 +14,8 @@ All in `UMDEvents/Fetching/`, dependency-free ([[regex-html-instead-of-swiftsoup
 | `RSSParser.swift` | `XMLParser` delegate for RSS 2.0 + Atom (`link@href`, `id`, `updated`, `content:encoded`, CDATA) |
 | `ICalParser.swift` | Unfolds lines, `PROP;PARAM=x:value`, UTC/TZID/date-only times (default America/New_York), unescapes `\n \, \;` |
 | `HTMLListScraper.swift` | `htmlList` sources: anchors matching `HTMLListRule.linkPattern`, aria-label prefix titles, `splitLeadingDate`, `trailingDate` (date element directly before a link) |
-| `ArticleTextExtractor.swift` | Article page → `og:title`, `og:description`, `article:published_time`, `<p>` text inside `<article>`/`<main>` (≤8000 chars) |
+| `ArticleTextExtractor.swift` | Article page → `og:title`, `og:description`, `article:published_time`, story text, or `<p>` text inside `<article>`/`<main>` when the site is unknown |
+| `StoryText.swift` | Finds and stores the [[full-story]] as marked plain text (≤40,000 chars) |
 | `HTMLText.swift` | `plain()`, `decodeEntities`, `attribute`, `metaContent`, `paragraphs` |
 | `DateParsing.swift` | ISO 8601 (with/without fractional seconds) + several RFC 822 variants |
 

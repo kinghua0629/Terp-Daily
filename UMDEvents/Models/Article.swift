@@ -18,8 +18,10 @@ final class Article {
 
     /// Short description from the feed (or og:description), plain text.
     var rawSummary: String
-    /// Longer plain-text body used as input for summarization.
+    /// The story's text (see StoryText). Also the input for summarization.
     var content: String?
+    /// False while the article page may still have more or cleaner text than `content`.
+    var fullTextChecked: Bool = false
 
     var aiHeadline: String?
     var aiSummary: String?
@@ -30,6 +32,7 @@ final class Article {
     /// On-device translation of the original title/summary (see TranslationSupport).
     var translatedTitle: String?
     var translatedSummary: String?
+    var translatedContent: String?
     var translationLanguage: String?
 
     /// True when the feed had no date and `published` is just the first-seen time.
@@ -61,6 +64,9 @@ final class Article {
         isAllDay = item.isAllDay
         rawSummary = item.summary
         content = item.content
+        if let content = item.content {
+            fullTextChecked = content.count >= Self.fullTextLength && !StoryText.looksCutOff(content)
+        }
     }
 
     enum EventChange { case cancelled, updated }
@@ -88,9 +94,7 @@ final class Article {
             aiKeyPoints = []
             aiLanguage = nil
             summaryAttempts = 0
-            translatedTitle = nil
-            translatedSummary = nil
-            translationLanguage = nil
+            clearTranslation()
         }
         if link != item.link { linkString = item.link?.absoluteString }
         if hasFreeFood != item.hasFreeFood { hasFreeFood = item.hasFreeFood }
@@ -124,7 +128,7 @@ final class Article {
     /// Summary shown when no AI summary exists.
     var fallbackSummary: String {
         if !rawSummary.isEmpty { return rawSummary }
-        if let content, !content.isEmpty { return String(content.prefix(400)) }
+        if let content, !content.isEmpty { return StoryText.teaser(content, length: 400) }
         return ""
     }
 
@@ -137,13 +141,70 @@ final class Article {
 
     /// Title for lists: the translation into the current system language when there is one.
     var listTitle: String {
-        hasTranslation(for: TranslationSupport.targetKey) ? translatedTitle ?? title : title
+        guard !AppSettings.prefersOriginalTitles, hasTranslation(for: TranslationSupport.targetKey) else { return title }
+        return translatedTitle ?? title
     }
 
-    func apply(translatedTitle: String?, summary: String?, language: String) {
-        self.translatedTitle = translatedTitle
-        self.translatedSummary = summary
-        translationLanguage = language
+    // MARK: - Full text
+
+    private static let fullTextLength = 600
+
+    /// The story to read in the app. Nil when there is nothing beyond the summary.
+    var fullText: String? {
+        guard eventStart == nil, !isSafetyAlert, let content,
+              content.count >= 200, content.count > rawSummary.count else { return nil }
+        return content
+    }
+
+    /// Whether opening the story should first look at its page.
+    var needsFullText: Bool { !fullTextChecked && eventStart == nil && !isSafetyAlert && link != nil }
+
+    // MARK: - Translation
+
+    private static let titleKey = "title", summaryKey = "summary", bodyKey = "body."
+
+    /// What a translation into the language still lacks, by the key `apply(translations:)` expects.
+    func untranslated(for language: String) -> [(key: String, text: String)] {
+        let current = translationLanguage == language
+        var texts: [(key: String, text: String)] = []
+        if !current || translatedTitle == nil { texts.append((Self.titleKey, title)) }
+        if !current || translatedSummary == nil, !fallbackSummary.isEmpty {
+            texts.append((Self.summaryKey, fallbackSummary))
+        }
+        if !current || translatedContent == nil, let fullText {
+            texts += StoryText.blocks(fullText).enumerated().map { (Self.bodyKey + String($0.offset), $0.element.text) }
+        }
+        return texts
+    }
+
+    func apply(translatedTitle: String, language: String) {
+        apply(translations: [Self.titleKey: translatedTitle], of: nil, language: language)
+    }
+
+    /// Stores translations of any of the texts from `untranslated(for:)`.
+    /// - Parameter source: `content` when they were requested. The body is left out if it changed since.
+    func apply(translations: [String: String], of source: String?, language: String) {
+        if translationLanguage != language {
+            clearTranslation()
+            translationLanguage = language
+        }
+        if let title = translations[Self.titleKey] { translatedTitle = title }
+        if let summary = translations[Self.summaryKey] { translatedSummary = summary }
+        guard let source, source == content, translations.keys.contains(where: { $0.hasPrefix(Self.bodyKey) }) else { return }
+        translatedContent = StoryText.join(StoryText.blocks(source).enumerated().map { index, block in
+            var block = block
+            if let text = translations[Self.bodyKey + String(index)] {
+                block.text = text.split(whereSeparator: \.isNewline).joined(separator: " ")
+            }
+            return block
+        })
+    }
+
+    private func clearTranslation() {
+        translatedTitle = nil
+        translatedSummary = nil
+        translatedContent = nil
+        translationLanguage = nil
     }
 
     var textForSummary: String {
@@ -172,8 +233,10 @@ final class Article {
         case .page(let page):
             apply(page: page)
             enriched = true
+            fullTextChecked = true
         case .unavailable:
             enriched = true
+            fullTextChecked = true
         case .retryLater:
             // Give up after a day so a dead site can't hold up newer stories.
             enriched = now.timeIntervalSince(firstSeen) > 86_400
@@ -196,9 +259,15 @@ final class Article {
 
     func apply(page: ArticlePage) {
         if let image = page.imageURL { imageURL = image }
-        if page.body.count > (content?.count ?? 0) { content = page.body }
+        // The text around a story can make a rough copy longer than the story itself.
+        let length = content?.count ?? 0
+        if page.body.count > length || (page.isWholeStory && page.body.count * 2 > length), page.body != content {
+            content = page.body
+            translatedContent = nil
+        }
         if rawSummary.isEmpty, let description = page.description, !description.isEmpty {
             rawSummary = description
+            translatedSummary = nil
         }
         if dateIsEstimated, let date = page.published, date <= .now {
             published = date
@@ -206,6 +275,7 @@ final class Article {
         }
         if titleLooksTruncated, let pageTitle = page.title, !pageTitle.isEmpty {
             title = pageTitle
+            translatedTitle = nil
         }
     }
 

@@ -104,3 +104,6 @@ Added a GitHub ruleset that blocks merging into `main` until the `test` check pa
 
 ## [2026-12-26] change | README screenshots
 Added five screenshots to the README at the user's request, taken in the simulator with live events and two real Spring 2027 sections. How to retake them: [[testing-and-debugging]].
+
+## [2026-12-26] change | Whole stories in the app
+Stories show their full text below the summary ([[full-story]]). The Translate button now covers that text, and lists can translate all their titles at once ([[translation]]). Article pages give cleaner text than before, with lists and subheadings and without footers. Retook the README screenshots and added one of a sample story. Upgrading was checked with a copy of an older store. Real translation still needs a device.

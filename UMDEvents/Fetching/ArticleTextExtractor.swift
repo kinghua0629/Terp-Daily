@@ -4,6 +4,8 @@ struct ArticlePage: Sendable, Equatable {
     var title: String?
     var description: String?
     var body: String
+    /// The page marks where the story is, so `body` is all of it and nothing else.
+    var isWholeStory = false
     var published: Date? = nil
     var imageURL: URL?
 }
@@ -46,9 +48,11 @@ enum ArticleTextExtractor {
             if body.count + p.count > maxBodyLength { break }
             body += body.isEmpty ? p : "\n\n" + p
         }
+        let story = StoryText.fromPage(html)
         let published = DateParsing.parse(HTMLText.metaContent("article:published_time", in: html)
             ?? HTMLText.metaContent("og:published_time", in: html))
-        return ArticlePage(title: title, description: description, body: body, published: published,
+        return ArticlePage(title: title, description: description, body: story ?? body,
+                           isWholeStory: story != nil, published: published,
                            imageURL: FeedImage.page(in: html, body: scope, base: baseURL))
     }
 

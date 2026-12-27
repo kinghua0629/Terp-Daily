@@ -19,7 +19,7 @@ python3 tools/wiki_lint.py
 - The project uses folder-synchronized groups: new files under `UMDEvents/` or `UMDEventsTests/` need no
   `project.pbxproj` edit. `UMDEvents/Info.plist` is excluded from resources there and merged with generated keys.
 - Hitting the real feeds without the simulator: compile a top-level `main.swift` together with `UMDEvents/Fetching/*.swift`,
-  `UMDEvents/Models/FeedSource.swift` and `UMDEvents/Models/DefaultSources.swift` using `swiftc` (all macOS-compatible).
+  `UMDEvents/Models/FeedSource.swift`, `UMDEvents/Models/DefaultSources.swift` and `UMDEvents/Events/EventPlanning.swift` using `swiftc` (all macOS-compatible).
 - DEBUG-only launch flags for `xcrun simctl launch`: `-skipNotificationPrompt`, `-openArticle <articleID>`;
   add `-AppleLanguages "(zh-Hans)"` to test Chinese. Screenshot and sqlite recipes: `wiki/guides/testing-and-debugging.md`.
 - Simulator can't exercise AI summaries (`modelNotReady`) or translation (every pair `.unsupported`, so the
@@ -41,7 +41,7 @@ python3 tools/wiki_lint.py
   picks the tab from the sourceID prefix.
 - **Fallback chain for summary text:** `aiSummary` → `rawSummary` (feed/og:description) → start of `content`.
   `Summarizer` (actor) writes in the system language when the model supports it, otherwise English; after 2 failures it
-  stops retrying. Translation covers only the original title and summary, since the AI text is already localized.
+  stops retrying. Translation covers only the original title, summary and full text, since the AI text is already localized.
 - **HTML handling** is regex-based (`UMDEvents/Fetching/HTMLText.swift`), deliberately without SwiftSoup.
 
 ## Invariants

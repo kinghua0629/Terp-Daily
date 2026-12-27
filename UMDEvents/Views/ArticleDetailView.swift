@@ -7,6 +7,7 @@ struct ArticleDetailView: View {
     @Environment(AppEnvironment.self) private var environment
     @Query private var results: [Article]
     @State private var isSummarizing = false
+    @State private var isLoadingText = false
     @State private var showSafari = false
     @State private var canTranslate = false
     @State private var showTranslation = true
@@ -61,7 +62,12 @@ struct ArticleDetailView: View {
                     }
                 }
 
-                SummaryCard(article: article, isSummarizing: isSummarizing, showTranslation: translated)
+                let fullText = article.fullText
+                // Without a summary of its own, the card would only repeat how the story starts.
+                if fullText == nil || article.hasAISummary || isSummarizing || !article.rawSummary.isEmpty {
+                    SummaryCard(article: article, isSummarizing: isSummarizing, showTranslation: translated,
+                                isShortened: fullText != nil)
+                }
 
                 if article.isSafetyAlert {
                     Text("This app checks for alerts only when it refreshes. For emergencies, rely on official UMD Alerts messages.")
@@ -70,16 +76,26 @@ struct ArticleDetailView: View {
                 }
 
                 if let url = article.link {
-                    Button {
-                        showSafari = true
-                    } label: {
-                        Label(article.eventStart == nil ? "Read Full Article" : "View Event", systemImage: "safari")
-                            .frame(maxWidth: .infinity)
+                    Group {
+                        if fullText != nil {
+                            linkButton("Open Original Page").buttonStyle(.bordered)
+                        } else {
+                            linkButton(article.eventStart == nil ? "Read Full Article" : "View Event")
+                                .buttonStyle(.borderedProminent)
+                        }
                     }
-                    .buttonStyle(.borderedProminent)
                     .controlSize(.large)
                     .sheet(isPresented: $showSafari) {
                         SafariView(url: url).ignoresSafeArea()
+                    }
+                }
+
+                if let fullText {
+                    StoryTextView(text: translated ? article.translatedContent ?? fullText : fullText)
+                } else if isLoadingText {
+                    HStack(spacing: 8) {
+                        ProgressView()
+                        Text("Loading the full story…").font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -101,18 +117,20 @@ struct ArticleDetailView: View {
         }
         .task(id: article.id) {
             article.isRead = true
-            if TranslationSupport.isNeeded {
-                #if targetEnvironment(simulator)
-                // The Simulator reports every pair as unsupported; show the button anyway for UI work.
-                canTranslate = true
-                #else
-                canTranslate = await TranslationSupport.isSupported()
-                #endif
-            }
+            canTranslate = await TranslationSupport.isOffered()
+            isLoadingText = true
+            await environment.loadFullText(article)
+            isLoadingText = false
             guard !article.hasAISummary, !article.isSafetyAlert, article.summaryAttempts < 2, Summarizer.isAvailable else { return }
             isSummarizing = true
             await environment.summarize(article)
             isSummarizing = false
+        }
+    }
+
+    private func linkButton(_ title: LocalizedStringKey) -> some View {
+        Button { showSafari = true } label: {
+            Label(title, systemImage: "safari").frame(maxWidth: .infinity)
         }
     }
 
@@ -126,24 +144,22 @@ struct ArticleDetailView: View {
         }
     }
 
-    /// Translates the original title and summary. The first time, the system may ask the
-    /// user to download the language; everything then runs on device.
+    /// Translates whatever isn't translated yet: title, original summary and full story. The first time,
+    /// the system may ask the user to download the language; everything then runs on device.
     private func translate(_ article: Article, using session: TranslationSession) async {
         defer { isTranslating = false }
-        var requests = [TranslationSession.Request(sourceText: article.title, clientIdentifier: "title")]
-        if !article.fallbackSummary.isEmpty {
-            requests.append(TranslationSession.Request(sourceText: article.fallbackSummary, clientIdentifier: "summary"))
-        }
+        let language = TranslationSupport.targetKey
+        let source = article.content
         do {
-            let responses = try await session.translations(from: requests)
-            let byID = Dictionary(responses.compactMap { r in r.clientIdentifier.map { ($0, r.targetText) } },
-                                  uniquingKeysWith: { first, _ in first })
-            article.apply(translatedTitle: byID["title"], summary: byID["summary"],
-                          language: TranslationSupport.targetKey)
+            let translations = try await session.translate(article.untranslated(for: language))
+            article.apply(translations: translations, of: source, language: language)
             showTranslation = true
         } catch {
+            if Task.isCancelled { return }
             translationFailed = true
         }
+        // Left set, it would run again each time this screen reappears.
+        translationConfig = nil
     }
 }
 
@@ -159,12 +175,17 @@ private struct TranslateButton: View {
             if isTranslating {
                 ProgressView().controlSize(.small)
                 Text("Translating…").foregroundStyle(.secondary)
-            } else if article.hasTranslation(for: TranslationSupport.targetKey) {
-                Button(showTranslation ? "Show Original" : "Show Translation", systemImage: "translate") {
-                    showTranslation.toggle()
-                }
             } else {
-                Button("Translate", systemImage: "translate", action: translate)
+                let language = TranslationSupport.targetKey
+                // The list may have translated the title alone.
+                if !article.untranslated(for: language).isEmpty {
+                    Button("Translate", systemImage: "translate", action: translate)
+                }
+                if article.hasTranslation(for: language) {
+                    Button(showTranslation ? "Show Original" : "Show Translation", systemImage: "translate") {
+                        showTranslation.toggle()
+                    }
+                }
             }
             if failed {
                 Text("Translation failed. Try again later.").foregroundStyle(.red)
@@ -216,6 +237,8 @@ private struct SummaryCard: View {
     let article: Article
     let isSummarizing: Bool
     var showTranslation = false
+    /// The full story follows, so a long original summary needn't be shown whole.
+    var isShortened = false
 
     private var originalSummary: String {
         if showTranslation, let translated = article.translatedSummary { return translated }
@@ -250,7 +273,7 @@ private struct SummaryCard: View {
             if let summary = article.aiSummary {
                 Text(summary)
             } else if !originalSummary.isEmpty {
-                Text(originalSummary)
+                Text(originalSummary).lineLimit(isShortened ? 6 : nil)
             } else if !isSummarizing {
                 Text("No summary available.").foregroundStyle(.secondary)
             }

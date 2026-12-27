@@ -2,19 +2,19 @@
 
 [![CI](https://github.com/kinghua0629/UMD-Events/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kinghua0629/UMD-Events/actions/workflows/ci.yml)
 
-A SwiftUI iPhone app for UMD news and campus events. Feeds, optional Apple Intelligence summaries, bookmarks and schedule matching run locally.
+A SwiftUI iPhone app for UMD news and campus events. Feeds, full stories, optional Apple Intelligence summaries, translation, bookmarks and schedule matching run locally.
 
 ## Screenshots
 
-| Today | Events | Class schedule |
+| Today | Events | Full story |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/today.png" width="240" alt="The All tab with a Today section listing the next three campus events"> | <img src="docs/screenshots/events.png" width="240" alt="Events with free food and schedule filters, each marked as available"> | <img src="docs/screenshots/classes.png" width="240" alt="Two classes with their final exams and a warning that the exams overlap"> |
-| What's next, and events that fit before it | Filter by free food or your schedule | Class times, and final exams that clash |
+| <img src="docs/screenshots/today.png" width="240" alt="The All tab with a Today section listing the next three campus events"> | <img src="docs/screenshots/events.png" width="240" alt="Events with free food and schedule filters, each marked as available"> | <img src="docs/screenshots/story.png" width="240" alt="A sample story with its summary, a button for the original page and the full text"> |
+| What's next, and events that fit before it | Filter by free food or your schedule | Read the whole story in the app (sample text) |
 
-| Campus map | Registration deadlines |
-| :---: | :---: |
-| <img src="docs/screenshots/map.jpg" width="240" alt="Campus map with building codes on pins"> | <img src="docs/screenshots/deadlines.png" width="240" alt="Spring 2027 registration deadlines with reminder bells"> |
-| Find a building by name or code | Days left, with reminders you choose |
+| Class schedule | Campus map | Registration deadlines |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/classes.png" width="240" alt="Two classes with their final exams and a warning that the exams overlap"> | <img src="docs/screenshots/map.jpg" width="240" alt="Campus map with building codes on pins"> | <img src="docs/screenshots/deadlines.png" width="240" alt="Spring 2027 registration deadlines with reminder bells"> |
+| Class times, and final exams that clash | Find a building by name or code | Days left, with reminders you choose |
 
 ## Run and test
 
