@@ -35,7 +35,7 @@ enum CampusScreen: String, AppEnum {
 
 struct OpenScreenIntent: AppIntent {
     static let title: LocalizedStringResource = "Open Screen"
-    static let description = IntentDescription("Opens a part of UMD Events, such as the campus map.")
+    static let description = IntentDescription("Opens a part of Terp Daily, such as the campus map.")
     static let supportedModes: IntentModes = .foreground
 
     @Parameter(title: "Screen", default: .events) var screen: CampusScreen

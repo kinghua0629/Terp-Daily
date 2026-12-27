@@ -65,7 +65,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Siri")
                 } footer: {
-                    Text("Try “What’s happening today in UMD Events” or “Where is my next class in UMD Events”. Siri answers from what’s saved on this iPhone.")
+                    Text("Try “What’s happening today in Terp Daily” or “Where is my next class in Terp Daily”. Siri answers from what’s saved on this iPhone.")
                 }
 
                 Section {

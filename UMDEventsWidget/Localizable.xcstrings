@@ -44,7 +44,7 @@
         }
       }
     },
-    "UMD Events" : {
+    "Terp Daily" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -164,12 +164,12 @@
         }
       }
     },
-    "Open UMD Events" : {
+    "Open Terp Daily" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 UMD Events"
+            "value" : "打开 Terp Daily"
           }
         }
       }
@@ -274,12 +274,12 @@
         }
       }
     },
-    "Opens a part of UMD Events, such as the campus map." : {
+    "Opens a part of Terp Daily, such as the campus map." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 UMD Events 的某个页面，例如校园地图。"
+            "value" : "打开 Terp Daily 的某个页面，例如校园地图。"
           }
         }
       }

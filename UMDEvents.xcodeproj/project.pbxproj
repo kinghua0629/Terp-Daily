@@ -326,7 +326,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMDEvents/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "UMD Events";
+				INFOPLIST_KEY_CFBundleDisplayName = "Terp Daily";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -356,7 +356,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMDEvents/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "UMD Events";
+				INFOPLIST_KEY_CFBundleDisplayName = "Terp Daily";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -479,7 +479,7 @@
 				DEVELOPMENT_TEAM = 746X2MK326;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMDEventsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "UMD Events";
+				INFOPLIST_KEY_CFBundleDisplayName = "Terp Daily";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -504,7 +504,7 @@
 				DEVELOPMENT_TEAM = 746X2MK326;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = UMDEventsWidget/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "UMD Events";
+				INFOPLIST_KEY_CFBundleDisplayName = "Terp Daily";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

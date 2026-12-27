@@ -498,12 +498,12 @@
         }
       }
     },
-    "Welcome to UMD Events": {
+    "Welcome to Terp Daily": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "欢迎使用 UMD Events"
+            "value": "欢迎使用 Terp Daily"
           }
         }
       }
@@ -1195,7 +1195,7 @@
         }
       }
     },
-    "UMD Events" : {
+    "Terp Daily" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -1895,7 +1895,7 @@
         }
       }
     },
-    "Try “What’s happening today in UMD Events” or “Where is my next class in UMD Events”. Siri answers from what’s saved on this iPhone." : {
+    "Try “What’s happening today in Terp Daily” or “Where is my next class in Terp Daily”. Siri answers from what’s saved on this iPhone." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -2755,12 +2755,12 @@
         }
       }
     },
-    "Opens a part of UMD Events, such as the campus map." : {
+    "Opens a part of Terp Daily, such as the campus map." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 UMD Events 的某个页面，例如校园地图。"
+            "value" : "打开 Terp Daily 的某个页面，例如校园地图。"
           }
         }
       }

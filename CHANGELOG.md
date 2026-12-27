@@ -1,6 +1,12 @@
 # Changelog
 
-What changed in each version of UMD Events. Downloads and full notes are on the [releases page](https://github.com/kinghua0629/UMD-Events/releases).
+What changed in each version of Terp Daily. Downloads and full notes are on the [releases page](https://github.com/kinghua0629/Terp-Daily/releases).
+
+## Unreleased
+
+### Changed
+
+- **New name: Terp Daily.** The app was called UMD Events. Your data and settings stay, and Siri phrases use the new name. The Chinese name is still UMD 校园资讯.
 
 ## 1.2.0 (2026-12-27)
 
@@ -45,4 +51,4 @@ Translation appears only when your iPhone isn't set to English.
 
 ## 1.0.0 (2026-12-26)
 
-The first full release: campus news and events, Today, class schedule and final exams, reminders, campus map, Siri, widgets and on-device summaries. See the [release notes](https://github.com/kinghua0629/UMD-Events/releases/tag/v1.0.0).
+The first full release: campus news and events, Today, class schedule and final exams, reminders, campus map, Siri, widgets and on-device summaries. See the [release notes](https://github.com/kinghua0629/Terp-Daily/releases/tag/v1.0.0).

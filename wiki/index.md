@@ -48,6 +48,7 @@ Format: `[[page]]` — one-line summary.
 - [[bottom-tab-navigation]] — categories as a bottom Liquid Glass tab bar
 - [[native-swiftui-over-cross-platform]] — Liquid Glass and Apple-only APIs
 - [[bundle-identifier]] — com.kinghua.UMDEvents
+- [[app-name]] — Terp Daily, formerly UMD Events; internal names unchanged
 
 ## Guides
 - [[adding-a-source]] — probing feeds, DefaultSources, htmlList rules
@@ -89,3 +90,4 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-26-version-1-1-0-request.md` — request for version 1.1.0 and a changelog
 - `raw/2026-12-27-remaining-goals-request.md` — request to finish the open goals, with data source probes
 - `raw/2026-12-27-version-1-2-0-request.md` — request for version 1.2.0
+- `raw/2026-12-27-rename-request.md` — request for a new name, with an App Store probe
