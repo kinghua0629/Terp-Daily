@@ -4,7 +4,7 @@ tags: [overview]
 updated: 2026-12-27
 sources: [raw/2026-11-02-user-decisions.md, raw/2026-11-02-initial-plan.md]
 ---
-# UMD Events — overview
+# Terp Daily — overview
 
 An iOS app that collects University of Maryland news, events, sports and department stories, summarizes them
 **on the iPhone** with Apple Intelligence, and pushes **local** notifications. No server.

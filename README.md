@@ -1,6 +1,6 @@
-# UMD Events
+# Terp Daily
 
-[![CI](https://github.com/kinghua0629/UMD-Events/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kinghua0629/UMD-Events/actions/workflows/ci.yml)
+[![CI](https://github.com/kinghua0629/Terp-Daily/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kinghua0629/Terp-Daily/actions/workflows/ci.yml)
 
 A SwiftUI iPhone app for UMD news and campus events. Feeds, full stories, optional Apple Intelligence summaries, translation, bookmarks and schedule matching run locally.
 
@@ -32,7 +32,7 @@ For device installation or distribution, use an Apple development team that supp
 xcodebuild archive -scheme UMDEvents -configuration Release -destination 'generic/platform=iOS' -archivePath build/UMDEvents.xcarchive
 ```
 
-GitHub runs the same tests on every pull request and push to `main`. Each push to `main` also updates the [nightly build](https://github.com/kinghua0629/UMD-Events/releases/tag/nightly), and publishing a release adds an unsigned `.ipa` to it. An iPhone won't install these files until they are signed with an Apple account, and the widget may show no data if the signing tool changes the App Group. Building from source in Xcode avoids both.
+GitHub runs the same tests on every pull request and push to `main`. Each push to `main` also updates the [nightly build](https://github.com/kinghua0629/Terp-Daily/releases/tag/nightly), and publishing a release adds an unsigned `.ipa` to it. An iPhone won't install these files until they are signed with an Apple account, and the widget may show no data if the signing tool changes the App Group. Building from source in Xcode avoids both.
 
 ## Plan an event
 
@@ -42,7 +42,7 @@ GitHub runs the same tests on every pull request and push to `main`. Each push t
 - Add your classes in Settings → Class Schedule, or allow full calendar access with Check My Schedule. Either one is enough to find conflicts. Conflicts stay on this device. Check for Changes compares your classes with the current listing, and tapping a class under Final Exams lets you enter the confirmed time and room. Back-to-back events and breaks under 15 minutes are flagged but still fit.
 - Bookmark an event to get a reminder before it starts and an alert if the organizer moves or cancels it. Set the time or turn these off in Settings → Saved Events.
 - Add to Calendar opens a system draft. Check the proposed alert, time and location before saving. Events without a valid end use one hour. Organizer edits update the app on refresh but do not change calendar copies.
-- Refresh once, then add UMD Events to the Home or Lock Screen. The widget shows the next public campus event and, when space allows, a news headline. Edit it to show free food or news instead. A second widget shows your next classes. Tap a listing to open its details.
-- Add the UMD Events button to Control Center to open a screen you choose. News and events also appear in the iPhone's search.
+- Refresh once, then add Terp Daily to the Home or Lock Screen. The widget shows the next public campus event and, when space allows, a news headline. Edit it to show free food or news instead. A second widget shows your next classes. Tap a listing to open its details.
+- Add the Terp Daily button to Control Center to open a screen you choose. News and events also appear in the iPhone's search.
 
 See [the project wiki](wiki/index.md) for architecture and device checks.

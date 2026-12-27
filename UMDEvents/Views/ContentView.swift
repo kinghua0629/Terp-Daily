@@ -216,7 +216,7 @@ struct ContentView: View {
 
     private func title(of tab: AppTab) -> Text {
         switch tab {
-        case .all: Text("UMD Events")
+        case .all: Text("Terp Daily")
         case .search: Text("Search")
         case .more: Text("More")
         case .category(let category): Text(category.title)

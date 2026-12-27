@@ -1,7 +1,7 @@
 ---
 type: component
 tags: [component, localization]
-updated: 2026-12-25
+updated: 2026-12-27
 sources: [raw/2026-11-02-user-decisions.md]
 ---
 # Localization
@@ -9,7 +9,7 @@ sources: [raw/2026-11-02-user-decisions.md]
 Rule from the user: **follow the system language**.
 
 - UI strings: `UMDEvents/Localizable.xcstrings` (source `en`, translations `zh-Hans`). Other system languages fall
-  back to English UI. App name: `InfoPlist.xcstrings` (`CFBundleDisplayName` → "UMD 校园资讯").
+  back to English UI. App name: `InfoPlist.xcstrings` (`CFBundleDisplayName`: "Terp Daily", in Chinese "UMD 校园资讯"), see [[app-name]].
 - SwiftUI literals are keys. `LocalizedStringResource` is used for enums (`FeedCategory.title`, `AIStatus.message`).
   Interpolations become `%lld` keys (e.g. `"%lld new updates"`).
 - AI summaries are written in the system language when the model supports it ([[summarizer]]). The original English

@@ -11,7 +11,7 @@ struct WelcomeView: View {
                         .font(.system(size: 54))
                         .foregroundStyle(.tint)
                         .accessibilityHidden(true)
-                    Text("Welcome to UMD Events")
+                    Text("Welcome to Terp Daily")
                         .font(.largeTitle.bold())
                     Text("Choose what interests you. Personalize your All feed and change your choices anytime in Settings.")
                         .foregroundStyle(.secondary)

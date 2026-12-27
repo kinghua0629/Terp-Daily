@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 
 struct CampusControlIntent: ControlConfigurationIntent {
-    static let title: LocalizedStringResource = "Open UMD Events"
+    static let title: LocalizedStringResource = "Open Terp Daily"
 
     @Parameter(title: "Screen", default: .events) var screen: CampusScreen
 }
@@ -16,7 +16,7 @@ struct CampusControl: ControlWidget {
                 Label { Text(configuration.screen.title) } icon: { Image(systemName: configuration.screen.symbol) }
             }
         }
-        .displayName("UMD Events")
+        .displayName("Terp Daily")
         .description("Opens the screen you choose.")
     }
 }

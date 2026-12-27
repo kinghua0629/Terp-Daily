@@ -76,7 +76,7 @@ struct CampusWidgetView: View {
         HStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 5) {
                 if entry.isEmpty {
-                    Text("UMD Events").font(.headline)
+                    Text("Terp Daily").font(.headline)
                     Text("Open the app to refresh campus updates.").font(.caption)
                 } else if entry.content == .news, family == .systemMedium {
                     headlineList
@@ -102,7 +102,7 @@ struct CampusWidgetView: View {
                 } else if let news = entry.news {
                     headline(news)
                 } else {
-                    Text("UMD Events").font(.headline)
+                    Text("Terp Daily").font(.headline)
                     Text("No campus news right now.").font(.caption)
                 }
             }
@@ -152,7 +152,7 @@ struct CampusWidget: Widget {
         AppIntentConfiguration(kind: CampusSnapshot.kind, intent: AgendaIntent.self, provider: AgendaProvider()) {
             CampusWidgetView(entry: $0)
         }
-        .configurationDisplayName("UMD Events")
+        .configurationDisplayName("Terp Daily")
         .description("See the next campus event, free food or the latest news.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
     }
