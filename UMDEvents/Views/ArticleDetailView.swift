@@ -218,11 +218,11 @@ private struct EventInfo: View {
         VStack(alignment: .leading, spacing: 8) {
             Label(time, systemImage: "calendar")
             if let location = article.location {
-                if let building = CampusBuilding.matching(location: location) {
+                if !article.isAwayGame, let building = CampusBuilding.matching(location: location) {
                     NavigationLink(value: CampusMapRoute(buildingID: building.id)) {
                         Label(location, systemImage: "map")
                     }
-                } else if let url = EventPlanning.mapURL(location: location) {
+                } else if let url = EventPlanning.mapURL(location: location, onCampus: !article.isAwayGame) {
                     Link(destination: url) { Label(location, systemImage: "map") }
                 } else {
                     Label(location, systemImage: "mappin.and.ellipse")

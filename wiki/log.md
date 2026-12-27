@@ -110,3 +110,6 @@ Stories show their full text below the summary ([[full-story]]). The Translate b
 
 ## [2026-12-26] change | Version 1.1.0
 The app and widget are now 1.1.0 (build 2), and `CHANGELOG.md` lists what changed since 1.0.0. How to number a version: [[ci-and-releases]].
+
+## [2026-12-27] change | Remaining goals of issue 8
+Built the nine open goals that have a data source: [[daily-brief]], [[registrar-dates]], [[spotlight]], the Next Class widget and Control Center button ([[event-planning]]), summer terms and course GPA ([[class-schedule]]), library hours ([[campus-map]]) and away games ([[terps-home-games]]). Dining menus and live buses still have no working source. 21 new tests. Checked in the simulator with live data: the class search in Spring and Summer 2027, exam times read from the Registrar, the medium Next Class widget, the button opening Registration Deadlines, finding and opening a story from Spotlight, McKeldin's hours, and 50 away games after turning them on. The brief was only seen with sample text, because no model runs here.

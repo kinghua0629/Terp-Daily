@@ -4,6 +4,8 @@ import Foundation
 enum CampusFeeds {
     static let alertsID = "umd-alerts"
     static let gamesID = "umterps-games"
+    /// The same calendar as `gamesID`. Off until the user turns it on.
+    static let awayGamesID = "umterps-away-games"
     static let eventsID = "terplink-events"
     /// The same events as the calendar, with posters. Dates there are harder to read, so only the pictures are used.
     static let postersURL = URL(string: "https://terplink.umd.edu/events.rss")!
@@ -11,7 +13,8 @@ enum CampusFeeds {
     static func adjust(_ items: [FetchedItem], sourceID: String, now: Date = .now, trackedIDs: Set<String> = []) -> [FetchedItem] {
         switch sourceID {
         case alertsID: items.filter { isCurrentAlert($0, now: now) }.map(withoutLogo)
-        case gamesID: items.compactMap { game($0, isTracked: trackedIDs.contains($0.articleID)) }
+        case gamesID, awayGamesID:
+            items.compactMap { game($0, away: sourceID == awayGamesID, isTracked: trackedIDs.contains($0.articleID)) }
         default: items
         }
     }
@@ -30,14 +33,16 @@ enum CampusFeeds {
         return item
     }
 
-    /// The calendar lists every game and radio show. Only home games are campus events.
-    private static func game(_ item: FetchedItem, isTracked: Bool) -> FetchedItem? {
+    /// The calendar lists every game and radio show. Only home games are campus events; the others have a source of their own.
+    private static func game(_ item: FetchedItem, away: Bool, isTracked: Bool) -> FetchedItem? {
         var item = item
         // "[W] Maryland Baseball vs Iowa" once it's over
         item.title = item.title.replacingOccurrences(of: #"^\[[A-Z]\]\s*"#, with: "", options: .regularExpression)
-        let isHome = item.location?.hasPrefix("College Park") == true && !item.title.contains("Broadcasting")
-        // A game that was already listed keeps updating even if it moves away.
-        guard isHome || isTracked else { return nil }
+        let isHome = item.location?.hasPrefix("College Park") == true
+        // Games without a place could be either, so they are in neither list.
+        let isListed = !item.title.contains("Broadcasting") && (away ? !isHome && item.location != nil : isHome)
+        // A game that was already listed keeps updating even if it moves.
+        guard isListed || isTracked else { return nil }
         if let venue = item.location?.components(separatedBy: "College Park, MD, ").last { item.location = venue }
         if let link = item.link?.absoluteString {
             item.link = URL(string: link.replacingOccurrences(of: "https://admin.umterps.com/", with: "https://umterps.com/"))

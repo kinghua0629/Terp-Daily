@@ -1,7 +1,7 @@
 ---
 type: component
 tags: [component, ai, foundation-models]
-updated: 2026-12-25
+updated: 2026-12-27
 sources: [raw/2026-11-02-initial-plan.md, raw/2026-11-02-simulator-findings.md]
 ---
 # Summarizer (Apple Intelligence / Foundation Models)
@@ -19,4 +19,4 @@ sources: [raw/2026-11-02-initial-plan.md, raw/2026-11-02-simulator-findings.md]
 - A new session per article (no shared transcript); calls are serialized by the actor.
 
 Not yet verified: real output quality and speed; the simulator reported `modelNotReady` ([[gotchas]]).
-Related: [[translation]] covers the text the AI doesn't rewrite (titles, original summaries).
+Related: [[daily-brief]] uses the same model and error rules. [[translation]] covers the text the AI doesn't rewrite (titles, original summaries).

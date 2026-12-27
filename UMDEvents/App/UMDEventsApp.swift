@@ -33,6 +33,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         UNUserNotificationCenter.current().delegate = self
         // Lets Siri learn the building names used in its phrases.
         CampusShortcuts.updateAppShortcutParameters()
+        CampusScreen.open = { AppEnvironment.shared.pendingScreen = $0 }
         return true
     }
 

@@ -20,6 +20,9 @@ final class AppSettings {
         static let classes = "classSections"
         static let examCorrections = "examCorrections"
         static let originalTitles = "showsOriginalTitles"
+        static let offered = "offeredSourceIDs"
+        static let brief = "dailyBrief"
+        static let showsBrief = "showsDailyBrief"
     }
 
     var hasCompletedWelcome: Bool {
@@ -102,6 +105,15 @@ final class AppSettings {
         didSet { defaults.set(try? JSONEncoder().encode(examCorrections), forKey: Keys.examCorrections) }
     }
 
+    /// Today's or the last written brief.
+    var dailyBrief: DailyBrief? {
+        didSet { defaults.set(try? JSONEncoder().encode(dailyBrief), forKey: Keys.brief) }
+    }
+
+    var showsDailyBrief: Bool {
+        didSet { defaults.set(showsDailyBrief, forKey: Keys.showsBrief) }
+    }
+
     /// Lists show original titles even where there is a translation.
     var showsOriginalTitles: Bool {
         didSet { defaults.set(showsOriginalTitles, forKey: Keys.originalTitles) }
@@ -120,7 +132,16 @@ final class AppSettings {
         hasCompletedWelcome = defaults.bool(forKey: "hasCompletedWelcome")
         interests = defaults.stringArray(forKey: "interests")
             .map { Set($0.compactMap(FeedCategory.init(rawValue:))) } ?? Set(FeedCategory.allCases)
-        disabledSourceIDs = Set(defaults.stringArray(forKey: Keys.disabled) ?? [])
+        // An optional source starts off, once. After that the user's choice counts.
+        let offered = Set(defaults.stringArray(forKey: Keys.offered) ?? [])
+        let disabled = Set(defaults.stringArray(forKey: Keys.disabled) ?? []).union(DefaultSources.optional.subtracting(offered))
+        disabledSourceIDs = disabled
+        if !DefaultSources.optional.isSubset(of: offered) {
+            defaults.set(Array(disabled), forKey: Keys.disabled)
+            defaults.set(Array(offered.union(DefaultSources.optional)), forKey: Keys.offered)
+        }
+        dailyBrief = defaults.data(forKey: Keys.brief).flatMap { try? JSONDecoder().decode(DailyBrief.self, from: $0) }
+        showsDailyBrief = defaults.object(forKey: Keys.showsBrief) == nil || defaults.bool(forKey: Keys.showsBrief)
         customSources = defaults.data(forKey: Keys.custom)
             .flatMap { try? JSONDecoder().decode([FeedSource].self, from: $0) } ?? []
         notifyCategories = defaults.stringArray(forKey: Keys.notify)

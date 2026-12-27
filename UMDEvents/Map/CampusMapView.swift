@@ -151,6 +151,8 @@ struct CampusMapView: View {
 private struct BuildingCard: View {
     let building: CampusBuilding
     let classes: [ClassSection]
+    @State private var hours: LibraryHours?
+    @State private var isLoading = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -171,6 +173,7 @@ private struct BuildingCard: View {
                         .font(.subheadline)
                 }
             }
+            if LibraryHours.hasLibrary(building) { libraryHours }
             Button(action: openDirections) {
                 Label("Walking Directions", systemImage: "figure.walk").frame(maxWidth: .infinity)
             }
@@ -181,6 +184,30 @@ private struct BuildingCard: View {
         .background(.regularMaterial, in: .rect(cornerRadius: 20))
         .padding(.horizontal)
         .padding(.bottom, 8)
+        .task(id: building.id) {
+            guard LibraryHours.hasLibrary(building) else { return }
+            isLoading = hours == nil
+            hours = await LibraryHours.today()
+            isLoading = false
+        }
+    }
+
+    private var libraryHours: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            ForEach(hours?.entries(in: building) ?? []) { entry in
+                LabeledContent {
+                    entry.hours == "Closed" ? Text("Closed") : Text(verbatim: entry.hours)
+                } label: {
+                    // Library names stay in English, like the building names.
+                    Label { Text(verbatim: entry.library) } icon: { Image(systemName: "clock") }
+                }
+            }
+            if isLoading {
+                Text("Loading today’s hours…").foregroundStyle(.secondary)
+            }
+            Link("All Library Hours", destination: LibraryHours.page)
+        }
+        .font(.subheadline)
     }
 
     /// Apple Maps asks for the location itself, so this app never needs it.

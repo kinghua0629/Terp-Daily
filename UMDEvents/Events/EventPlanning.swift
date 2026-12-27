@@ -30,7 +30,7 @@ enum EventPlanning {
         return false
     }
 
-    static func mapURL(location: String) -> URL? {
+    static func mapURL(location: String, onCampus: Bool = true) -> URL? {
         let name = location.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !name.isEmpty,
             name.range(
@@ -38,7 +38,7 @@ enum EventPlanning {
                 options: .regularExpression) == nil
         else { return nil }
         var components = URLComponents(string: "https://maps.apple.com/")
-        components?.queryItems = [URLQueryItem(name: "q", value: name + ", College Park, MD")]
+        components?.queryItems = [URLQueryItem(name: "q", value: onCampus ? name + ", College Park, MD" : name)]
         return components?.url
     }
 }

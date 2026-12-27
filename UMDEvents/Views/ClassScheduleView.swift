@@ -8,12 +8,15 @@ struct ClassScheduleView: View {
     @State private var text = ""
     @State private var results: [ClassSection] = []
     @State private var message: String?
+    @State private var grade: (course: String, average: Double)?
     @State private var isSearching = false
     @State private var check: ClassCheck?
     @State private var isChecking = false
 
     var body: some View {
         @Bindable var settings = settings
+        // Exam times below can change when these arrive.
+        let _ = environment.registrarDates
         Form {
             if !settings.classes.isEmpty {
                 Section("My Classes") {
@@ -67,10 +70,21 @@ struct ClassScheduleView: View {
             } header: {
                 Text("Add a Class")
             } footer: {
-                Text("Sections come from umd.io, an unofficial copy of the Schedule of Classes. Only the course and term are sent, and your schedule stays on this iPhone. Use Check for Changes to look for new times and rooms.")
+                Text("Sections come from umd.io, an unofficial copy of the Schedule of Classes, and from Testudo’s public listing. Only the course and term are sent, and your schedule stays on this iPhone. Use Check for Changes to look for new times and rooms.")
             }
 
             if !results.isEmpty {
+                if let grade, grade.course == results.first?.course {
+                    Section {
+                        Link(destination: CourseGrades.page(grade.course)) {
+                            LabeledContent("Average GPA in \(grade.course)") {
+                                Text(grade.average, format: .number.precision(.fractionLength(2)))
+                            }
+                        }
+                    } footer: {
+                        Text("From PlanetTerp, a student-run, unofficial site. It covers past semesters and every instructor.")
+                    }
+                }
                 Section("Sections") {
                     ForEach(results) { section in
                         Button { toggle(section) } label: {
@@ -93,6 +107,7 @@ struct ClassScheduleView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: term) { _, _ in
             results = []
+            grade = nil
             message = nil
         }
         .onChange(of: settings.classes) { _, _ in Task { await environment.syncReminders() } }
@@ -136,6 +151,7 @@ struct ClassScheduleView: View {
     private func search() {
         guard !isSearching else { return }
         results = []
+        grade = nil
         guard let query = CourseCatalog.query(text) else {
             message = String(localized: "Enter a course code like CMSC132 or CMSC132-0101.")
             return
@@ -144,12 +160,17 @@ struct ClassScheduleView: View {
         isSearching = true
         let term = term
         Task {
+            // On its own, so a slow answer doesn't hold up the sections.
+            guard let average = await CourseGrades.average(query.course), term == self.term else { return }
+            grade = (query.course, average)
+        }
+        Task {
             defer { isSearching = false }
             do {
                 let found = try await CourseCatalog.sections(query, term: term)
                 guard term == self.term else { return }
                 results = found
-                if found.isEmpty { message = String(localized: "No sections found for \(query.course) this term.") }
+                if found.isEmpty { message = String(localized: "No sections found for \(query.course). The term’s classes may not be posted yet.") }
             } catch {
                 message = String(localized: "Couldn’t load sections. Try again later.")
             }
@@ -198,6 +219,7 @@ private struct ClassCheckResults: View {
             ForEach(section.meetings, id: \.self) { meeting in
                 Text(verbatim: "\(meeting.days) \(meeting.time) · \(meeting.place)").font(.subheadline)
             }
+            if let dates = section.dates { Text(dates).font(.subheadline) }
         }
     }
 }
@@ -269,7 +291,18 @@ private struct SectionRow: View {
             ForEach(section.meetings, id: \.self) { meeting in
                 Text(verbatim: "\(meeting.days) \(meeting.time) · \(meeting.place)").font(.subheadline)
             }
+            if let dates = section.dates { Text(dates).font(.subheadline).foregroundStyle(.secondary) }
         }
+    }
+}
+
+extension ClassSection {
+    /// "Jul 12 – Aug 20" for classes that don't run the whole term.
+    var dates: String? {
+        guard let first = first.flatMap(CampusDay.date), let last = last.flatMap(CampusDay.date), first < last else { return nil }
+        var style = Date.IntervalFormatStyle.interval.month(.abbreviated).day()
+        style.timeZone = ICalParser.defaultTimeZone
+        return (first..<last).formatted(style)
     }
 }
 

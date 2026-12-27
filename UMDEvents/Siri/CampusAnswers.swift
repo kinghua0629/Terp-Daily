@@ -167,7 +167,7 @@ enum CampusAnswers {
         var filters = FeedFilters()
         filters.period = period
         filters.freeFoodOnly = freeFood
-        return articles.filter { $0.eventStart != nil && filters.matches($0, searchText: "", now: now, disabledSourceIDs: disabled) }
+        return articles.filter { $0.eventStart != nil && !$0.isAwayGame && filters.matches($0, searchText: "", now: now, disabledSourceIDs: disabled) }
             .sorted { ($0.eventStart ?? now, $0.id) < ($1.eventStart ?? now, $1.id) }
     }
 

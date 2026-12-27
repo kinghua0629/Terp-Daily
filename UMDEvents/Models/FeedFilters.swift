@@ -24,7 +24,7 @@ struct FeedFilters {
         if article.isCancelled && (!savedOnly || fitsSchedule) { return false }
         if savedOnly && !article.isSaved { return false }
         if freeFoodOnly && !article.hasFreeFood { return false }
-        if fitsSchedule && !article.scheduleStatus(in: schedule).fits { return false }
+        if fitsSchedule && (article.isAwayGame || !article.scheduleStatus(in: schedule).fits) { return false }
         if period != .week, period != .month, !savedOnly, let start = article.eventStart,
            EventPlanning.end(start: start, end: article.eventEnd) <= now { return false }
         guard source.isEmpty || article.sourceName == source,

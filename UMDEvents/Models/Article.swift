@@ -125,6 +125,9 @@ final class Article {
     /// Safety alerts are shown word for word and never rewritten by AI.
     var isSafetyAlert: Bool { sourceID == CampusFeeds.alertsID }
 
+    /// Listed with events, but not something to walk over to.
+    var isAwayGame: Bool { sourceID == CampusFeeds.awayGamesID }
+
     /// Summary shown when no AI summary exists.
     var fallbackSummary: String {
         if !rawSummary.isEmpty { return rawSummary }

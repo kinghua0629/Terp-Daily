@@ -66,7 +66,7 @@ struct TodayPlan {
 
         let week = now.addingTimeInterval(7 * 86_400)
         let fitting = events.filter { event in
-            guard !event.isSaved, let start = event.eventStart, start >= now else { return false }
+            guard !event.isSaved, !event.isAwayGame, let start = event.eventStart, start >= now else { return false }
             guard let schedule else { return start < week }
             // Without a real end time there's no telling whether it fits.
             guard start < tomorrow, let end = event.eventEnd, end > start,

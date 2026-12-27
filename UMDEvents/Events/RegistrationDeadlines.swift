@@ -1,12 +1,17 @@
 import Foundation
 
-/// Dates from https://registrar.umd.edu/calendars/standard-registration-dates-deadlines (checked 2026-12-26).
-/// They cover standard-length classes. Add each term here when the Registrar posts it.
-struct RegistrationDeadline: Identifiable, Hashable, Sendable {
-    enum Kind: Hashable, Sendable {
+/// Dates from https://registrar.umd.edu/calendars/standard-registration-dates-deadlines, for standard-length classes.
+/// `RegistrarDates` reads them from there once a day; the list below (checked 2026-12-26) covers a first launch offline.
+struct RegistrationDeadline: Codable, Identifiable, Hashable, Sendable {
+    enum Kind: Codable, Hashable, Sendable {
         case cancel, dropFullRefund, addDrop, graduation, waitlist, dropWithW
         /// Percent refunded.
         case withdraw(Int)
+
+        static let all: [Kind] = [
+            .cancel, .dropFullRefund, .addDrop, .graduation, .waitlist, .dropWithW,
+            .withdraw(80), .withdraw(60), .withdraw(40), .withdraw(20), .withdraw(0),
+        ]
 
         /// Stored in settings, so a choice carries over to the next term.
         var key: String {
@@ -71,9 +76,16 @@ struct RegistrationDeadline: Identifiable, Hashable, Sendable {
     }
 
     /// The page opens on the current term by default; 447 is its number for Spring 2027.
-    static let page = URL(string: "https://registrar.umd.edu/calendars/standard-registration-dates-deadlines?field_academic_terms_target_id=447")!
+    static func page(for term: String?) -> URL { term.flatMap { RegistrarDates.current.pages[$0] } ?? bundledPage }
 
-    static let all: [RegistrationDeadline] = [
+    private static let bundledPage = URL(string: "https://registrar.umd.edu/calendars/standard-registration-dates-deadlines?field_academic_terms_target_id=447")!
+
+    static var all: [RegistrationDeadline] {
+        let latest = RegistrarDates.current.deadlines
+        return (bundled.filter { latest[$0.term] == nil } + latest.values.flatMap { $0 }).sorted { ($0.day, $0.id) < ($1.day, $1.id) }
+    }
+
+    private static let bundled: [RegistrationDeadline] = [
         .init(term: "202701", day: "2027-01-26", kind: .cancel),
         .init(term: "202701", day: "2027-02-02", kind: .dropFullRefund),
         .init(term: "202701", day: "2027-02-09", kind: .addDrop),
