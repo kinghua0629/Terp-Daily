@@ -1,5 +1,7 @@
 # UMD Events
 
+[![CI](https://github.com/kinghua0629/UMD-Events/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kinghua0629/UMD-Events/actions/workflows/ci.yml)
+
 A SwiftUI iPhone app for UMD news and campus events. Feeds, optional Apple Intelligence summaries, bookmarks and schedule matching run locally.
 
 ## Run and test
@@ -17,6 +19,8 @@ For device installation or distribution, use an Apple development team that supp
 ```sh
 xcodebuild archive -scheme UMDEvents -configuration Release -destination 'generic/platform=iOS' -archivePath build/UMDEvents.xcarchive
 ```
+
+GitHub runs the same tests on every pull request and push to `main`. Publishing a release also adds an unsigned `.ipa` to it. An iPhone won't install that file until it is signed with an Apple account, and the widget may show no data if the signing tool changes the App Group. Building from source in Xcode avoids both.
 
 ## Plan an event
 

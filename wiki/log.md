@@ -92,3 +92,6 @@ Added the Spring 2027 add, drop, refund and withdrawal dates with a page in More
 
 ## [2026-12-26] change | Beta 3 ideas
 Built all five proposals in [[beta-3-ideas]]: the [[today]] section with a Siri action, a check for class changes, exam corrections ([[class-schedule]]), widget choices ([[event-planning]]) and event posters ([[story-images]]). 17 new tests. Checked in the simulator in Chinese with sample events and a sample exam; class changes and posters used live data. Showing free food in the widget and calendar entries in Today were only covered by tests. Not tried on a real iPhone.
+
+## [2026-12-26] change | GitHub Actions
+Added a workflow that runs the tests on pull requests and `main`, and adds an unsigned .ipa to published releases ([[ci-and-releases]]). Its test and packaging steps passed on this Mac with Xcode 27.3 from a fresh copy of v1.0.0. Not yet run on GitHub, where it uses Xcode 26.6.
