@@ -2,7 +2,7 @@
 
 What changed in each version of UMD Events. Downloads and full notes are on the [releases page](https://github.com/kinghua0629/UMD-Events/releases).
 
-## Unreleased
+## 1.2.0 (2026-12-27)
 
 ### Added
 
@@ -19,6 +19,9 @@ What changed in each version of UMD Events. Downloads and full notes are on the 
 ### Good to know
 
 - The Daily Brief needs an iPhone with Apple Intelligence and hasn't been tried on one yet.
+- New terms appear after the Registrar posts them. If a page can't be read, the app keeps the dates it already has, so confirm important ones with the Registrar or Testudo.
+- Looking up a class sends its course code to umd.io, Testudo and PlanetTerp. Your schedule stays on the iPhone.
+- Dining hall menus and live buses aren't available, because no working data source was found.
 
 ## 1.1.0 (2026-12-26)
 
