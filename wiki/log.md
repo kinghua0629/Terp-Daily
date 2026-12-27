@@ -95,3 +95,9 @@ Built all five proposals in [[beta-3-ideas]]: the [[today]] section with a Siri 
 
 ## [2026-12-26] change | GitHub Actions
 Added a workflow that runs the tests on pull requests and `main`, and adds an unsigned .ipa to published releases ([[ci-and-releases]]). Its test and packaging steps passed on this Mac with Xcode 27.3 from a fresh copy of v1.0.0. Not yet run on GitHub, where it uses Xcode 26.6.
+
+## [2026-12-26] change | Nightly builds
+Every push to `main` that passes the tests now updates one `nightly` pre-release ([[ci-and-releases]]). The publish step was only rehearsed with a stand-in for `gh`. The earlier workflow ran on GitHub: all tests pass with Xcode 26.6.
+
+## [2026-12-26] change | Tests required before merging
+Added a GitHub ruleset that blocks merging into `main` until the `test` check passes ([[ci-and-releases]]).

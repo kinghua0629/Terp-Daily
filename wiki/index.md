@@ -47,7 +47,7 @@ Format: `[[page]]` — one-line summary.
 
 ## Guides
 - [[adding-a-source]] — probing feeds, DefaultSources, htmlList rules
-- [[ci-and-releases]] — GitHub Actions tests, the package added to releases
+- [[ci-and-releases]] — GitHub Actions tests, nightly builds, the package added to releases
 - [[testing-and-debugging]] — test/launch/screenshot/sqlite recipes, device-only checks
 
 ## Raw sources (immutable, in `raw/`)
@@ -79,3 +79,5 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-26-registration-deadlines-request.md` — deadline reminder request, with the Spring 2027 dates
 - `raw/2026-12-26-beta-3-ideas-request.md` — request to build the Beta 3 ideas, with poster and section probes
 - `raw/2026-12-26-github-actions-request.md` — request for test and packaging Actions, with runner findings
+- `raw/2026-12-26-nightly-request.md` — request for a nightly build of every commit
+- `raw/2026-12-26-required-tests-request.md` — request to block merging until the tests pass

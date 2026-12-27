@@ -20,7 +20,7 @@ For device installation or distribution, use an Apple development team that supp
 xcodebuild archive -scheme UMDEvents -configuration Release -destination 'generic/platform=iOS' -archivePath build/UMDEvents.xcarchive
 ```
 
-GitHub runs the same tests on every pull request and push to `main`. Publishing a release also adds an unsigned `.ipa` to it. An iPhone won't install that file until it is signed with an Apple account, and the widget may show no data if the signing tool changes the App Group. Building from source in Xcode avoids both.
+GitHub runs the same tests on every pull request and push to `main`. Each push to `main` also updates the [nightly build](https://github.com/kinghua0629/UMD-Events/releases/tag/nightly), and publishing a release adds an unsigned `.ipa` to it. An iPhone won't install these files until they are signed with an Apple account, and the widget may show no data if the signing tool changes the App Group. Building from source in Xcode avoids both.
 
 ## Plan an event
 
