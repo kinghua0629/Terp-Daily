@@ -107,3 +107,6 @@ Added five screenshots to the README at the user's request, taken in the simulat
 
 ## [2026-12-26] change | Whole stories in the app
 Stories show their full text below the summary ([[full-story]]). The Translate button now covers that text, and lists can translate all their titles at once ([[translation]]). Article pages give cleaner text than before, with lists and subheadings and without footers. Retook the README screenshots and added one of a sample story. Upgrading was checked with a copy of an older store. Real translation still needs a device.
+
+## [2026-12-26] change | Version 1.1.0
+The app and widget are now 1.1.0 (build 2), and `CHANGELOG.md` lists what changed since 1.0.0. How to number a version: [[ci-and-releases]].

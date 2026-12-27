@@ -83,3 +83,4 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-26-nightly-request.md` — request for a nightly build of every commit
 - `raw/2026-12-26-required-tests-request.md` — request to block merging until the tests pass
 - `raw/2026-12-26-full-story-request.md` — request to read whole stories in the app, with article page probes
+- `raw/2026-12-26-version-1-1-0-request.md` — request for version 1.1.0 and a changelog

@@ -41,3 +41,9 @@ The `run:` steps are ordinary shell, so run them by hand in a fresh `git clone` 
 - Ad-hoc signatures are added only to record the App Group. A tool that renames the group leaves the widget without data, since `Shared/CampusSnapshot.swift` has a fixed name. Not tried on an iPhone.
 
 See [[testing-and-debugging]] for running tests locally and [[bundle-identifier]] for the ID.
+
+## Version numbers
+
+Set `MARKETING_VERSION` (what people see, such as 1.1.0) and `CURRENT_PROJECT_VERSION` (one higher for every release) in all six
+places in `UMDEvents.xcodeproj/project.pbxproj`. The app and its widget must have the same numbers. Describe the version in
+`CHANGELOG.md`, merge that into `main`, then publish the release from `main` with the tag `v<version>`.
