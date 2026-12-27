@@ -88,3 +88,4 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-26-full-story-request.md` — request to read whole stories in the app, with article page probes
 - `raw/2026-12-26-version-1-1-0-request.md` — request for version 1.1.0 and a changelog
 - `raw/2026-12-27-remaining-goals-request.md` — request to finish the open goals, with data source probes
+- `raw/2026-12-27-version-1-2-0-request.md` — request for version 1.2.0
