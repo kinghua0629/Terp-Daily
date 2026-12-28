@@ -17,6 +17,7 @@ final class AppSettings {
         static let deadlineChoices = "deadlineChoices"
         static let changes = "notifySavedChanges"
         static let alerts = "notifySafetyAlerts"
+        static let gpa = "gpaPlan"
         static let classes = "classSections"
         static let examCorrections = "examCorrections"
         static let originalTitles = "showsOriginalTitles"
@@ -89,6 +90,10 @@ final class AppSettings {
         didSet { defaults.set(notifySafetyAlerts, forKey: Keys.alerts) }
     }
 
+    var gpaPlan: GPAPlan {
+        didSet { defaults.set(try? JSONEncoder().encode(gpaPlan), forKey: Keys.gpa) }
+    }
+
     /// The user's class sections. Kept on the device.
     var classes: [ClassSection] {
         didSet {
@@ -129,6 +134,8 @@ final class AppSettings {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        gpaPlan = defaults.data(forKey: Keys.gpa).flatMap { try? JSONDecoder().decode(GPAPlan.self, from: $0) }
+            ?? GPAPlan(courses: [.init()])
         hasCompletedWelcome = defaults.bool(forKey: "hasCompletedWelcome")
         interests = defaults.stringArray(forKey: "interests")
             .map { Set($0.compactMap(FeedCategory.init(rawValue:))) } ?? Set(FeedCategory.allCases)
@@ -142,8 +149,20 @@ final class AppSettings {
         }
         dailyBrief = defaults.data(forKey: Keys.brief).flatMap { try? JSONDecoder().decode(DailyBrief.self, from: $0) }
         showsDailyBrief = defaults.object(forKey: Keys.showsBrief) == nil || defaults.bool(forKey: Keys.showsBrief)
-        customSources = defaults.data(forKey: Keys.custom)
+        let storedSources = defaults.data(forKey: Keys.custom)
             .flatMap { try? JSONDecoder().decode([FeedSource].self, from: $0) } ?? []
+        // Keep existing IDs and bookmarks when upgrading old HTTP subscriptions.
+        let upgradedSources = storedSources.map { source in
+            guard source.url.scheme?.lowercased() == "http",
+                var parts = URLComponents(url: source.url, resolvingAgainstBaseURL: false) else { return source }
+            parts.scheme = "https"
+            if parts.port == 80 { parts.port = nil }
+            var upgraded = source
+            if let url = parts.url { upgraded.url = url }
+            return upgraded
+        }
+        customSources = upgradedSources
+        if upgradedSources != storedSources { defaults.set(try? JSONEncoder().encode(upgradedSources), forKey: Keys.custom) }
         notifyCategories = defaults.stringArray(forKey: Keys.notify)
             .map { Set($0.compactMap(FeedCategory.init(rawValue:))) } ?? [.news, .sports, .department]
         let interval = defaults.double(forKey: Keys.interval)
@@ -171,9 +190,12 @@ final class AppSettings {
     func isEnabled(id: String) -> Bool { !disabledSourceIDs.contains(id) }
 
     /// Adds a section, replacing another section of the same course.
-    func addClass(_ section: ClassSection) {
+    func addClass(_ section: ClassSection, keepingExam: Bool = false) {
+        let old = classes.first { $0.course == section.course && $0.term == section.term }
+        let correction = old.flatMap { examCorrections[$0.id] }
         classes = (classes.filter { $0.course != section.course || $0.term != section.term } + [section])
             .sorted { $0.id < $1.id }
+        if keepingExam, let correction { examCorrections[section.id] = correction }
     }
 
     func setEnabled(_ source: FeedSource, _ enabled: Bool) {

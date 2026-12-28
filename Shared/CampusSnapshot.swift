@@ -33,11 +33,8 @@ struct CampusSnapshot: Codable, Equatable {
         /// so later ones show the date instead of the weekday.
         func timeFormat(at now: Date) -> Date.FormatStyle {
             var style = Date.FormatStyle.dateTime
-            if allDay == true {
-                style.timeZone = TimeZone(identifier: "America/New_York") ?? .current
-            } else {
-                style = style.hour().minute()
-            }
+            style.timeZone = ClassAgenda.timeZone
+            if allDay != true { style = style.hour().minute() }
             return start.timeIntervalSince(now) < 6 * 86_400
                 ? style.weekday(.abbreviated) : style.month(.abbreviated).day()
         }

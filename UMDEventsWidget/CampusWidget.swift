@@ -82,7 +82,7 @@ struct CampusWidgetView: View {
                     headlineList
                 } else if let event = entry.event {
                     HStack {
-                        Text(event.start, format: event.timeFormat(at: entry.date))
+                        Text(event.start.formatted(event.timeFormat(at: entry.date)))
                             .foregroundStyle(.red)
                             .widgetAccentable()
                         if event.freeFood {

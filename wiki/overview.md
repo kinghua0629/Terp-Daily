@@ -1,8 +1,8 @@
 ---
 type: overview
 tags: [overview]
-updated: 2026-12-27
-sources: [raw/2026-11-02-user-decisions.md, raw/2026-11-02-initial-plan.md]
+updated: 2026-12-28
+sources: [raw/2026-11-02-user-decisions.md, raw/2026-11-02-initial-plan.md, raw/2026-12-28-academic-planning.md]
 ---
 # Terp Daily — overview
 
@@ -31,6 +31,8 @@ SwiftUI + SwiftData ([[native-swiftui-over-cross-platform]]), iOS 26+, Swift 5 l
 ([[regex-html-instead-of-swiftsoup]]). Xcode project with folder-synchronized groups, so new files in
 `UMDEvents/` are picked up automatically.
 
-## Status (2026-12-27)
-The app, test bundle and widget compile. All 130 Swift Testing cases pass in the iOS 27.3 simulator. Remaining bugs and ideas: [[improvement-backlog]]. Home Screen widgets, the Control Center button and [[spotlight]] work in the simulator. The Lock Screen widget and live calendar behavior remain unverified for [[event-planning]]. First-run welcome, saved interests, per-section search/filters, and a global Search page are implemented with native tab navigation (see [[ui]]). The six original sources were verified live during initial implementation, [[umd-alerts]] and [[terps-home-games]] on 2026-12-25. Not yet verified on a real device: AI summaries, the [[daily-brief]],
+## Status (2026-12-28)
+Version 1.3.0 (build 5) adds [[academic-planning]] in More, including a weekly schedule, section preview, GPA estimates and term progress. See [[class-schedule]] for handling exam settings during a switch.
+
+The app, test bundle and widget compile. All 143 Swift Testing cases pass in the iOS 27.3 simulator. Remaining bugs and ideas: [[improvement-backlog]]. Home Screen widgets, the Control Center button and [[spotlight]] work in the simulator. The Lock Screen widget and live calendar behavior remain unverified for [[event-planning]]. First-run welcome, saved interests, per-section search/filters, and a global Search page are implemented with native tab navigation (see [[ui]]). The six original sources were verified live during initial implementation, [[umd-alerts]] and [[terps-home-games]] on 2026-12-25. Not yet verified on a real device: AI summaries, the [[daily-brief]],
 translation, background refresh timing, notification delivery — see [[testing-and-debugging]] and [[gotchas]].

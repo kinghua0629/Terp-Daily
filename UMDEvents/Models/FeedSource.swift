@@ -48,6 +48,14 @@ struct FeedSource: Codable, Hashable, Identifiable, Sendable {
     var kind: FeedKind
     var category: FeedCategory
     var isCustom: Bool = false
+
+    static func customURL(_ input: String) -> URL? {
+        var text = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        if text.lowercased().hasPrefix("webcal://") { text = "https://" + text.dropFirst("webcal://".count) }
+        guard let url = URL(string: text), url.scheme?.lowercased() == "https",
+            let host = url.host(), !host.isEmpty else { return nil }
+        return url
+    }
     /// Stop downloading after this many bytes. For feeds that publish their whole history, newest first.
     var byteLimit: Int?
 }

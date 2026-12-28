@@ -176,13 +176,7 @@ struct AddSourceView: View {
     @State private var kind: Kind = .rss
     @State private var category: FeedCategory = .department
 
-    private var url: URL? {
-        var text = urlText.trimmingCharacters(in: .whitespacesAndNewlines)
-        if text.lowercased().hasPrefix("webcal://") { text = "https://" + text.dropFirst("webcal://".count) }
-        guard let url = URL(string: text), let scheme = url.scheme?.lowercased(),
-              scheme == "http" || scheme == "https", url.host() != nil else { return nil }
-        return url
-    }
+    private var url: URL? { FeedSource.customURL(urlText) }
 
     var body: some View {
         NavigationStack {
@@ -192,6 +186,9 @@ struct AddSourceView: View {
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
+                if !urlText.isEmpty && url == nil {
+                    Text("Enter a valid https:// or webcal:// feed address.").foregroundStyle(.secondary)
+                }
                 Picker("Type", selection: $kind) {
                     ForEach(Kind.allCases) { Text($0.title).tag($0) }
                 }

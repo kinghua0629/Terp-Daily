@@ -114,8 +114,8 @@ enum CampusAnswers {
     /// The same plan as the Today section.
     static func beforeNextClass(_ articles: [Article], schedule: Schedule?, disabled: Set<String>, now: Date = .now) -> CampusAnswer {
         let plan = TodayPlan(articles: articles.filter { $0.isSaved || !disabled.contains($0.sourceID) }, schedule: schedule, now: now)
-        let lines = plan.suggestions.map { line($0, now: now, onCampus: true) }.joined(separator: "; ")
-        let rows = plan.suggestions.map { row($0, now: now, onCampus: true) }
+        let lines = plan.suggestions.map { line($0, now: now) }.joined(separator: "; ")
+        let rows = plan.suggestions.map { row($0, now: now) }
         guard plan.isChecked else {
             let hint = String(localized: "I can’t check what fits until you add your classes in Settings, under Class Schedule.")
             return CampusAnswer(text: rows.isEmpty ? hint : hint + " " + String(localized: "Coming up: \(lines)."), rows: rows)
@@ -176,27 +176,25 @@ enum CampusAnswers {
         return CampusAnswer(text: count + " " + lines + ".", rows: events.prefix(shown).map { row($0, now: now) })
     }
 
-    private static func line(_ event: Article, now: Date, onCampus: Bool = false) -> String {
-        [event.listTitle, when(event, now: now, onCampus: onCampus), event.location].compactMap { $0 }.joined(separator: ", ")
+    private static func line(_ event: Article, now: Date) -> String {
+        [event.listTitle, when(event, now: now), event.location].compactMap { $0 }.joined(separator: ", ")
     }
 
-    private static func row(_ event: Article, now: Date, onCampus: Bool = false) -> CampusAnswer.Row {
+    private static func row(_ event: Article, now: Date) -> CampusAnswer.Row {
         .init(id: event.id, title: event.listTitle,
-              detail: [when(event, now: now, onCampus: onCampus), event.location].compactMap { $0 }.joined(separator: " · "))
+              detail: [when(event, now: now), event.location].compactMap { $0 }.joined(separator: " · "))
     }
 
-    private static func when(_ event: Article, now: Date, onCampus: Bool) -> String? {
+    private static func when(_ event: Article, now: Date) -> String? {
         guard let start = event.eventStart else { return nil }
-        return event.isAllDay ? start.formatted(event.eventTimeFormat) : moment(start, now: now, onCampus: onCampus)
+        return event.isAllDay ? start.formatted(event.eventTimeFormat) : moment(start, now: now)
     }
 
     /// Only the time for today, otherwise the day too.
-    private static func moment(_ date: Date, now: Date, onCampus: Bool = true) -> String {
-        var calendar = Calendar.current
-        if onCampus { calendar.timeZone = ICalParser.defaultTimeZone }
+    private static func moment(_ date: Date, now: Date) -> String {
+        let calendar = AcademicTerm.campusCalendar
         var style = Date.FormatStyle.dateTime.hour().minute()
         if !calendar.isDate(date, inSameDayAs: now) { style = style.weekday(.wide).month().day() }
-        if onCampus { style = style.onCampus }
-        return date.formatted(style)
+        return date.formatted(style.onCampus)
     }
 }

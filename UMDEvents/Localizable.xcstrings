@@ -1,6 +1,616 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Discard your exam settings?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除原来的考试设置？"
+          }
+        }
+      }
+    },
+    "Replace and Discard Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更换班次并移除考试设置"
+          }
+        }
+      }
+    },
+    "Enter a valid https:// or webcal:// feed address.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入有效的 https:// 或 webcal:// 订阅地址。"
+          }
+        }
+      }
+    },
+    "Maryland time": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "马里兰时间"
+          }
+        }
+      }
+    },
+    "Section Preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选课预览"
+          }
+        }
+      }
+    },
+    "Proposed Section": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拟选班次"
+          }
+        }
+      }
+    },
+    "Replaces": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将替换的班次"
+          }
+        }
+      }
+    },
+    "Keep my exam settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沿用原班次的考试设置"
+          }
+        }
+      }
+    },
+    "Replacing this section will remove your exam settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更换班次后，原来的考试设置将被移除。"
+          }
+        }
+      }
+    },
+    "Estimated time. Confirm in Testudo.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时间为预估值，请在 Testudo 中确认。"
+          }
+        }
+      }
+    },
+    "Exam time unknown": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "考试时间待定"
+          }
+        }
+      }
+    },
+    "Some meeting times are unknown for %@.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的部分上课时间待定。"
+          }
+        }
+      }
+    },
+    "No conflicts at known times": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已知时间内没有冲突"
+          }
+        }
+      }
+    },
+    "Time conflict": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时间冲突"
+          }
+        }
+      }
+    },
+    "Gap of %lld min": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "间隔 %lld 分钟"
+          }
+        }
+      }
+    },
+    "Schedule Check": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "课表冲突检查"
+          }
+        }
+      }
+    },
+    "Checks your classes and finals for this term. Gaps under 15 minutes are flagged. Saving here only changes your local schedule.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查本学期的课程和期末考试，标出不足 15 分钟的间隔。保存后仅修改本机课表，不会在学校系统中选课。"
+          }
+        }
+      }
+    },
+    "Replace Section": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更换班次"
+          }
+        }
+      }
+    },
+    "Weekly Schedule": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周课表"
+          }
+        }
+      }
+    },
+    "Nothing scheduled this week": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本周暂无安排"
+          }
+        }
+      }
+    },
+    "Full Week": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整周"
+          }
+        }
+      }
+    },
+    "No plans": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当天暂无安排"
+          }
+        }
+      }
+    },
+    "Includes saved events and standard registration deadlines. Bookmarks don’t block time. Confirm estimated exam times in Testudo.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含已收藏的活动和标准学期的注册截止日期。收藏的活动不占用空闲时间。请在 Testudo 中核实预估考试时间。"
+          }
+        }
+      }
+    },
+    "Previous week": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一周"
+          }
+        }
+      }
+    },
+    "Jump to date": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跳转到日期"
+          }
+        }
+      }
+    },
+    "Next week": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一周"
+          }
+        }
+      }
+    },
+    "All day": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全天"
+          }
+        }
+      }
+    },
+    "Estimated": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预估"
+          }
+        }
+      }
+    },
+    "GPA Calculator": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPA 计算器"
+          }
+        }
+      }
+    },
+    "Courses": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "课程"
+          }
+        }
+      }
+    },
+    "Enter positive credits for each graded course.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请为每门计入成绩的课程输入大于 0 的学分。"
+          }
+        }
+      }
+    },
+    "Program": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "培养层次"
+          }
+        }
+      }
+    },
+    "Semester GPA": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学期 GPA"
+          }
+        }
+      }
+    },
+    "Cumulative GPA": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "累计 GPA"
+          }
+        }
+      }
+    },
+    "Graded credits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "计入 GPA 的学分"
+          }
+        }
+      }
+    },
+    "Undergraduate": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本科"
+          }
+        }
+      }
+    },
+    "Graduate": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "研究生"
+          }
+        }
+      }
+    },
+    "Choose a grade and enter credits to include a course. Estimates are truncated to three decimal places.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择成绩并输入学分即可计入课程。估算结果截取到小数点后三位，不四舍五入。"
+          }
+        }
+      }
+    },
+    "Enter a GPA from 0 to 4 and positive prior credits.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请输入 0 至 4 之间的 GPA 和大于 0 的历史学分。"
+          }
+        }
+      }
+    },
+    "Previous GPA": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此前累计 GPA"
+          }
+        }
+      }
+    },
+    "Previous GPA credits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此前计入 GPA 的学分"
+          }
+        }
+      }
+    },
+    "Previous terms (optional)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "历史成绩（选填）"
+          }
+        }
+      }
+    },
+    "Add Course": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加课程"
+          }
+        }
+      }
+    },
+    "Import from Class Schedule": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从课表导入"
+          }
+        }
+      }
+    },
+    "Course name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "课程名称"
+          }
+        }
+      }
+    },
+    "Credits": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学分"
+          }
+        }
+      }
+    },
+    "Grade": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成绩"
+          }
+        }
+      }
+    },
+    "Excluded": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不计入"
+          }
+        }
+      }
+    },
+    "UMD GPA rules": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UMD 绩点计算规则"
+          }
+        }
+      }
+    },
+    "Clear Calculation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清空计算数据"
+          }
+        }
+      }
+    },
+    "Include only GPA-bearing courses. Repeat and course eligibility rules aren’t applied automatically. This estimate stays on this iPhone.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅添加计入 GPA 的课程。请自行核对重修和课程资格规则。估算数据仅保存在此 iPhone 上。"
+          }
+        }
+      }
+    },
+    "Academic Planning": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学业规划"
+          }
+        }
+      }
+    },
+    "Term Progress": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学期进度"
+          }
+        }
+      }
+    },
+    "Key Dates": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重要日期"
+          }
+        }
+      }
+    },
+    "Based on full calendar days since classes began, including breaks. Finals are separate.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按开课以来已过的完整日历日计算，包含假期。期末考试单独列出。"
+          }
+        }
+      }
+    },
+    "No upcoming final with a known time.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无已确定时间的后续期末考试。"
+          }
+        }
+      }
+    },
+    "First day of classes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开课日"
+          }
+        }
+      }
+    },
+    "On break": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "假期中"
+          }
+        }
+      }
+    },
+    "Next break": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下次放假"
+          }
+        }
+      }
+    },
+    "Last day of classes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最后上课日"
+          }
+        }
+      }
+    },
+    "Next final": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一场期末考试"
+          }
+        }
+      }
+    },
     "Saved Only": {
       "localizations": {
         "zh-Hans": {

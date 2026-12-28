@@ -18,6 +18,8 @@ enum AppTab: Hashable {
     }
 }
 
+enum PlanningScreen: Hashable { case week, classes, progress, gpa }
+
 struct ContentView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(AppSettings.self) private var settings
@@ -175,6 +177,12 @@ struct ContentView: View {
     private var more: some View {
         NavigationStack(path: pathBinding(.more)) {
             List {
+                Section("Academic Planning") {
+                    NavigationLink(value: PlanningScreen.week) { Label("Weekly Schedule", systemImage: "calendar") }
+                    NavigationLink(value: PlanningScreen.classes) { Label("Class Schedule", systemImage: "graduationcap") }
+                    NavigationLink(value: PlanningScreen.gpa) { Label("GPA Calculator", systemImage: "function") }
+                    NavigationLink(value: PlanningScreen.progress) { Label("Term Progress", systemImage: "chart.bar") }
+                }
                 ForEach(AppTab.moreCategories) { category in
                     NavigationLink(value: category) {
                         Label { Text(category.title) } icon: { Image(systemName: category.symbol) }
@@ -187,6 +195,14 @@ struct ContentView: View {
             }
             .navigationTitle("More")
             .toolbar { settingsButton }
+            .navigationDestination(for: PlanningScreen.self) { screen in
+                switch screen {
+                case .week: WeeklyScheduleView()
+                case .classes: ClassScheduleView()
+                case .progress: TermProgressView()
+                case .gpa: GPACalculatorView()
+                }
+            }
             .navigationDestination(for: FeedCategory.self) { list(.category($0)) }
             .navigationDestination(for: RegistrationDeadlinesRoute.self) { _ in RegistrationDeadlinesView() }
             .navigationDestination(for: CampusMapRoute.self) { CampusMapView(route: $0).id($0) }

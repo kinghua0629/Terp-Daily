@@ -8,6 +8,7 @@ Format: `[[page]]` — one-line summary.
 - [[gotchas]] — bugs hit, simulator limitations, lessons learned
 - [[improvement-backlog]] — fixed and open bugs, plus feature ideas, from the 2026-12-25 review
 - [[beta-3-ideas]] — activities between classes, schedule corrections and widget options after Beta 2; all built
+- [[next-feature-options]] — section change preview, week view, event invitations and saved searches after 1.2.1
 
 ## Sources (entities)
 - [[maryland-today]] — official news; HTML scrape (no RSS), dates from article pages
@@ -20,6 +21,7 @@ Format: `[[page]]` — one-line summary.
 - [[umd-engineering]] — Clark School; HTML scrape, truncated titles and date-prefixed cards
 
 ## Components
+- [[academic-planning]] — weekly schedule, section previews, term progress and GPA estimates
 - [[today]] — what's next, and events that fit before it
 - [[daily-brief]] — a few AI sentences on the day, each linked to its story
 - [[event-planning]] — bookmarks, reminders, schedule matching, calendar drafts, widgets and the Control Center button
@@ -92,3 +94,5 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-27-version-1-2-0-request.md` — request for version 1.2.0
 - `raw/2026-12-27-rename-request.md` — request for a new name, with an App Store probe
 - `raw/2026-12-27-version-1-2-1-request.md` — request for version 1.2.1
+- `raw/2026-12-28-next-features.md` — feature review request and open items from issue 8
+- `raw/2026-12-28-academic-planning.md` — v1.3.0 feature and bug fix request

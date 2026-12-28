@@ -130,7 +130,7 @@ enum CourseCatalog {
 
     /// Accepts "cmsc132", "CMSC 132" and "CMSC132-0101".
     static func query(_ text: String) -> Query? {
-        let text = text.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        let text = text.folding(options: .widthInsensitive, locale: nil).trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         let pattern = HTMLText.regex(#"^([A-Z]{4})\s*([0-9]{3}[A-Z]{0,2})(?:[\s-]+([A-Z0-9]{1,4}))?$"#, [])
         guard let match = HTMLText.matches(pattern, in: text).first,
             let department = HTMLText.group(match, 1, in: text), let code = HTMLText.group(match, 2, in: text)
