@@ -122,3 +122,9 @@ The English name is now Terp Daily instead of UMD Events, everywhere users see i
 
 ## [2026-12-27] change | Version 1.2.1
 The app and widget are now 1.2.1 (build 4), the first version called Terp Daily ([[app-name]]). See [[ci-and-releases]].
+
+## [2026-12-28] query | Feature options after 1.2.1
+Compared issue 8 with the app and [[improvement-backlog]]. Recorded four [[next-feature-options]], starting with previewing schedule conflicts and lost exam corrections before switching sections.
+
+## [2026-12-28] change | Academic planning in 1.3.0
+Added [[academic-planning]] in More and a preview before changing the [[class-schedule]]. Discarding manual exam settings requires confirmation. Timed events use Maryland time across [[event-planning]] and [[siri]]. Old HTTP subscriptions upgrade to HTTPS with the same IDs. App and widget are 1.3.0 (build 5). The 143 simulator tests passed, including 13 new tests. Checked a Spring 2027 CMSC132 section, the agenda and deadlines, term progress and GPA inputs in the simulator. The weekly screenshot is in `docs/screenshots/week.png`. Live personal calendars and notification delivery still need device checks.

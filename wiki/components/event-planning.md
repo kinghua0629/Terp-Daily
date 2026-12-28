@@ -1,12 +1,12 @@
 ---
 type: component
 tags: [events, calendar, widget]
-updated: 2026-12-27
-sources: [raw/2026-12-25-event-planning.md, raw/2026-12-26-beta-3-ideas-request.md, raw/2026-12-27-remaining-goals-request.md]
+updated: 2026-12-28
+sources: [raw/2026-12-25-event-planning.md, raw/2026-12-26-beta-3-ideas-request.md, raw/2026-12-27-remaining-goals-request.md, raw/2026-12-28-academic-planning.md]
 ---
 # Event planning
 
-The Events tab combines quick filters with the existing search and time menu in [[ui]]. Campus-day filters use America/New_York. Ended items disappear from the default list, but bookmarks and explicit history searches can show retained items. A missing or invalid end defaults to one hour for display eligibility, conflict checks and calendar drafts.
+The Events tab combines quick filters with the existing search and time menu in [[ui]]. Event lists, detail intervals, notifications, [[siri]], the widget, [[academic-planning]] and campus-day filters use America/New_York. Dates are stored as absolute instants. Ended items disappear from the default list, but bookmarks and explicit history searches can show retained items. A missing or invalid end defaults to one hour for display eligibility, conflict checks and calendar drafts.
 
 ## Calendar
 

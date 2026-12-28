@@ -114,7 +114,7 @@ final class Article {
 
     var eventTimeFormat: Date.FormatStyle {
         let day = Date.FormatStyle.dateTime.weekday(.abbreviated).month().day()
-        guard isAllDay else { return day.hour().minute() }
+        guard isAllDay else { return day.hour().minute().onCampus }
         // An all-day date is midnight on campus, which is the day before farther west.
         return day.onCampus
     }

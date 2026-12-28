@@ -205,10 +205,10 @@ private struct EventInfo: View {
     private var time: String {
         guard let end = article.eventEnd else { return start.formatted(article.eventTimeFormat) }
         var interval = Date.IntervalFormatStyle.interval.weekday().month().day()
+        interval.timeZone = ICalParser.defaultTimeZone
         if article.isAllDay {
             // More than one day; the end is midnight after the last one.
             guard end.timeIntervalSince(start) > 90_000 else { return start.formatted(article.eventTimeFormat) }
-            interval.timeZone = ICalParser.defaultTimeZone
             return (start..<end.addingTimeInterval(-1)).formatted(interval)
         }
         return (start..<max(end, start)).formatted(interval.hour().minute())
@@ -217,6 +217,9 @@ private struct EventInfo: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(time, systemImage: "calendar")
+            if !article.isAllDay && TimeZone.current != ICalParser.defaultTimeZone {
+                Text("Maryland time").font(.caption).foregroundStyle(.secondary)
+            }
             if let location = article.location {
                 if !article.isAwayGame, let building = CampusBuilding.matching(location: location) {
                     NavigationLink(value: CampusMapRoute(buildingID: building.id)) {

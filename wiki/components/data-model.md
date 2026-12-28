@@ -1,13 +1,14 @@
 ---
 type: component
 tags: [component, swiftdata]
-updated: 2026-12-27
+updated: 2026-12-28
+sources: [raw/2026-12-28-academic-planning.md]
 ---
 # Data model
 
 - `FeedSource` / `FeedKind` (`rss`, `ical`, `htmlList(HTMLListRule)`) / `FeedCategory` (`news`, `events`, `sports`,
   `department`): Codable structs in `UMDEvents/Models/FeedSource.swift`. Defaults are in `DefaultSources.swift`; custom
-  sources are persisted by `AppSettings` (UserDefaults JSON).
+  sources are persisted by `AppSettings` (UserDefaults JSON). Old HTTP subscriptions upgrade to HTTPS on load, preserving IDs, paths, query strings and source preferences. See [[adding-a-source]]. The GPA draft also lives in settings ([[academic-planning]]).
 - `Article` (`@Model`, `UMDEvents/Models/Article.swift`), unique `id = "<sourceID>|<guid>"`. Field groups:
   - content: `title`, `linkString`, `rawSummary` (short), `content` (long, summarizer input)
   - time: `published` (clamped to now), `firstSeen`, `dateIsEstimated`, `eventStart/End`, `location`

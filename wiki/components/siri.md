@@ -1,8 +1,8 @@
 ---
 type: component
 tags: [siri, app-intents, shortcuts]
-updated: 2026-12-26
-sources: [raw/2026-12-26-siri-exams-request.md, raw/2026-12-26-beta-3-ideas-request.md]
+updated: 2026-12-28
+sources: [raw/2026-12-26-siri-exams-request.md, raw/2026-12-26-beta-3-ideas-request.md, raw/2026-12-28-academic-planning.md]
 ---
 # Siri and Shortcuts
 
@@ -15,3 +15,5 @@ Uses Apple's App Intents, so Siri, the Shortcuts app and Spotlight can run the a
 - **Opening the app** goes through `AppEnvironment.pendingArticleID` and `pendingBuildingID`, like notifications ([[notifications]]).
 
 Checked in the simulator by running next class (English) and today's events and events before the next class (Chinese) from Shortcuts. Speaking to Siri is **not yet verified on a device**.
+
+Event answers use Maryland time even when the phone travels, matching [[event-planning]].

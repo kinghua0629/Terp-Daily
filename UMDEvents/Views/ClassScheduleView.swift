@@ -10,6 +10,7 @@ struct ClassScheduleView: View {
     @State private var message: String?
     @State private var grade: (course: String, average: Double)?
     @State private var isSearching = false
+    @State private var candidate: ClassSection?
     @State private var check: ClassCheck?
     @State private var isChecking = false
 
@@ -87,7 +88,7 @@ struct ClassScheduleView: View {
                 }
                 Section("Sections") {
                     ForEach(results) { section in
-                        Button { toggle(section) } label: {
+                        Button { candidate = section } label: {
                             HStack {
                                 SectionRow(section: section, term: nil)
                                 Spacer()
@@ -98,13 +99,16 @@ struct ClassScheduleView: View {
                             .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
-                        .disabled(section.meetings.isEmpty)
+                        .disabled(isAdded(section))
                     }
                 }
             }
         }
         .navigationTitle("Class Schedule")
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $candidate) { section in
+            SectionPreviewView(section: section)
+        }
         .onChange(of: term) { _, _ in
             results = []
             grade = nil
@@ -116,14 +120,6 @@ struct ClassScheduleView: View {
     }
 
     private func isAdded(_ section: ClassSection) -> Bool { settings.classes.contains { $0.id == section.id } }
-
-    private func toggle(_ section: ClassSection) {
-        if isAdded(section) {
-            settings.classes.removeAll { $0.id == section.id }
-        } else {
-            settings.addClass(section)
-        }
-    }
 
     private func checkForChanges() {
         guard !isChecking else { return }
@@ -273,7 +269,7 @@ private struct ExamRows: View {
     }
 }
 
-private struct SectionRow: View {
+struct SectionRow: View {
     let section: ClassSection
     /// Shown for saved classes, which can be from different terms.
     let term: AcademicTerm?

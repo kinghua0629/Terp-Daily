@@ -1,11 +1,12 @@
 ---
 type: guide
 tags: [guide, sources]
-updated: 2026-11-02
+updated: 2026-12-28
+sources: [raw/2026-12-28-academic-planning.md]
 ---
 # Adding a source
 
-**Users:** Settings → Add Custom Feed (RSS/Atom or iCal; `webcal://` is accepted).
+**Users:** Settings → Add Custom Feed (RSS/Atom or iCal over HTTPS, with `webcal://` converted to HTTPS).
 
 **Developers (built-in source):**
 1. Probe first: `curl -sL -A "Mozilla/5.0" -o /dev/null -w "%{http_code} %{content_type}" <url>`. Beware of 200 + HTML

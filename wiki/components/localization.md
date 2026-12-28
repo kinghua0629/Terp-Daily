@@ -1,8 +1,8 @@
 ---
 type: component
 tags: [component, localization]
-updated: 2026-12-27
-sources: [raw/2026-11-02-user-decisions.md]
+updated: 2026-12-28
+sources: [raw/2026-11-02-user-decisions.md, raw/2026-12-28-academic-planning.md]
 ---
 # Localization
 
@@ -21,3 +21,5 @@ Rule from the user: **follow the system language**.
 - Welcome, interests, global/section search, filter options and no-results messages include Simplified Chinese translations. See [[ui]].
 
 Calendar permission text lives in the app InfoPlist catalog. The widget has a separate Localizable catalog for its own bundle. Both support Simplified Chinese.
+
+[[academic-planning]] accepts full-width course codes and GPA numbers from Chinese keyboards. Event dates and times use campus time with localized formatting.

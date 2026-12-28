@@ -27,6 +27,17 @@ final class CalendarAccess {
         schedule = Self.schedule(from: store)
     }
 
+    /// A browsed week can be outside the rolling event filter window.
+    func busyBlocks(in window: Range<Date>) -> [Schedule.Block] {
+        guard hasCalendarAccess else { return [] }
+        return Self.busyBlocks(in: window, store: store)
+    }
+
+    private static func busyBlocks(in window: Range<Date>, store: EKEventStore) -> [Schedule.Block] {
+        let query = store.predicateForEvents(withStart: window.lowerBound, end: window.upperBound, calendars: nil)
+        return store.events(matching: query).compactMap(block)
+    }
+
     /// Also used by Siri, which runs without the app's views.
     static func schedule(from store: EKEventStore = EKEventStore(), now: Date = .now) -> Schedule? {
         let hasCalendarAccess = EKEventStore.authorizationStatus(for: .event) == .fullAccess
@@ -36,10 +47,9 @@ final class CalendarAccess {
         let window = now.addingTimeInterval(-86400)..<now.addingTimeInterval(EventPlanning.horizon + 86400)
         var blocks = Schedule.classBlocks(classes, in: window)
         blocks += FinalExam.all(for: classes, corrections: settings.examCorrections).filter { window.contains($0.start) }
-            .map { Schedule.Block(start: $0.start, end: $0.end, title: $0.title, url: nil, place: $0.place, kind: .exam) }
+            .map(\.block)
         if hasCalendarAccess {
-            let query = store.predicateForEvents(withStart: window.lowerBound, end: window.upperBound, calendars: nil)
-            blocks += store.events(matching: query).compactMap(block)
+            blocks += busyBlocks(in: window, store: store)
         }
         return Schedule(window: window, blocks: blocks)
     }

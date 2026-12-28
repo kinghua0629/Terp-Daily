@@ -272,7 +272,7 @@ struct ArticleRow: View {
                 ScheduleLabel(status: article.scheduleStatus(in: calendar.schedule)).lineLimit(1)
             }
             Label {
-                Text(start, format: article.eventTimeFormat)
+                Text(start.formatted(article.eventTimeFormat))
             } icon: {
                 Image(systemName: "calendar")
             }

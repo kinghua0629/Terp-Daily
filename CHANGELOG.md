@@ -2,6 +2,21 @@
 
 What changed in each version of Terp Daily. Downloads and full notes are on the [releases page](https://github.com/kinghua0629/Terp-Daily/releases).
 
+## 1.3.0 (2026-12-28)
+
+### Added
+
+- More → Weekly Schedule shows classes, finals, saved events, registration deadlines and authorized calendar plans. Tap a day to focus on it.
+- Preview a class before adding or replacing it. Check overlapping meetings, gaps under 15 minutes and final exam conflicts. Changes stay on this iPhone.
+- GPA Calculator estimates semester and cumulative GPA. Import course names or enter your own, then enter credits and expected grades.
+- Term Progress shows how much of the term has passed, breaks, the last class day and the next known final.
+
+### Fixed
+
+- Event times now use Maryland time in the app, widget and Siri.
+- New feeds require HTTPS. Existing HTTP addresses upgrade to HTTPS with the same source IDs. The server must support HTTPS.
+- When switching sections, you can keep your exam settings. Discarding them asks for confirmation.
+
 ## 1.2.1 (2026-12-27)
 
 ### Changed

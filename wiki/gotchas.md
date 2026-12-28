@@ -1,8 +1,8 @@
 ---
 type: synthesis
 tags: [gotchas, lessons]
-updated: 2026-12-27
-sources: [raw/2026-11-02-simulator-findings.md, raw/2026-11-02-feed-probe.md]
+updated: 2026-12-28
+sources: [raw/2026-11-02-simulator-findings.md, raw/2026-11-02-feed-probe.md, raw/2026-12-28-academic-planning.md]
 ---
 # Gotchas & lessons learned
 
@@ -40,3 +40,8 @@ Default expiry must leave explicitly requested past periods and saved items acce
 - **`LabeledContent` with an empty value loses its accessibility label** inside a `NavigationLink`: VoiceOver had nothing to read. Use `.badge(count)`. ([[class-schedule]])
 - **State about a system index must live in that index**: a fingerprint in UserDefaults says "unchanged" on a restored iPhone whose Spotlight index is empty. Use the index's client state. ([[spotlight]])
 - **A section footer in a plain list isn't small** as it is in a grouped one: set the font. ([[daily-brief]])
+
+## Academic planning
+- Filtering in Maryland and rendering in device time put some timed events under a different day. Apply campus time to both single dates and intervals, including [[siri]] and the [[event-planning]] widget.
+- An HTTP subscription could pass form validation and fail at fetch. Require HTTPS for new feeds and upgrade older addresses without changing their IDs. HTTP-only servers still cannot be used. See [[adding-a-source]].
+- Replacing a section prunes the outgoing correction. Capture it before assigning classes, and preview the effect before saving ([[class-schedule]]).
