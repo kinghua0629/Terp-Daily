@@ -4,7 +4,7 @@
 
 Terp Daily helps University of Maryland students plan their week, find campus events between classes and read campus news. It runs on iPhones with iOS 26 or later and supports English and Simplified Chinese. Your schedule, bookmarks and GPA estimates stay on your iPhone. Apple Intelligence summaries are optional.
 
-**[New in 1.3.0](CHANGELOG.md#130-2026-12-28)** · [Plan a semester](#plan-a-semester) · [Find events](#plan-an-event) · [Run and test](#run-and-test)
+**[New in 1.3.1](CHANGELOG.md#131-2026-12-29)** · [Plan a semester](#plan-a-semester) · [Find events](#plan-an-event) · [Run and test](#run-and-test)
 
 ## Screenshots
 

@@ -134,3 +134,6 @@ Enabled both iPhone landscape orientations. The [[academic-planning]] date selec
 
 ## [2026-12-29] change | Keep regular iPhones in portrait
 Scoped landscape support to expanded displays through the app delegate. Added portrait and resizing regression cases to CampusLayoutTests. The entire suite passed on iPhone 17e and iPhone 18 Pro Max (148 tests each). Checked week switching and Today, event list and detail, the campus map and large text on the 17e. Checked the Simplified Chinese welcome and weekly schedule on Pro Max. See [[ui]] and [[testing-and-debugging]].
+
+## [2026-12-29] change | Prepare 1.3.1
+Set the app and widget to 1.3.1 (build 6) for the adaptive [[ui]] work in [PR 20](https://github.com/kinghua0629/Terp-Daily/pull/20). Added release notes and linked the README to the changelog. See [[ci-and-releases]].

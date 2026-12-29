@@ -2,7 +2,7 @@
 type: overview
 tags: [overview]
 updated: 2026-12-29
-sources: [raw/2026-11-02-user-decisions.md, raw/2026-11-02-initial-plan.md, raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md, raw/2026-12-29-iphone-regression.md]
+sources: [raw/2026-11-02-user-decisions.md, raw/2026-11-02-initial-plan.md, raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md, raw/2026-12-29-iphone-regression.md, raw/2026-12-29-version-1-3-1-request.md]
 ---
 # Terp Daily — overview
 
@@ -37,8 +37,8 @@ Version 1.3.0 (build 5) adds [[academic-planning]] in More, including a weekly s
 The app, test bundle and widget compile. All 143 Swift Testing cases pass in the iOS 27.3 simulator. Remaining bugs and ideas: [[improvement-backlog]]. Home Screen widgets, the Control Center button and [[spotlight]] work in the simulator. The Lock Screen widget and live calendar behavior remain unverified for [[event-planning]]. First-run welcome, saved interests, per-section search/filters, and a global Search page are implemented with native tab navigation (see [[ui]]). The six original sources were verified live during initial implementation, [[umd-alerts]] and [[terps-home-games]] on 2026-12-25. Not yet verified on a real device: AI summaries, the [[daily-brief]],
 translation, background refresh timing, notification delivery — see [[testing-and-debugging]] and [[gotchas]].
 
-## iPhone Duo work after 1.3.0
+## Version 1.3.1 (build 6)
 
-The working tree adds adaptive layouts for [[academic-planning]], the event feed, [[full-story]] and [[campus-map]]. The orientation delegate keeps compact displays in portrait and permits both landscape orientations on expanded displays. See [[testing-and-debugging]] for simulator coverage and pending display transitions.
+Version 1.3.1 adds adaptive layouts for [[academic-planning]], the event feed, [[full-story]] and [[campus-map]]. The orientation delegate keeps compact displays in portrait and permits both landscape orientations on expanded displays. See [[testing-and-debugging]] for simulator coverage and pending display transitions.
 
-The current development build passed 148 tests on each of the iPhone 17e and iPhone 18 Pro Max simulators. The published 1.3.0 test count above refers to build 5.
+The adaptive layout changes passed 148 tests on each of the iPhone 17e and iPhone 18 Pro Max simulators. The published 1.3.0 test count above refers to build 5.
