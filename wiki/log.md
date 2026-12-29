@@ -137,3 +137,9 @@ Scoped landscape support to expanded displays through the app delegate. Added po
 
 ## [2026-12-29] change | Prepare 1.3.1
 Set the app and widget to 1.3.1 (build 6) for the adaptive [[ui]] work in [PR 20](https://github.com/kinghua0629/Terp-Daily/pull/20). Added release notes and linked the README to the changelog. See [[ci-and-releases]].
+
+## [2026-12-29] change | Campus planning and personalized updates for 1.4.0
+Implemented all four items in [Issue 18](https://github.com/kinghua0629/Terp-Daily/issues/18) on branch `version-1.4.0` and set the app and widget to 1.4.0 (build 7): walking time estimates between consecutive classes (`ClassTransfer`, `CampusWalkRouter`) in [[academic-planning]], [[class-schedule]] previews and [[today]]; opt-in class Live Activities (`ClassActivityAttributes`, `ClassLiveActivityWidget`, `ClassLiveActivityManager`) on the Lock Screen and Dynamic Island; saved searches and deduplicated refresh alerts (`SavedSearch`, `SavedSearchMatcher`, `SavedSearchesView`) in [[refresh-pipeline]] and [[notifications]]; and the personalized Morning Brief (`MorningBrief`, `CampusWeather` via Open-Meteo) with offline and non-AI fallback ([[daily-brief]]). Added English and Simplified Chinese strings in both catalogs and 9 new tests in `CampusPlanningV14Tests` (157 total passing in the iOS 27.3 simulator). Live Activity Lock Screen/Dynamic Island rendering and on-device Apple Intelligence summaries still require a physical iPhone.
+
+## [2026-12-29] change | Review fixes before the 1.4.0 pull request
+Reviewed the 1.4.0 branch and fixed what turned up. The Live Activity stayed on an ended class at 0:00 and its timer cut off the title; it now moves to the next class at `staleDate` ([[class-schedule]]). A search saved from All could alert for old items in categories All hides ([[notifications]]). Today could briefly show the previous pair's walking time ([[today]]). Added 2 tests (159 total). See [[gotchas]].

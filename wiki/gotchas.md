@@ -49,3 +49,8 @@ Default expiry must leave explicitly requested past periods and saved items acce
 ## iPhone Duo
 - [[academic-planning]] needs a single horizontal scroll area for the weekday buttons and hour grid. Scrolling the days alone can show a class under the wrong day.
 - A compact date picker clipped both ends of a long Chinese date with accessibility text. The picker gets its own line at larger sizes. Verify using the Duo simulator instructions in [[testing-and-debugging]].
+
+## Live Activities
+- **Nothing updates a Live Activity while the app is closed**, except one redraw at `staleDate`. Without handling it, the Lock Screen kept an ended class at 0:00. ([[class-schedule]])
+- **`Text(timerInterval:)` takes all the width it can get** and cuts off the title beside it. Lay it over hidden text of the widest value. `Text(_:style: .timer)` also counts up once its date has passed.
+- **What a list shows isn't what a search matches**: seeding "already seen" from the All list missed categories hidden by interests, so old items would have triggered alerts. ([[notifications]])

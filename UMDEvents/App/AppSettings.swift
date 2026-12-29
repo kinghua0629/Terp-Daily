@@ -24,6 +24,10 @@ final class AppSettings {
         static let offered = "offeredSourceIDs"
         static let brief = "dailyBrief"
         static let showsBrief = "showsDailyBrief"
+        static let weather = "campusWeather"
+        static let liveActivities = "liveActivitiesEnabled"
+        static let savedSearches = "savedSearches"
+        static let notifySavedSearches = "notifySavedSearches"
     }
 
     var hasCompletedWelcome: Bool {
@@ -119,6 +123,26 @@ final class AppSettings {
         didSet { defaults.set(showsDailyBrief, forKey: Keys.showsBrief) }
     }
 
+    /// Cached College Park weather for the morning brief.
+    var campusWeather: CampusWeather? {
+        didSet { defaults.set(try? JSONEncoder().encode(campusWeather), forKey: Keys.weather) }
+    }
+
+    /// Opt-in Live Activity on Lock Screen and Dynamic Island during campus classes.
+    var liveActivitiesEnabled: Bool {
+        didSet { defaults.set(liveActivitiesEnabled, forKey: Keys.liveActivities) }
+    }
+
+    /// Saved queries and filters with optional refresh alerts.
+    var savedSearches: [SavedSearch] {
+        didSet { defaults.set(try? JSONEncoder().encode(savedSearches), forKey: Keys.savedSearches) }
+    }
+
+    /// Master notification preference for saved search alerts.
+    var notifySavedSearches: Bool {
+        didSet { defaults.set(notifySavedSearches, forKey: Keys.notifySavedSearches) }
+    }
+
     /// Lists show original titles even where there is a translation.
     var showsOriginalTitles: Bool {
         didSet { defaults.set(showsOriginalTitles, forKey: Keys.originalTitles) }
@@ -149,6 +173,12 @@ final class AppSettings {
         }
         dailyBrief = defaults.data(forKey: Keys.brief).flatMap { try? JSONDecoder().decode(DailyBrief.self, from: $0) }
         showsDailyBrief = defaults.object(forKey: Keys.showsBrief) == nil || defaults.bool(forKey: Keys.showsBrief)
+        campusWeather = defaults.data(forKey: Keys.weather).flatMap { try? JSONDecoder().decode(CampusWeather.self, from: $0) }
+        liveActivitiesEnabled = defaults.bool(forKey: Keys.liveActivities)
+        savedSearches = defaults.data(forKey: Keys.savedSearches)
+            .flatMap { try? JSONDecoder().decode([SavedSearch].self, from: $0) } ?? []
+        notifySavedSearches = defaults.object(forKey: Keys.notifySavedSearches) == nil
+            || defaults.bool(forKey: Keys.notifySavedSearches)
         let storedSources = defaults.data(forKey: Keys.custom)
             .flatMap { try? JSONDecoder().decode([FeedSource].self, from: $0) } ?? []
         // Keep existing IDs and bookmarks when upgrading old HTTP subscriptions.

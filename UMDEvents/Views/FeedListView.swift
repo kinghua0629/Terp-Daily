@@ -10,6 +10,7 @@ struct FeedListView: View {
     private let globalSearch: Bool
     @State private var searchText = ""
     @State private var filters = FeedFilters()
+    @State private var showSaveSearch = false
 
     @State private var now = Date()
     @State private var listWidth: CGFloat = 0
@@ -55,11 +56,22 @@ struct FeedListView: View {
         return plan.isEmpty ? nil : plan
     }
 
-    /// Only today's, and only in the same place as Today.
-    private var brief: DailyBrief? {
-        guard category == nil, !globalSearch, searchText.isEmpty, !filters.isActive, settings.showsDailyBrief,
-              let brief = settings.dailyBrief, brief.day == AcademicTerm.day(now) else { return nil }
-        return brief
+    /// Only today's, and only in the same place as Today. Works offline and without Apple Intelligence.
+    private var brief: MorningBrief? {
+        guard category == nil, !globalSearch, searchText.isEmpty, !filters.isActive, settings.showsDailyBrief else {
+            return nil
+        }
+        let enabled = Set(settings.enabledSources.map(\.id))
+        let built = MorningBrief(
+            classes: settings.classes,
+            corrections: settings.examCorrections,
+            articles: articles,
+            aiBrief: settings.dailyBrief,
+            weather: settings.campusWeather,
+            enabledSourceIDs: enabled,
+            interests: settings.interests,
+            now: now)
+        return built.isEmpty ? nil : built
     }
 
     var body: some View {
@@ -68,20 +80,26 @@ struct FeedListView: View {
         let visible = today.map { plan in matching.filter { !plan.lists($0) } } ?? matching
         // The first story gets a large picture, like a front page. Search results stay compact.
         let leadID = globalSearch || !searchText.isEmpty ? nil : visible.first?.id
+        let canSaveSearch = !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || filters.isActive
         List {
             if category == .events {
                 eventFilters
             } else if !Summarizer.isAvailable {
                 Section { AIStatusBanner(status: Summarizer.status) }
             }
-            if let today { TodaySection(plan: today, now: now) }
-            if let brief {
-                let ids = Set(brief.points.map(\.articleID))
-                let sources = articles.filter { ids.contains($0.id) && settings.isEnabled(id: $0.sourceID) && !$0.isCancelled }
-                if !sources.isEmpty {
-                    DailyBriefSection(brief: brief, articles: Dictionary(sources.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }))
+            if canSaveSearch {
+                Section {
+                    Button {
+                        showSaveSearch = true
+                    } label: {
+                        Label("Save This Search", systemImage: "bookmark.circle")
+                    }
                 }
+            } else if globalSearch, !settings.savedSearches.isEmpty {
+                savedSearchesSection
             }
+            if let today { TodaySection(plan: today, now: now) }
+            if let brief { DailyBriefSection(brief: brief, now: now) }
             ForEach(visible) { article in
                 NavigationLink(value: article.id) {
                     ArticleRow(article: article, isLead: article.id == leadID, listWidth: listWidth)
@@ -143,6 +161,17 @@ struct FeedListView: View {
                             ForEach(FeedCategory.allCases) { Text($0.title).tag($0.rawValue) }
                         }
                     }
+                    let scopedSaved = settings.savedSearches.filter { globalSearch || $0.scope == category }
+                    if !scopedSaved.isEmpty {
+                        Menu("Saved Searches", systemImage: "magnifyingglass.circle") {
+                            ForEach(scopedSaved) { saved in
+                                Button(saved.name) { apply(saved) }
+                            }
+                        }
+                    }
+                    if canSaveSearch {
+                        Button("Save Search", systemImage: "plus.circle") { showSaveSearch = true }
+                    }
                     Button("Reset Filters") { filters = FeedFilters() }
                 } label: {
                     Label("Filters", systemImage: filters.isActive
@@ -150,9 +179,15 @@ struct FeedListView: View {
                 }
             }
         }
+        .sheet(isPresented: $showSaveSearch) {
+            SaveSearchSheet(
+                query: searchText,
+                filters: filters,
+                scope: globalSearch ? nil : category)
+        }
         .overlay {
             Group {
-                if visible.isEmpty && today == nil {
+                if visible.isEmpty && today == nil && brief == nil {
                     if environment.isRefreshing && articles.isEmpty {
                         ProgressView("Loading…")
                     } else if !searchText.isEmpty || filters.isActive {
@@ -193,6 +228,59 @@ struct FeedListView: View {
         }
         .scrollIndicators(.hidden)
         .listRowSeparator(.hidden)
+    }
+
+    private var savedSearchesSection: some View {
+        Section("Saved Searches") {
+            ForEach(settings.savedSearches) { saved in
+                let count = articles.filter {
+                    saved.matches(
+                        $0, now: now, schedule: calendar.schedule, disabledSourceIDs: settings.disabledSourceIDs)
+                }.count
+                Button {
+                    apply(saved)
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(saved.name).font(.headline).foregroundStyle(.primary)
+                            let summary = saved.filterSummary
+                            if !summary.isEmpty {
+                                Text(summary).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                            }
+                        }
+                        Spacer()
+                        if saved.alertsEnabled {
+                            Image(systemName: "bell.fill")
+                                .font(.caption)
+                                .foregroundStyle(.tint)
+                                .accessibilityLabel("Alerts enabled")
+                        }
+                        Text(count, format: .number)
+                            .font(.subheadline.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .swipeActions {
+                    Button("Delete", systemImage: "trash", role: .destructive) {
+                        settings.savedSearches.removeAll { $0.id == saved.id }
+                    }
+                }
+            }
+        }
+    }
+
+    private func apply(_ saved: SavedSearch) {
+        searchText = saved.query
+        var next = saved.filters
+        if globalSearch, let scope = saved.scope {
+            next.category = scope.rawValue
+        }
+        if next.fitsSchedule, calendar.schedule == nil {
+            next.fitsSchedule = false
+        }
+        filters = next
     }
 }
 

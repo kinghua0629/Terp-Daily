@@ -1,8 +1,8 @@
 ---
 type: component
 tags: [component, background, swiftdata]
-updated: 2026-12-25
-sources: [raw/2026-11-02-initial-plan.md, raw/2026-11-02-feed-probe.md]
+updated: 2026-12-29
+sources: [raw/2026-11-02-initial-plan.md, raw/2026-11-02-feed-probe.md, raw/2026-12-29-version-1-4-0-request.md]
 ---
 # Refresh pipeline
 
@@ -22,7 +22,10 @@ from pull-to-refresh and from [[background-refresh]]. Entry point: `AppEnvironme
 5. **Enrich + summarize**: newest-first, `limit` non-event items without an AI summary (fewer than 2 attempts).
    Fetch the page if the text is thin, then call [[summarizer]]. If AI is unavailable, only enrich.
    Checks `Task.isCancelled` between items (background time runs out).
-6. **Notify**: see [[notifications]] for readiness rules.
+6. **Saved search alerts**: `SavedSearchMatcher.evaluate` checks saved searches against stored articles (including `Schedule` for Fits My Schedule), suppressing `initialBacklogIDs` from first-fetch sources, deduplicating overlapping searches and marking alerted articles `notified = true` before step 7. `AppEnvironment` merges updated `seenArticleIDs` back into `AppSettings.savedSearches` without clobbering concurrent user edits.
+7. **Notify**: see [[notifications]] for readiness rules.
+
+`AppEnvironment.refresh` also checks Open-Meteo weather in parallel when the Morning Brief is enabled and cached weather is missing or older than an hour ([[daily-brief]]), and syncs the class Live Activity (`allowStart: false` in background).
 
 Steps 4 and 5 leave `enriched` false after a temporary failure (offline, timeout, 5xx, cancelled) and retry on later refreshes for a day after `firstSeen`. A 404 is final. Without the page, step 5 skips the summary, since one made from a teaser would be permanent.
 

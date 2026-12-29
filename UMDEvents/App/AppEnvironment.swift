@@ -46,20 +46,31 @@ final class AppEnvironment {
         defer { isRefreshing = false }
 
         let settings = AppSettings.shared
+        let needsWeather = settings.showsDailyBrief && settings.campusWeather?.isFresh() != true
         async let datesChecked: Void = RegistrarDates.update()
+        async let weatherChecked: CampusWeather? = needsWeather ? await CampusWeather.fetch() : nil
         let report = await pipeline.refresh(
             sources: settings.enabledSources,
             knownSourceIDs: settings.knownSourceIDs,
             notifyCategories: settings.notifyCategories,
             notifySavedChanges: settings.notifySavedChanges,
             notifyAlerts: settings.notifySafetyAlerts,
+            savedSearches: settings.savedSearches,
+            notifySavedSearches: settings.notifySavedSearches,
+            disabledSourceIDs: settings.disabledSourceIDs,
+            schedule: CalendarAccess.schedule(),
             summarizeLimit: summarizeLimit)
         settings.knownSourceIDs.formUnion(report.succeededSourceIDs)
+        if let evaluated = report.updatedSavedSearches {
+            settings.savedSearches = SavedSearchMatcher.mergeSeenIDs(
+                current: settings.savedSearches, evaluated: evaluated)
+        }
         lastFailures = report.failures
         lastRefresh = .now
         WidgetPublisher.publish(container: container, sources: settings.enabledSources)
         await SpotlightIndex.update(container: container, sources: settings.enabledSources)
         await datesChecked
+        if let weather = await weatherChecked { settings.campusWeather = weather }
         if registrarDates != RegistrarDates.current { registrarDates = RegistrarDates.current }
         await syncReminders()
     }
@@ -72,9 +83,10 @@ final class AppEnvironment {
     }
 
     /// Call after anything that moves a class, exam or saved event. Also brings the class widget up to date.
-    func syncReminders() async {
+    func syncReminders(allowLiveActivityStart: Bool = false) async {
         let settings = AppSettings.shared
         WidgetPublisher.publishClasses(settings: settings)
+        await ClassLiveActivityManager.sync(settings: settings, allowStart: allowLiveActivityStart)
         await EventReminders.sync(
             container: container, lead: settings.eventReminderLead,
             exams: FinalExam.all(for: settings.classes, corrections: settings.examCorrections), examLead: settings.examReminderLead,
@@ -85,11 +97,17 @@ final class AppEnvironment {
     /// Failures today, so a brief that can't be written isn't tried all day.
     @ObservationIgnored private var briefFailures: [String: Int] = [:]
 
-    /// Writes the day's brief if there isn't one yet. Only runs with the app open.
+    /// Refreshes weather and writes the day's AI brief when available. Only runs with the app open.
     func updateBrief(force: Bool = false, now: Date = .now) async {
         let settings = AppSettings.shared
+        guard settings.showsDailyBrief else { return }
+        if force || settings.campusWeather?.isFresh(at: now) != true {
+            if let weather = await CampusWeather.fetch(now: now) {
+                settings.campusWeather = weather
+            }
+        }
         let day = AcademicTerm.day(now), language = Summarizer.outputLocale.identifier
-        guard settings.showsDailyBrief, Summarizer.isAvailable, !isWritingBrief else { return }
+        guard Summarizer.isAvailable, !isWritingBrief else { return }
         if !force {
             guard settings.dailyBrief?.day != day || settings.dailyBrief?.language != language, briefFailures[day, default: 0] < 2
             else { return }

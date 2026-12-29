@@ -1,8 +1,8 @@
 ---
 type: component
 tags: [component, swiftdata]
-updated: 2026-12-28
-sources: [raw/2026-12-28-academic-planning.md]
+updated: 2026-12-29
+sources: [raw/2026-12-28-academic-planning.md, raw/2026-12-29-version-1-4-0-request.md]
 ---
 # Data model
 
@@ -27,4 +27,4 @@ sources: [raw/2026-12-28-academic-planning.md]
 
 The app explicitly keeps SwiftData in its private container. Only the snapshot in [[event-planning]] uses the shared group.
 
-`FeedSource.byteLimit` caps a download. `Article.isAllDay` marks a date without a time; display it with `eventTimeFormat`, which uses campus time so the day doesn't shift farther west. `AppSettings` also stores `classes` ([[class-schedule]]) `notifySafetyAlerts`, `dailyBrief` and `showsDailyBrief` ([[daily-brief]]). Optional sources are added to the disabled ones once, tracked by `offeredSourceIDs`; after that the user's choice counts.
+`FeedSource.byteLimit` caps a download. `Article.isAllDay` marks a date without a time; display it with `eventTimeFormat`, which uses campus time so the day doesn't shift farther west. `AppSettings` also stores `classes` ([[class-schedule]]), `notifySafetyAlerts`, `dailyBrief`, `showsDailyBrief`, `campusWeather` ([[daily-brief]]), `liveActivitiesEnabled` (default false), `savedSearches` (`SavedSearch` with `Codable` `FeedFilters`) and `notifySavedSearches` (default true). Optional sources are added to the disabled ones once, tracked by `offeredSourceIDs`; after that the user's choice counts.

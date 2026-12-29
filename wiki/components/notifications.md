@@ -1,7 +1,8 @@
 ---
 type: component
 tags: [component, notifications]
-updated: 2026-12-26
+updated: 2026-12-29
+sources: [raw/2026-12-29-version-1-4-0-request.md]
 ---
 # Notifications
 
@@ -28,3 +29,6 @@ Exam reminders name the room once the user has entered it ([[class-schedule]]).
 
 ## Registration deadlines
 See [[registration-deadlines]]. IDs are `reminder|deadline|<day>|<days before>`. They carry `Notifier.deadlinesKey` instead of an article ID.
+
+## Saved search alerts
+`UMDEvents/Models/SavedSearch.swift` (`SavedSearchMatcher.evaluate`) checks opt-in saved searches during [[refresh-pipeline]]. Existing matches are seeded into `seenArticleIDs` when a search is saved or its alert switch is turned on. The seed comes from `SavedSearch.matchIDs` over every stored article, not from the list on screen: All hides categories outside the user's interests, but the search still matches them, and first-fetch source backlogs (`initialBacklogIDs`) are excluded. Alerts respect `AppSettings.notifySavedSearches`, disabled sources and cancellations, skip safety alerts, deduplicate an article matched by multiple saved searches into one notification (`search|<articleID>` for a single match or a grouped count), and mark matched articles `notified = true` so the regular category digest will not notify twice.

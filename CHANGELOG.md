@@ -2,6 +2,15 @@
 
 What changed in each version of Terp Daily. Downloads and full notes are on the [releases page](https://github.com/kinghua0629/Terp-Daily/releases).
 
+## 1.4.0 (2026-12-29)
+
+### Added
+
+- **Walking time between classes.** Weekly Schedule, Section Preview and Today estimate walking times between consecutive classes with known campus buildings via Apple Maps, show the available gap and flag tight transfers. When a building or route is unavailable, the gap is shown alone.
+- **Class Live Activities.** Opt in from Class Schedule or Settings to show your current class, time remaining and next classroom on the Lock Screen and Dynamic Island. Tapping opens the building on Campus Map. When a class ends, the activity moves on to the next one, usually within a minute or two. Opening the app or a background refresh brings it fully up to date and ends it after your last class.
+- **Saved searches and keyword alerts.** Save any search query and filter combination (such as “career fair” with Fits My Schedule) from any tab or the Search tab, recompute matches on open and optionally turn on refresh alerts. Initial backlogs are suppressed, overlapping matches across searches and category digests are deduplicated, and Settings → Notifications controls alerts.
+- **Personalized Morning Brief.** Combines today’s classes and finals, bookmarked events, campus headlines and College Park weather from Open-Meteo. Works offline and on devices without Apple Intelligence, enhancing headlines with on-device AI summaries when available.
+
 ## 1.3.1 (2026-12-29)
 
 ### Changed

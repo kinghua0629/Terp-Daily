@@ -1,17 +1,20 @@
 ---
 type: component
 tags: [ai, foundation-models, today]
-updated: 2026-12-27
-sources: [raw/2026-12-27-remaining-goals-request.md]
+updated: 2026-12-29
+sources: [raw/2026-12-27-remaining-goals-request.md, raw/2026-12-29-version-1-4-0-request.md]
 ---
-# Daily brief
+# Daily brief (Morning Brief)
 
-A few sentences below [[today]] on what's worth knowing, written on the device by the same model as the [[summarizer]]. Code: `UMDEvents/AI/DailyBrief.swift`, `UMDEvents/Views/DailyBriefSection.swift`, `AppEnvironment.updateBrief`.
+Below [[today]] on the All tab, the **Morning Brief** (`UMDEvents/AI/MorningBrief.swift`, `UMDEvents/Views/DailyBriefSection.swift`) combines four local and live pieces for the current campus day:
 
-- **Written from** up to 8 stories of the last 48 hours and up to 5 events still to come today, from enabled sources and the user's interests. With fewer than 3 items there is no brief.
-- **Each sentence belongs to one item.** The model returns item numbers, numbers that weren't in the list are dropped, and the row opens that story. A sentence can still be wrong, so the footer says to check. Times and places come from the event, not the model.
-- **Left out**: safety alerts (never rewritten by AI, [[umd-alerts]]), away games and stories without a known date.
-- **When**: once per campus day, after a refresh with the app open. Never in the background, where time is short. Two failures end it for the day; temporary errors don't count. The header button writes it again.
-- Without Apple Intelligence nothing is shown. Settings → Apple Intelligence can turn it off.
+- **Weather**: College Park (`38.9869, -76.9426`) forecast from Open-Meteo (`UMDEvents/Fetching/CampusWeather.swift`, no API key). Requests Celsius and formats temperatures with `Measurement<UnitTemperature>` for the user's locale, showing current temperature, WMO condition, daily high/low and precipitation chance. Cached in `AppSettings.campusWeather` for an hour and omitted when stale or offline.
+- **Today's classes and finals**: computed locally from [[class-schedule]] and exam corrections; tapping opens the next class building on [[campus-map]].
+- **Today's saved events**: up to 3 non-cancelled bookmarked events still ahead today; tapping opens their details.
+- **Campus headlines**: when Apple Intelligence is available, uses the on-device AI sentences from `UMDEvents/AI/DailyBrief.swift` (up to 8 recent stories and 5 today events, excluding [[umd-alerts]], away games and undated stories; each sentence linked to its numbered article ID so times/places stay grounded). Offline or without Apple Intelligence, falls back directly to up to 3 recent downloaded headlines / today's events (deduplicated against saved events).
 
-**Not yet verified**: what the model writes, since no model is available in the simulator or on this Mac ([[gotchas]]). `-sampleBrief` fills the section with plain titles to check its layout ([[testing-and-debugging]]).
+## Refresh & settings
+- `AppEnvironment.updateBrief` refreshes weather when stale (or forced) and writes the AI brief once per campus day with the app open (never in background refresh). Two non-temporary AI failures stop retries for the day.
+- `SettingsView` exposes the Morning Brief toggle (`AppSettings.showsDailyBrief`) on all devices, not only Apple Intelligence devices.
+
+**Not yet verified**: what the Foundation Models brief writes on a real iPhone, since no model runs in the simulator ([[gotchas]]). `-sampleBrief` fills the AI points with plain titles to check layout ([[testing-and-debugging]]).

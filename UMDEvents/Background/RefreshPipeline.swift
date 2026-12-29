@@ -6,6 +6,7 @@ struct RefreshReport: Sendable {
     var summarizedCount = 0
     var succeededSourceIDs: Set<String> = []
     var failures: [String: String] = [:]
+    var updatedSavedSearches: [SavedSearch]?
 }
 
 /// Fetch → store → enrich/summarize → notify. Runs on its own SwiftData context so it
@@ -14,7 +15,9 @@ struct RefreshReport: Sendable {
 actor RefreshPipeline {
     func refresh(sources: [FeedSource], knownSourceIDs: Set<String>,
                  notifyCategories: Set<FeedCategory>, notifySavedChanges: Bool = true,
-                 notifyAlerts: Bool = true, summarizeLimit: Int) async -> RefreshReport {
+                 notifyAlerts: Bool = true, savedSearches: [SavedSearch] = [],
+                 notifySavedSearches: Bool = true, disabledSourceIDs: Set<String> = [],
+                 schedule: Schedule? = nil, summarizeLimit: Int) async -> RefreshReport {
         let stored = (try? modelContext.fetch(FetchDescriptor<Article>())) ?? []
         let tracked = Set(stored.filter { $0.eventStart != nil }.map(\.id))
         let fetched = await FeedFetcher().fetchAll(sources, trackedIDs: tracked)
@@ -28,6 +31,14 @@ actor RefreshPipeline {
         await fillFromPages()
 
         report.summarizedCount = await enrichAndSummarize(limit: summarizeLimit)
+        if !savedSearches.isEmpty {
+            report.updatedSavedSearches = await evaluateSavedSearches(
+                savedSearches,
+                initialBacklogIDs: result.initialBacklogIDs,
+                notifySavedSearches: notifySavedSearches,
+                disabledSourceIDs: disabledSourceIDs,
+                schedule: schedule)
+        }
         await notify(categories: notifyCategories)
         return report
     }
@@ -40,6 +51,8 @@ actor RefreshPipeline {
         var savedChanges: [NotificationItem] = []
         /// Safety alerts from the last day. They get their own notification instead of joining the digest.
         var newAlerts: [NotificationItem] = []
+        /// Newly inserted articles from a source's first-ever fetch (suppressed from backlog alerts).
+        var initialBacklogIDs: Set<String> = []
     }
 
     /// Inserts new items, updates known ones and prunes.
@@ -65,7 +78,9 @@ actor RefreshPipeline {
             guard !item.isCancelled else { continue }
             let article = Article(item: item, source: source, now: now)
             // The first time a source is fetched, don't notify for its whole backlog.
-            article.notified = !knownSourceIDs.contains(source.id)
+            let isFirstFetch = !knownSourceIDs.contains(source.id)
+            article.notified = isFirstFetch
+            if isFirstFetch { result.initialBacklogIDs.insert(article.id) }
             if article.isSafetyAlert {
                 if !article.notified, now.timeIntervalSince(article.published) < 86_400 {
                     result.newAlerts.append(NotificationItem(
@@ -156,6 +171,34 @@ actor RefreshPipeline {
             article.finishEnrichment(pages[article.id] ?? .unavailable)
         }
         try? modelContext.save()
+    }
+
+    private func evaluateSavedSearches(
+        _ searches: [SavedSearch],
+        initialBacklogIDs: Set<String>,
+        notifySavedSearches: Bool,
+        disabledSourceIDs: Set<String>,
+        schedule: Schedule?,
+        now: Date = .now
+    ) async -> [SavedSearch] {
+        let articles = (try? modelContext.fetch(FetchDescriptor<Article>())) ?? []
+        let evaluation = SavedSearchMatcher.evaluate(
+            searches: searches,
+            articles: articles,
+            initialBacklogIDs: initialBacklogIDs,
+            notifySavedSearches: notifySavedSearches,
+            disabledSourceIDs: disabledSourceIDs,
+            schedule: schedule,
+            now: now)
+        if !evaluation.alertedArticleIDs.isEmpty {
+            // Prevent the category digest from sending a second notification for the same article.
+            for article in articles where evaluation.alertedArticleIDs.contains(article.id) {
+                article.notified = true
+            }
+            try? modelContext.save()
+        }
+        await Notifier.postSavedSearchMatches(evaluation.notifications)
+        return evaluation.updatedSearches
     }
 
     private func notify(categories: Set<FeedCategory>) async {

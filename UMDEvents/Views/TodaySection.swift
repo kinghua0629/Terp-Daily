@@ -6,10 +6,25 @@ struct TodaySection: View {
     @Environment(AppSettings.self) private var settings
     let plan: TodayPlan
     let now: Date
+    @State private var transferRoute: WalkRoute?
+
+    private var classTransfer: ClassTransfer? {
+        guard let current = plan.current, let next = plan.next,
+            current.kind == .classMeeting || current.kind == .exam,
+            next.kind == .classMeeting || next.kind == .exam,
+            var transfer = ClassTransfer.between(
+                fromTitle: current.title, fromEnd: current.end, fromPlace: current.place,
+                toTitle: next.title, toStart: next.start, toPlace: next.place),
+            transfer.gap <= ClassTransfer.defaultMaxGap
+        else { return nil }
+        if let transferRoute { transfer.route = transferRoute }
+        return transfer
+    }
 
     var body: some View {
         Section {
             if let current = plan.current { TodayItemRow(item: current, now: now) }
+            if let transfer = classTransfer { TransferRow(transfer: transfer) }
             if let next = plan.next { TodayItemRow(item: next, now: now) }
             if !plan.suggestions.isEmpty {
                 caption.font(.subheadline.weight(.semibold)).foregroundStyle(.secondary).listRowSeparator(.hidden, edges: .bottom)
@@ -19,6 +34,14 @@ struct TodaySection: View {
             }
         } header: {
             Text("Today")
+        }
+        .task(id: "\(plan.current?.title ?? "")|\(plan.next?.title ?? "")|\(plan.next?.start.timeIntervalSince1970 ?? 0)") {
+            // Drop the previous pair's walk first, so it never shows for the new one.
+            transferRoute = nil
+            guard let transfer = classTransfer, transfer.route == nil,
+                let from = transfer.fromBuilding, let to = transfer.toBuilding
+            else { return }
+            transferRoute = await CampusWalkRouter.shared.route(from: from, to: to)
         }
     }
 
