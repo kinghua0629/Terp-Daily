@@ -2,7 +2,7 @@
 type: component
 tags: [schedule, classes, gpa]
 updated: 2026-12-29
-sources: [raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md]
+sources: [raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md, raw/2026-12-29-version-1-4-0-request.md]
 ---
 # Academic planning
 
@@ -15,6 +15,7 @@ More groups four tools under Academic Planning. The existing Settings → Class 
 - Classes and corrected finals come directly from the saved sections, even outside the rolling [[event-planning]] window. Standard [[registration-deadlines]] appear above timed entries. A deadline has no busy duration.
 - Non-cancelled bookmarks open their details. A missing end gets the existing one-hour estimate. An overnight event appears on both days unless it ends exactly at midnight. The time grid clips it to each day using wall-clock hours. The agenda gives the precise details when bars overlap.
 - With prior full access, `CalendarAccess` queries busy entries for just the visible week. An exact URL and start match the saved copy. A bookmark by itself still leaves the time free in [[today]]. Live calendar behavior needs device verification.
+- Between consecutive classes or finals on the same campus day (up to 60 minutes apart), `UMDEvents/Events/ClassTransfer.swift` looks up both buildings in [[campus-map]] and estimates walking time with `MKDirections` (`.walking`), caching resolved building pairs in `CampusWalkRouter`. Same-building transfers report zero walk time; transfers where the walk exceeds the gap or leaves under 3 minutes are flagged as tight. When a building is unknown or a route is unavailable, only the gap is shown (flagged when under 15 minutes). Tapping a transfer opens the destination building on the map.
 
 ## Term Progress
 

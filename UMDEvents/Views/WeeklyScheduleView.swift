@@ -13,6 +13,7 @@ struct WeeklyScheduleView: View {
     @State private var date: Date = .now
     @State private var selected: Date?
     @State private var busy: [Schedule.Block] = []
+    @State private var walkRoutes: [String: WalkRoute] = [:]
 
     var body: some View {
         let _ = environment.registrarDates
@@ -39,6 +40,10 @@ struct WeeklyScheduleView: View {
         .onChange(of: calendar.hasCalendarAccess) { _, _ in reload() }
         .onChange(of: scenePhase) { _, phase in if phase == .active { reload() } }
         .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged)) { _ in reload() }
+        .task(id: "\(week.window.lowerBound.timeIntervalSince1970)|\(settings.classes.count)|\(settings.examCorrections.count)") {
+            let transfers = week.days.flatMap { Array(ClassTransfer.consecutive(from: $0.entries).values) }
+            walkRoutes = await CampusWalkRouter.shared.resolve(transfers)
+        }
     }
 
     private func controls(_ week: AcademicWeek) -> some View {
@@ -68,10 +73,14 @@ struct WeeklyScheduleView: View {
                 ContentUnavailableView("Nothing scheduled this week", systemImage: "calendar")
             }
             ForEach(visible) { day in
+                let transfers = ClassTransfer.consecutive(from: day.entries)
                 Section {
                     if day.entries.isEmpty { Text("No plans").foregroundStyle(.secondary) }
-                    ForEach(Array(day.entries.enumerated()), id: \.offset) { _, entry in
+                    ForEach(Array(day.entries.enumerated()), id: \.offset) { index, entry in
                         WeekEntryRow(entry: entry)
+                        if let raw = transfers[index] {
+                            TransferRow(transfer: resolved(raw))
+                        }
                     }
                 } header: {
                     Text(day.id.formatted(.dateTime.weekday(.wide).month().day().onCampus))
@@ -97,6 +106,12 @@ struct WeeklyScheduleView: View {
 
     private func reload() {
         busy = calendar.busyBlocks(in: AcademicWeek.range(containing: date))
+    }
+
+    private func resolved(_ transfer: ClassTransfer) -> ClassTransfer {
+        var copy = transfer
+        if let route = walkRoutes[transfer.id] { copy.route = route }
+        return copy
     }
 
     private var datePicker: some View {
@@ -242,6 +257,49 @@ private struct WeekEntryRow: View {
         return (entry.start..<entry.end).formatted(format)
     }
 
+}
+
+@MainActor
+struct TransferRow: View {
+    let transfer: ClassTransfer
+
+    var body: some View {
+        if let building = transfer.toBuilding {
+            NavigationLink(value: CampusMapRoute(buildingID: building.id)) { content }
+        } else {
+            content
+        }
+    }
+
+    private var content: some View {
+        HStack(spacing: 8) {
+            Image(
+                systemName: transfer.tightness == .insufficient
+                    ? "exclamationmark.triangle.fill" : "figure.walk"
+            )
+            .foregroundStyle(color)
+            .frame(width: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(transfer.summaryText)
+                    .font(.caption.weight(transfer.isTight ? .semibold : .regular))
+                    .foregroundStyle(transfer.isTight ? color : .secondary)
+                if let from = transfer.fromBuilding, let to = transfer.toBuilding, from.id != to.id {
+                    Text(verbatim: "\(from.code.isEmpty ? from.name : from.code) → \(to.code.isEmpty ? to.name : to.code)")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var color: Color {
+        switch transfer.tightness {
+        case .insufficient: .red
+        case .tight: .orange
+        case .comfortable: .secondary
+        }
+    }
 }
 
 extension AcademicWeek.Entry {

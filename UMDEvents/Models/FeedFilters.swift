@@ -1,8 +1,8 @@
 import Foundation
 
-struct FeedFilters {
-    enum ReadState: Hashable { case all, unread, read }
-    enum Period: Hashable { case any, week, month, upcoming, today, tomorrow, weekend }
+struct FeedFilters: Codable, Equatable, Sendable {
+    enum ReadState: String, Codable, Hashable, Sendable { case all, unread, read }
+    enum Period: String, Codable, Hashable, Sendable { case any, week, month, upcoming, today, tomorrow, weekend }
 
     var source = ""
     var category = ""

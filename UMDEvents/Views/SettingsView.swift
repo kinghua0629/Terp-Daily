@@ -26,9 +26,9 @@ struct SettingsView: View {
                     Text("Your interests personalize All. Every section and global search remain available.")
                 }
 
-                Section("Apple Intelligence") {
+                Section("Morning Brief & Apple Intelligence") {
+                    Toggle("Morning Brief", isOn: $settings.showsDailyBrief)
                     AIStatusBanner(status: Summarizer.status)
-                    if Summarizer.isAvailable { Toggle("Daily Brief", isOn: $settings.showsDailyBrief) }
                 }
 
                 Section {
@@ -38,6 +38,9 @@ struct SettingsView: View {
                         }
                     }
                     Toggle("UMD Alerts", systemImage: "exclamationmark.shield", isOn: $settings.notifySafetyAlerts)
+                    Toggle("Saved Search Alerts", systemImage: "magnifyingglass.circle", isOn: $settings.notifySavedSearches)
+                    NavigationLink("Saved Searches") { SavedSearchesView() }
+                        .badge(settings.savedSearches.count)
                     Picker("Check for Updates", selection: $settings.refreshInterval) {
                         ForEach(intervals, id: \.0) { interval, label in
                             Text(label).tag(interval)
@@ -55,9 +58,15 @@ struct SettingsView: View {
                 Section {
                     NavigationLink("Class Schedule") { ClassScheduleView() }
                         .badge(settings.classes.count)
+                    if !settings.classes.isEmpty {
+                        Toggle("Class Live Activity", systemImage: "platter.filled.top.iphone", isOn: $settings.liveActivitiesEnabled)
+                    }
                     NavigationLink("Registration Deadlines") { RegistrationDeadlinesView() }
                 } footer: {
                     Text("Add your classes to see which events fit between them and when your finals are.")
+                }
+                .onChange(of: settings.liveActivitiesEnabled) { _, _ in
+                    Task { await ClassLiveActivityManager.sync(settings: settings, allowStart: true) }
                 }
 
                 Section {

@@ -99,3 +99,4 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-29-iphone-duo.md` — iPhone Duo layout request following 1.3.0
 - `raw/2026-12-29-iphone-regression.md` — preserve the regular iPhone layout while adapting to Duo
 - `raw/2026-12-29-version-1-3-1-request.md` — merge PR 20 after CI and publish v1.3.1
+- `raw/2026-12-29-version-1-4-0-request.md` — v1.4.0 feature implementation request from issue 18 and weather probes

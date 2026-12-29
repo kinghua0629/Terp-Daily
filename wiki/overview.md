@@ -2,7 +2,7 @@
 type: overview
 tags: [overview]
 updated: 2026-12-29
-sources: [raw/2026-11-02-user-decisions.md, raw/2026-11-02-initial-plan.md, raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md, raw/2026-12-29-iphone-regression.md, raw/2026-12-29-version-1-3-1-request.md]
+sources: [raw/2026-11-02-user-decisions.md, raw/2026-11-02-initial-plan.md, raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md, raw/2026-12-29-iphone-regression.md, raw/2026-12-29-version-1-3-1-request.md, raw/2026-12-29-version-1-4-0-request.md]
 ---
 # Terp Daily — overview
 
@@ -42,3 +42,13 @@ translation, background refresh timing, notification delivery — see [[testing-
 Version 1.3.1 adds adaptive layouts for [[academic-planning]], the event feed, [[full-story]] and [[campus-map]]. The orientation delegate keeps compact displays in portrait and permits both landscape orientations on expanded displays. See [[testing-and-debugging]] for simulator coverage and pending display transitions.
 
 The adaptive layout changes passed 148 tests on each of the iPhone 17e and iPhone 18 Pro Max simulators. The published 1.3.0 test count above refers to build 5.
+
+## Version 1.4.0 (build 7)
+
+Version 1.4.0 implements all four items in [Issue 18](https://github.com/kinghua0629/Terp-Daily/issues/18):
+- Walking time estimates between consecutive classes with known campus buildings in [[academic-planning]], [[class-schedule]] previews and [[today]], falling back to the available gap when a route is unavailable.
+- Opt-in class Live Activities on the Lock Screen and Dynamic Island (`Shared/ClassLiveActivity.swift`, `UMDEventsWidget/ClassLiveActivityWidget.swift`, `UMDEvents/Events/ClassLiveActivityManager.swift`) that move to the next class when one ends and are fully updated or ended by the app ([[class-schedule]]).
+- Saved searches (`UMDEvents/Models/SavedSearch.swift`, `UMDEvents/Views/SavedSearchesView.swift`) with optional refresh alerts in [[refresh-pipeline]] and [[notifications]], suppressing initial backlogs and deduplicating overlapping matches.
+- Personalized Morning Brief (`UMDEvents/AI/MorningBrief.swift`, `UMDEvents/Fetching/CampusWeather.swift`) combining today’s classes, saved events, campus headlines and Open-Meteo weather, remaining usable offline and without Apple Intelligence ([[daily-brief]]).
+
+All 159 Swift Testing cases pass in the iOS 27.3 simulator. Live Activities were checked on the simulator's Lock Screen and Dynamic Island. Their behavior on a real iPhone, background Live Activity updates, and on-device Apple Intelligence brief generation remain device-only checks ([[testing-and-debugging]]).

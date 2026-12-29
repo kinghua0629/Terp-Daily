@@ -44,6 +44,20 @@ enum Notifier {
         await postEach(items, thread: "umd-alerts", prefix: "alert|")
     }
 
+    static func postSavedSearchMatches(_ items: [NotificationItem]) async {
+        guard let first = items.first else { return }
+        if items.count == 1 {
+            await postEach([first], thread: "umd-saved-searches", prefix: "search|")
+            return
+        }
+        let content = UNMutableNotificationContent()
+        content.threadIdentifier = "umd-saved-searches"
+        content.sound = .default
+        content.title = String(localized: "\(items.count) new saved search matches")
+        content.body = items.prefix(3).map { "• \($0.title)" }.joined(separator: "\n")
+        await add(content)
+    }
+
     private static func postEach(_ items: [NotificationItem], thread: String, prefix: String) async {
         for item in items {
             let content = UNMutableNotificationContent()

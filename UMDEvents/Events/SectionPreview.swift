@@ -8,12 +8,18 @@ struct SectionPreview {
         /// Negative for overlap, zero for touching meetings.
         var gap: TimeInterval { max(candidate.start, other.start).timeIntervalSince(min(candidate.end, other.end)) }
         var id: String { "\(candidate.kind)|\(other.kind)|\(other.title)|\(gap < 0)" }
+        var transfer: ClassTransfer? {
+            guard gap >= 0 else { return nil }
+            return ClassTransfer.between(candidate, other)
+        }
     }
 
     let previous: ClassSection?
     let exam: FinalExam?
     let noFinal: Bool
     let findings: [Finding]
+    /// Cross-building transfers with a 15–30 min gap that may still be tight once walking time is resolved.
+    let crossBuildingTransfers: [Finding]
     let unknown: [String]
 
     init(
@@ -48,21 +54,32 @@ struct SectionPreview {
 
         // Show one example per recurring conflict and the tightest transfer per course.
         var examples: [String: Finding] = [:]
+        var widerExamples: [String: Finding] = [:]
         for block in proposed {
             for other in existing
-            where block.start < other.end.addingTimeInterval(900)
-                && other.start < block.end.addingTimeInterval(900)
+            where block.start < other.end.addingTimeInterval(1800)
+                && other.start < block.end.addingTimeInterval(1800)
             {
                 let finding = Finding(candidate: block, other: other)
-                if let seen = examples[finding.id],
-                    finding.gap >= 0 ? seen.gap <= finding.gap : seen.candidate.start <= block.start
+                if finding.gap < 900 {
+                    if let seen = examples[finding.id],
+                        finding.gap >= 0 ? seen.gap <= finding.gap : seen.candidate.start <= block.start
+                    {
+                        continue
+                    }
+                    examples[finding.id] = finding
+                } else if let transfer = finding.transfer,
+                    let from = transfer.fromBuilding, let to = transfer.toBuilding, from.id != to.id
                 {
-                    continue
+                    if let seen = widerExamples[finding.id], seen.gap <= finding.gap { continue }
+                    widerExamples[finding.id] = finding
                 }
-                examples[finding.id] = finding
             }
         }
         findings = examples.values.sorted { ($0.candidate.start, $0.id) < ($1.candidate.start, $1.id) }
+        crossBuildingTransfers = widerExamples.values
+            .filter { examples[$0.id] == nil }
+            .sorted { ($0.candidate.start, $0.id) < ($1.candidate.start, $1.id) }
     }
 }
 

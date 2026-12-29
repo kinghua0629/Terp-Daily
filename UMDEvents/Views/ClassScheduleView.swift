@@ -38,6 +38,19 @@ struct ClassScheduleView: View {
                 if let check { ClassCheckResults(check: check, update: update, keep: dismissChange) }
 
                 Section {
+                    Toggle("Class Live Activity", systemImage: "platter.filled.top.iphone", isOn: $settings.liveActivitiesEnabled)
+                    if settings.liveActivitiesEnabled, !ClassLiveActivityManager.areActivitiesEnabled {
+                        Text("Live Activities are turned off for Terp Daily in iOS Settings.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("Live Activity")
+                } footer: {
+                    Text("Shows your current class, time remaining and next classroom on the Lock Screen and Dynamic Island. Moves to the next class by itself and catches up fully when you open the app.")
+                }
+
+                Section {
                     ExamRows(classes: settings.classes, corrections: settings.examCorrections)
                     Picker("Remind Me", selection: $settings.examReminderLead) {
                         ForEach(ReminderDays.allCases) { Text($0.title).tag($0.rawValue) }
@@ -114,9 +127,12 @@ struct ClassScheduleView: View {
             grade = nil
             message = nil
         }
-        .onChange(of: settings.classes) { _, _ in Task { await environment.syncReminders() } }
-        .onChange(of: settings.examCorrections) { _, _ in Task { await environment.syncReminders() } }
+        .onChange(of: settings.classes) { _, _ in Task { await environment.syncReminders(allowLiveActivityStart: true) } }
+        .onChange(of: settings.examCorrections) { _, _ in Task { await environment.syncReminders(allowLiveActivityStart: true) } }
         .onChange(of: settings.examReminderLead) { _, _ in Task { await environment.syncReminders() } }
+        .onChange(of: settings.liveActivitiesEnabled) { _, _ in
+            Task { await ClassLiveActivityManager.sync(settings: settings, allowStart: true) }
+        }
     }
 
     private func isAdded(_ section: ClassSection) -> Bool { settings.classes.contains { $0.id == section.id } }

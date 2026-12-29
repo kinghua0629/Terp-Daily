@@ -1,12 +1,12 @@
 ---
 type: synthesis
 tags: [backlog, schedule, events]
-updated: 2026-12-28
-sources: [raw/2026-12-28-next-features.md, raw/2026-12-27-remaining-goals-request.md, raw/2026-12-28-academic-planning.md]
+updated: 2026-12-29
+sources: [raw/2026-12-28-next-features.md, raw/2026-12-27-remaining-goals-request.md, raw/2026-12-28-academic-planning.md, raw/2026-12-29-version-1-4-0-request.md]
 ---
 # Feature options after 1.2.1
 
-Proposals from reviewing `07cb11d` and [issue 8](https://github.com/kinghua0629/Terp-Daily/issues/8). The section preview and week view are implemented in v1.3.0. See [[academic-planning]] for current behavior. Invitations and saved searches remain proposals.
+Proposals from reviewing `07cb11d` and [issue 8](https://github.com/kinghua0629/Terp-Daily/issues/8). Section preview and week view are implemented in v1.3.0 ([[academic-planning]]), and saved searches with keyword alerts are implemented in v1.4.0 ([[notifications]], [[ui]]). Event invitations and chat remain for v1.5.0.
 
 ## Preview a section change
 

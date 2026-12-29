@@ -4,7 +4,7 @@
 
 Terp Daily helps University of Maryland students plan their week, find campus events between classes and read campus news. It runs on iPhones with iOS 26 or later and supports English and Simplified Chinese. Your schedule, bookmarks and GPA estimates stay on your iPhone. Apple Intelligence summaries are optional.
 
-**[New in 1.3.1](CHANGELOG.md#131-2026-12-29)** · [Plan a semester](#plan-a-semester) · [Find events](#plan-an-event) · [Run and test](#run-and-test)
+**[New in 1.4.0](CHANGELOG.md#140-2026-12-29)** · [Plan a semester](#plan-a-semester) · [Find events](#plan-an-event) · [Run and test](#run-and-test)
 
 ## Screenshots
 
@@ -22,16 +22,17 @@ Terp Daily helps University of Maryland students plan their week, find campus ev
 
 Open **More** and look under **Academic Planning**.
 
-1. **Class Schedule** — Pick a term and search for a course such as `CMSC132`. Tap a section to preview class and final exam conflicts, including gaps under 15 minutes. When switching sections, choose **Keep my exam settings** to carry over your corrections. The app asks before discarding them. Saving edits your local timetable. Register through Testudo.
+1. **Class Schedule** — Pick a term and search for a course such as `CMSC132`. Tap a section to preview class and final exam conflicts, available gaps and walking times between known campus buildings. When switching sections, choose **Keep my exam settings** to carry over your corrections. The app asks before discarding them. Opt in to **Class Live Activity** to track your current class, time remaining and next classroom on the Lock Screen and Dynamic Island. Saving edits your local timetable. Register through Testudo.
    Use **Check for Changes** to compare saved classes with current listings. Tap a class under **Final Exams** to enter a confirmed time and room.
-2. **Weekly Schedule** — Browse Monday through Sunday in Maryland time. Tap a day to focus on it or **Full Week** to see all seven days. Classes, exams, saved events and standard registration deadlines work without Calendar permission. Full access adds busy calendar entries.
+2. **Weekly Schedule** — Browse Monday through Sunday in Maryland time, with walking time estimates and tight-transfer warnings between consecutive classes. Tap a day to focus on it or **Full Week** to see all seven days. Classes, exams, saved events and standard registration deadlines work without Calendar permission. Full access adds busy calendar entries.
 3. **GPA Calculator** — Choose undergraduate or graduate, then import course names from your schedule or add them manually. Enter credits and expected grades. For a cumulative estimate, enter your previous GPA and the credits that counted toward it. Check the [Registrar’s rules](https://www.registrar.umd.edu/grades-records/grades/gpa-calculation) for repeats and eligible courses.
 4. **Term Progress** — Choose a term to see the percentage of calendar days completed, including breaks, through the last day of classes. The next break and your next known final have separate countdowns.
 
 ## Plan an event
 
 - The Today section at the top of All shows your next class, exam or saved event and suggests events that end before it, with 10 minutes free on both sides.
-- On an iPhone with Apple Intelligence, the Daily Brief below it sums up the day. Each sentence opens its story.
+- The **Morning Brief** below Today combines College Park weather (Open-Meteo), today’s classes, saved events and campus headlines. It works offline and without Apple Intelligence, using on-device AI summaries when available. Turn it off in Settings.
+- Save any query and filter combination (such as “career fair” with **Fits My Schedule**) to reopen live matches from **Search** and optionally receive deduplicated refresh alerts for new matches.
 - The app, event widget and Siri use Maryland time for events, even when you travel.
 - In Events, combine Free Food, Fits My Schedule and Saved Only. Use the filter menu for Today, Tomorrow and This Weekend. Swipe right to bookmark a listing or tap the bookmark in its details.
 - **Fits My Schedule** uses your saved classes or, with permission, your calendar. Back-to-back events and gaps under 15 minutes are flagged but still fit.

@@ -143,6 +143,7 @@ struct CampusWidgets: WidgetBundle {
     var body: some Widget {
         CampusWidget()
         NextClassWidget()
+        ClassLiveActivityWidget()
         CampusControl()
     }
 }

@@ -8,11 +8,19 @@ struct SectionPreviewView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var keepExam = false
     @State private var confirmDiscard = false
+    @State private var walkRoutes: [String: WalkRoute] = [:]
 
     var body: some View {
         let _ = environment.registrarDates
         let preview = SectionPreview(
             section, classes: settings.classes, corrections: settings.examCorrections, keepingExam: keepExam)
+        let extraTight = preview.crossBuildingTransfers.filter { finding in
+            guard var transfer = finding.transfer else { return false }
+            transfer.route = walkRoutes[transfer.id]
+            return transfer.route != nil && transfer.isTight
+        }
+        let displayedFindings = (preview.findings + extraTight)
+            .sorted { ($0.candidate.start, $0.id) < ($1.candidate.start, $1.id) }
         NavigationStack {
             List {
                 Section("Proposed Section") {
@@ -51,10 +59,20 @@ struct SectionPreviewView: View {
                     }
                 }
                 Section {
-                    ForEach(preview.findings) { issue in
+                    ForEach(displayedFindings) { issue in
                         VStack(alignment: .leading, spacing: 4) {
                             if issue.gap < 0 {
                                 Label("Time conflict", systemImage: "exclamationmark.circle.fill").foregroundStyle(.red)
+                            } else if let raw = issue.transfer {
+                                let transfer = resolved(raw)
+                                Label(
+                                    transfer.summaryText,
+                                    systemImage: transfer.tightness == .insufficient
+                                        ? "exclamationmark.triangle.fill" : "figure.walk"
+                                )
+                                .foregroundStyle(
+                                    transfer.tightness == .insufficient
+                                        ? .red : transfer.isTight ? .orange : .secondary)
                             } else {
                                 Label("Gap of \(Int(issue.gap / 60)) min", systemImage: "figure.walk").foregroundStyle(
                                     .orange)
@@ -63,7 +81,7 @@ struct SectionPreviewView: View {
                             meeting(issue.other)
                         }
                     }
-                    if preview.findings.isEmpty {
+                    if displayedFindings.isEmpty {
                         Label("No conflicts at known times", systemImage: "checkmark.circle").foregroundStyle(.green)
                     }
                     if !preview.unknown.isEmpty {
@@ -74,7 +92,7 @@ struct SectionPreviewView: View {
                     Text("Schedule Check")
                 } footer: {
                     Text(
-                        "Checks your classes and finals for this term. Gaps under 15 minutes are flagged. Saving here only changes your local schedule."
+                        "Checks your classes, finals and walking times between known campus buildings for this term. Saving here only changes your local schedule."
                     )
                 }
                 Section {
@@ -103,7 +121,17 @@ struct SectionPreviewView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
             }
+            .task(id: "\(section.id)|\(keepExam)") {
+                let transfers = (preview.findings + preview.crossBuildingTransfers).compactMap(\.transfer)
+                walkRoutes = await CampusWalkRouter.shared.resolve(transfers)
+            }
         }
+    }
+
+    private func resolved(_ transfer: ClassTransfer) -> ClassTransfer {
+        var copy = transfer
+        if let route = walkRoutes[transfer.id] { copy.route = route }
+        return copy
     }
 
     private func save() {

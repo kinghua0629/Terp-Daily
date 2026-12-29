@@ -83,7 +83,7 @@ struct ContentView: View {
             get: { !settings.hasCompletedWelcome },
             set: { _ in }
         )) { WelcomeView() }
-        .sheet(isPresented: $showSettings) { SettingsView() }
+        .sheet(isPresented: $showSettings) { SettingsView().environment(calendar) }
         .task {
             calendar.reload()
             #if DEBUG
@@ -119,6 +119,7 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             calendar.reload()
+            Task { await ClassLiveActivityManager.sync(settings: settings, allowStart: true) }
             guard environment.isStale else { return }
             Task { await environment.refresh(summarizeLimit: 10) }
         }

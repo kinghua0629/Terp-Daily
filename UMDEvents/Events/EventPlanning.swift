@@ -43,9 +43,9 @@ enum EventPlanning {
     }
 }
 
-struct Schedule {
-    struct Block {
-        enum Kind { case classMeeting, exam, calendar }
+struct Schedule: Sendable {
+    struct Block: Sendable {
+        enum Kind: Sendable { case classMeeting, exam, calendar }
 
         let start: Date
         let end: Date
@@ -56,7 +56,7 @@ struct Schedule {
         var kind = Kind.calendar
     }
 
-    enum Status: Equatable {
+    enum Status: Equatable, Sendable {
         case available
         case conflict(String)
         case shortBreak(Int)

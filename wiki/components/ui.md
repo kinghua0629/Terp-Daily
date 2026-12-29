@@ -2,14 +2,15 @@
 type: component
 tags: [component, swiftui, ui]
 updated: 2026-12-29
-sources: [raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md, raw/2026-12-29-iphone-regression.md]
+sources: [raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md, raw/2026-12-29-iphone-regression.md, raw/2026-12-29-version-1-4-0-request.md]
 ---
 # UI
 
 - `ContentView`: native `TabView`, ordered All, News, Search, Events, More. Search is a regular third tab so the system can display it centrally, rather than pinning a search-role tab to the trailing edge. More includes [[academic-planning]], Sports, Departments, [[registration-deadlines]] and the [[campus-map]]. Each tab keeps its own `NavigationStack` and path. No custom bottom navigation is drawn. Settings remains a toolbar gear. See [[bottom-tab-navigation]].
 - `FeedListView`: `@Query` per category. "All" includes events and follows saved interests; global search includes all downloaded categories regardless of interests; Events is sorted by `eventStart` ascending; the rest by
   `published` descending. All and global search mix past news with coming events, so they sort by distance from now (`Article.distance`). Disabled sources are hidden everywhere except Saved Only. AI-unavailable banner, empty/loading/no-match states, pull to refresh. Each list retains independent search and filters for source, reading status and time (7/30 days or upcoming events); global search also filters by category. Search matches all whitespace-separated terms across original/translated titles, summaries, body, source and location.
-- [[today]] sits at the top of All.
+- [[today]] sits at the top of All (showing a walking transfer hint between consecutive classes when applicable), followed by the Morning Brief ([[daily-brief]]).
+- Saved searches (`UMDEvents/Views/SavedSearchesView.swift`) can be created from any active query/filter in `FeedListView`, reopened with live counts from the Search tab or Filters menu, and managed with per-search alert toggles in Settings → Notifications → Saved Searches. `ContentView` passes `CalendarAccess` into the Settings sheet so live Fits My Schedule counts work there too.
 - `ArticleRow`: unread dot, source, ✨ when an AI summary exists, relative date (hidden when `dateIsEstimated`),
   `listTitle`, event time/location, 3-line summary, and a photo when there is one ([[story-images]]).
 - `ArticleDetailView`: title, [[translation]] button, date or event info, `SummaryCard` (AI or original, key points,
