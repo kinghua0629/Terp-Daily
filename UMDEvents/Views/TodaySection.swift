@@ -2,6 +2,7 @@ import SwiftUI
 
 /// The top of the All tab: what's next, then events that fit before it. Times are campus time.
 struct TodaySection: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppSettings.self) private var settings
     let plan: TodayPlan
     let now: Date
@@ -29,14 +30,14 @@ struct TodaySection: View {
 
     private func row(_ event: Article) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(settings.showsOriginalTitles ? event.title : event.listTitle).font(.headline).lineLimit(2)
+            Text(settings.showsOriginalTitles ? event.title : event.listTitle).font(.headline).lineLimit(typeSize.isAccessibilitySize ? nil : 2)
             HStack(spacing: 6) {
                 if event.hasFreeFood {
                     Image(systemName: "fork.knife").foregroundStyle(.green).accessibilityLabel("Free Food")
                 }
                 if let start = event.eventStart {
                     Text([TodayItemRow.time(start, until: event.eventEnd, now: now), event.location].compactMap { $0 }.joined(separator: " · "))
-                        .lineLimit(1)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                 }
             }
             .font(.subheadline)
@@ -46,6 +47,7 @@ struct TodaySection: View {
 }
 
 private struct TodayItemRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let item: TodayPlan.Item
     let now: Date
 
@@ -62,8 +64,8 @@ private struct TodayItemRow: View {
     private var label: some View {
         Label {
             VStack(alignment: .leading, spacing: 3) {
-                Text(item.title).font(.headline).lineLimit(2)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                Text(item.title).font(.headline).lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                Text(detail).font(.subheadline).foregroundStyle(.secondary).lineLimit(typeSize.isAccessibilitySize ? nil : 2)
             }
         } icon: {
             Image(systemName: symbol)

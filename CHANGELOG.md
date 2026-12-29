@@ -2,6 +2,18 @@
 
 What changed in each version of Terp Daily. Downloads and full notes are on the [releases page](https://github.com/kinghua0629/Terp-Daily/releases).
 
+## 1.3.1 (2026-12-29)
+
+### Changed
+
+- On a wide iPhone Duo display, Weekly Schedule places the date controls beside the agenda. Campus Map shows building details beside the map. Compact windows and accessibility text sizes use a single column.
+- Event photos move beside the text when there’s room. The article reader limits line length on wide screens. Regular iPhones keep their portrait layout.
+
+### Fixed
+
+- Long dates fit the weekly schedule at large text sizes. The weekday buttons scroll with the time grid so classes stay under the right day.
+- Building details scroll when space is tight, keeping Walking Directions within reach.
+
 ## 1.3.0 (2026-12-28)
 
 ### Added

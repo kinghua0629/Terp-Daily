@@ -1,8 +1,8 @@
 ---
 type: component
 tags: [component, reading, parsing]
-updated: 2026-12-26
-sources: [raw/2026-12-26-full-story-request.md]
+updated: 2026-12-29
+sources: [raw/2026-12-26-full-story-request.md, raw/2026-12-29-iphone-duo.md]
 ---
 # Full story
 
@@ -22,3 +22,5 @@ wording in the summary card, and events have no separate story, so neither gets 
 
 Tests: `UMDEventsTests/StoryTextTests.swift`. If a site changes its layout, the story falls back to the rough text; update `container` in
 `UMDEvents/Fetching/StoryText.swift`.
+
+The reader keeps a centered column on wide screens. Text can grow vertically and the translation controls stack from XX Large onward. See [[ui]].

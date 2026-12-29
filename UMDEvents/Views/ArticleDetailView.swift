@@ -99,7 +99,9 @@ struct ArticleDetailView: View {
                     }
                 }
             }
+            .frame(maxWidth: 680, alignment: .leading)
             .padding()
+            .frame(maxWidth: .infinity)
         }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -164,6 +166,7 @@ struct ArticleDetailView: View {
 }
 
 private struct TranslateButton: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let article: Article
     @Binding var showTranslation: Bool
     let isTranslating: Bool
@@ -171,7 +174,9 @@ private struct TranslateButton: View {
     let translate: () -> Void
 
     var body: some View {
-        HStack(spacing: 8) {
+        let layout = typeSize >= .xxLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        layout {
             if isTranslating {
                 ProgressView().controlSize(.small)
                 Text("Translating…").foregroundStyle(.secondary)

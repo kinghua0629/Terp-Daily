@@ -12,6 +12,7 @@ struct FeedListView: View {
     @State private var filters = FeedFilters()
 
     @State private var now = Date()
+    @State private var listWidth: CGFloat = 0
 
     private var visibleArticles: [Article] {
         let matching = articles.filter { article in
@@ -83,7 +84,7 @@ struct FeedListView: View {
             }
             ForEach(visible) { article in
                 NavigationLink(value: article.id) {
-                    ArticleRow(article: article, isLead: article.id == leadID)
+                    ArticleRow(article: article, isLead: article.id == leadID, listWidth: listWidth)
                 }
                 .swipeActions(edge: .leading) {
                     Button(article.isSaved ? "Remove Bookmark" : "Save", systemImage: article.isSaved ? "bookmark.slash" : "bookmark") {
@@ -94,6 +95,7 @@ struct FeedListView: View {
             }
         }
         .listStyle(.plain)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { listWidth = $0 }
         .modifier(TitleTranslation(articles: matching))
         .task {
             while !Task.isCancelled {
@@ -214,20 +216,24 @@ struct ArticleRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let article: Article
     var isLead = false
+    let listWidth: CGFloat
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if isLead, let url = article.imageURL {
+            let wide = listWidth >= 600 && !typeSize.isAccessibilitySize
+            if isLead, !wide, let url = article.imageURL {
                 StoryImage(url: url, style: .lead).padding(.bottom, 4)
             }
-            HStack(spacing: 6) {
+            let metadata = typeSize.isAccessibilitySize
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 6))
+            metadata {
                 if !article.isRead {
                     Circle().fill(.tint).frame(width: 8, height: 8)
                 }
                 Text(article.sourceName)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
-                Spacer()
+                if !typeSize.isAccessibilitySize { Spacer() }
                 if article.isSaved {
                     Image(systemName: "bookmark.fill").foregroundStyle(.tint).accessibilityLabel("Saved")
                 }
@@ -247,7 +253,10 @@ struct ArticleRow: View {
                 VStack(alignment: .leading, spacing: 6) { details }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 // The largest text sizes need the whole width.
-                if !isLead, !typeSize.isAccessibilitySize, let url = article.imageURL {
+                if wide, let url = article.imageURL {
+                    StoryImage(url: url, style: .lead)
+                        .frame(width: min(260, listWidth * 0.32)).padding(.leading, 16)
+                } else if !isLead, listWidth >= 370, typeSize <= .xLarge, let url = article.imageURL {
                     StoryImage(url: url, style: .thumbnail)
                 }
             }
@@ -258,7 +267,7 @@ struct ArticleRow: View {
     @ViewBuilder private var details: some View {
         Text(settings.showsOriginalTitles ? article.title : article.listTitle)
             .font(.headline)
-            .lineLimit(3)
+            .lineLimit(typeSize.isAccessibilitySize ? nil : 3)
         if let start = article.eventStart {
             if article.isCancelled {
                 Label("Event Cancelled", systemImage: "calendar.badge.minus").foregroundStyle(.red)
@@ -269,7 +278,8 @@ struct ArticleRow: View {
                 if !article.isAllDay, start <= .now, EventPlanning.end(start: start, end: article.eventEnd) > .now {
                     Label("In Progress", systemImage: "clock").font(.caption.bold()).foregroundStyle(.tint)
                 }
-                ScheduleLabel(status: article.scheduleStatus(in: calendar.schedule)).lineLimit(1)
+                ScheduleLabel(status: article.scheduleStatus(in: calendar.schedule))
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
             }
             Label {
                 Text(start.formatted(article.eventTimeFormat))
@@ -281,7 +291,7 @@ struct ArticleRow: View {
                 Label(location, systemImage: "mappin.and.ellipse")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
             }
         }
         let summary = article.displaySummary
