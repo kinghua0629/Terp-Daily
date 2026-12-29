@@ -1,8 +1,8 @@
 ---
 type: guide
 tags: [guide, testing]
-updated: 2026-12-26
-sources: [raw/2026-11-02-simulator-findings.md]
+updated: 2026-12-29
+sources: [raw/2026-11-02-simulator-findings.md, raw/2026-12-29-iphone-duo.md, raw/2026-12-29-iphone-regression.md]
 ---
 # Testing & debugging
 
@@ -39,3 +39,16 @@ sqlite3 "$(find "$(xcrun simctl get_app_container <device> com.kinghua.UMDEvents
 - The 2026-12-25 build environment could compile the iOS test bundle but could not connect to CoreSimulator. All test files ran against the matching models and services in a temporary macOS Swift package.
 - To try the class features without saving a class, pass `-classSections "<hex>"` at launch, where the hex is the JSON of `[ClassSection]`. It only lasts for that launch (UserDefaults argument domain).
 - To retake the README screenshots (`docs/screenshots/`), set the clock with `xcrun simctl status_bar <device> override --time 9:41`, launch in English with `-classSections` for sample classes (`"<5b5d>"` means none, so Today lists the week's events) and `-disabledSourceIDs` for the news sources, whose photos belong to others. The full story picture uses made-up text: change one row of a temporary simulator's store to `ZID='sample|1'` and open it with `-openArticle`, then delete the row before taking the others. Save with `simctl io <device> screenshot`, resize to 600 px wide, then run `status_bar <device> clear`. Launch arguments leave the saved settings alone.
+
+## iPhone Duo layout checks
+
+Choose an iPhone Duo simulator and run the app with `-skipNotificationPrompt`. Use `xcrun simctl io <UDID> enumerate` to find its displays. The two screens may both be listed. Capture the active screen with `xcrun simctl io <UDID> screenshot --display=<ID> /tmp/week.png`. An inactive display may produce a black capture. Powering on a second display alone did not transfer the app to it in this session.
+
+- In [[academic-planning]], jump to a teaching week, select a day, resize, then check the day, the time grid alignment and the agenda. Try Next Week and Today again.
+- In [[campus-map]], open a building with many rows. Verify the marker and Walking Directions are reachable when the card moves. Scroll inside the card at large sizes.
+- Check the Events list and [[full-story]] in both languages. Use `xcrun simctl ui <UDID> content_size accessibility-extra-extra-extra-large` for the largest text and restore the previous size afterwards. Check the system navigation controls as well as the content.
+- On 2026-12-29 the Duo outer display was checked in Simulator. Fixed-size SwiftUI containers exercised a 669 × 820 week and event list and a 951 × 560 map. Switching live between displays, sensor rotation and physical hardware remain to be verified.
+
+## Regular iPhone regression checks
+
+Run the suite with iPhone 17e and iPhone 18 Pro Max destinations. In [[academic-planning]] open Weekly Schedule in More, check that the agenda is below the date controls, then tap Next Week and Today. The date must return to the current campus day. Check that the [[campus-map]] still opens and that Events opens a detail view with a back button. Repeat with large Dynamic Type. On 2026-12-29 both simulator suites passed (148 each on iOS 27.3). The 17e passed the English navigation checks and the large-text event list inspection. The Pro Max showed the Chinese welcome and week controls. Physical rotation and iOS 26 still need separate verification.

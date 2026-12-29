@@ -96,3 +96,5 @@ Format: `[[page]]` — one-line summary.
 - `raw/2026-12-27-version-1-2-1-request.md` — request for version 1.2.1
 - `raw/2026-12-28-next-features.md` — feature review request and open items from issue 8
 - `raw/2026-12-28-academic-planning.md` — v1.3.0 feature and bug fix request
+- `raw/2026-12-29-iphone-duo.md` — iPhone Duo layout request following 1.3.0
+- `raw/2026-12-29-iphone-regression.md` — preserve the regular iPhone layout while adapting to Duo

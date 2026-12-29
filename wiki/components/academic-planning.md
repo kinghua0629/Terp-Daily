@@ -1,8 +1,8 @@
 ---
 type: component
 tags: [schedule, classes, gpa]
-updated: 2026-12-28
-sources: [raw/2026-12-28-academic-planning.md]
+updated: 2026-12-29
+sources: [raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md]
 ---
 # Academic planning
 
@@ -25,3 +25,7 @@ More groups four tools under Academic Planning. The existing Settings → Class 
 `UMDEvents/Events/GPAPlan.swift` follows the [Registrar’s grade weights and example](https://www.registrar.umd.edu/grades-records/grades/gpa-calculation). Use only applicable, graded credits. Graduate D grades carry zero points. Repeats and eligibility need manual review. Excluded rows do not count. F counts toward attempted credits. Decimal division is truncated to three places. The cumulative estimate combines previous GPA times previous GPA credits with the new quality points before truncation.
 
 `AppSettings.gpaPlan` keeps a single draft in local UserDefaults, separate from the widget and the historical PlanetTerp average. Import adds missing course names from a term. Enter credits and projected grades by hand. Clearing the draft leaves saved classes intact.
+
+## Resizing the week
+
+With room for a 320-point date panel and a 290-point agenda, the two scroll independently. Short windows and accessibility text use a single list. The weekday strip and [[ui]] time grid scroll horizontally together to keep the day columns aligned. At accessibility sizes the agenda carries the meeting times and the visual grid is hidden. VoiceOver reads the full day and its plan count. Changing the layout retains the selected day.

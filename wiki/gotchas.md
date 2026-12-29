@@ -1,8 +1,8 @@
 ---
 type: synthesis
 tags: [gotchas, lessons]
-updated: 2026-12-28
-sources: [raw/2026-11-02-simulator-findings.md, raw/2026-11-02-feed-probe.md, raw/2026-12-28-academic-planning.md]
+updated: 2026-12-29
+sources: [raw/2026-11-02-simulator-findings.md, raw/2026-11-02-feed-probe.md, raw/2026-12-28-academic-planning.md, raw/2026-12-29-iphone-duo.md]
 ---
 # Gotchas & lessons learned
 
@@ -45,3 +45,7 @@ Default expiry must leave explicitly requested past periods and saved items acce
 - Filtering in Maryland and rendering in device time put some timed events under a different day. Apply campus time to both single dates and intervals, including [[siri]] and the [[event-planning]] widget.
 - An HTTP subscription could pass form validation and fail at fetch. Require HTTPS for new feeds and upgrade older addresses without changing their IDs. HTTP-only servers still cannot be used. See [[adding-a-source]].
 - Replacing a section prunes the outgoing correction. Capture it before assigning classes, and preview the effect before saving ([[class-schedule]]).
+
+## iPhone Duo
+- [[academic-planning]] needs a single horizontal scroll area for the weekday buttons and hour grid. Scrolling the days alone can show a class under the wrong day.
+- A compact date picker clipped both ends of a long Chinese date with accessibility text. The picker gets its own line at larger sizes. Verify using the Duo simulator instructions in [[testing-and-debugging]].

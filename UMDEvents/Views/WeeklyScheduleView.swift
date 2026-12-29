@@ -8,6 +8,7 @@ struct WeeklyScheduleView: View {
     @Environment(AppEnvironment.self) private var environment
     @Environment(CalendarAccess.self) private var calendar
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Query(filter: #Predicate<Article> { $0.isSaved && $0.eventStart != nil }) private var saved: [Article]
     @State private var date: Date = .now
     @State private var selected: Date?
@@ -18,19 +19,49 @@ struct WeeklyScheduleView: View {
         let week = AcademicWeek(
             containing: date, classes: settings.classes, corrections: settings.examCorrections,
             saved: saved, calendarBlocks: busy)
-        List {
-            Section {
-                weekHeader(week)
-                HStack {
-                    Button("Full Week") { selected = nil }.disabled(selected == nil)
-                    Spacer()
-                    Text("Maryland time").foregroundStyle(.secondary)
-                    Spacer()
-                    Button("Today") {
-                        date = .now
-                        selected = AcademicTerm.campusCalendar.startOfDay(for: date)
+        GeometryReader { proxy in
+            if CampusLayout.hasRoomForSidebar(proxy.size, accessibility: typeSize.isAccessibilitySize) {
+                HStack(spacing: 0) {
+                    ScrollView {
+                        controls(week).padding()
                     }
-                }.font(.subheadline).buttonStyle(.borderless)
+                    .frame(width: CampusLayout.sidebarWidth(proxy.size.width))
+                    Divider()
+                    agenda(week)
+                }
+            } else {
+                agenda(week, includeControls: true)
+            }
+        }
+        .navigationTitle("Weekly Schedule")
+        .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: week.window, initial: true) { _, _ in reload() }
+        .onChange(of: calendar.hasCalendarAccess) { _, _ in reload() }
+        .onChange(of: scenePhase) { _, phase in if phase == .active { reload() } }
+        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged)) { _ in reload() }
+    }
+
+    private func controls(_ week: AcademicWeek) -> some View {
+        VStack(spacing: 12) {
+            weekHeader(week)
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout())
+            layout {
+                Button("Full Week") { selected = nil }.disabled(selected == nil)
+                if !typeSize.isAccessibilitySize { Spacer() }
+                Text("Maryland time").foregroundStyle(.secondary)
+                if !typeSize.isAccessibilitySize { Spacer() }
+                Button("Today") {
+                    date = .now
+                    selected = AcademicTerm.campusCalendar.startOfDay(for: date)
+                }
+            }.font(.subheadline).buttonStyle(.borderless)
+        }
+    }
+
+    private func agenda(_ week: AcademicWeek, includeControls: Bool = false) -> some View {
+        List {
+            if includeControls {
+                Section { controls(week) }
             }
             let visible = week.days.filter { selected == nil ? !$0.entries.isEmpty : $0.id == selected }
             if visible.isEmpty {
@@ -62,64 +93,95 @@ struct WeeklyScheduleView: View {
                 )
             }
         }
-        .navigationTitle("Weekly Schedule")
-        .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: week.window, initial: true) { _, _ in reload() }
-        .onChange(of: calendar.hasCalendarAccess) { _, _ in reload() }
-        .onChange(of: scenePhase) { _, phase in if phase == .active { reload() } }
-        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged)) { _ in reload() }
     }
 
     private func reload() {
         busy = calendar.busyBlocks(in: AcademicWeek.range(containing: date))
     }
 
-    private func weekHeader(_ week: AcademicWeek) -> some View {
-        let showHours = week.days.contains { $0.entries.contains { !$0.allDay } }
-        return VStack(spacing: 12) {
-            HStack {
-                Button("Previous week", systemImage: "chevron.left") { shift(-7) }
-                Spacer()
-                DatePicker(
-                    "Jump to date",
-                    selection: Binding(
-                        get: { date },
-                        set: {
-                            date = $0
-                            selected = AcademicTerm.campusCalendar.startOfDay(for: $0)
-                        }), displayedComponents: .date
-                )
-                .environment(\.timeZone, ICalParser.defaultTimeZone)
-                .labelsHidden().fixedSize()
-                Spacer()
-                Button("Next week", systemImage: "chevron.right") { shift(7) }
-            }.labelStyle(.iconOnly).buttonStyle(.borderless)
-            HStack(spacing: 0) {
-                ForEach(week.days) { day in
-                    let active = selected == day.id
-                    let today = AcademicTerm.campusCalendar.isDate(day.id, inSameDayAs: .now)
-                    Button {
-                        selected = active ? nil : day.id
-                        date = day.id
-                    } label: {
-                        VStack(spacing: 6) {
-                            Text(day.id.formatted(.dateTime.weekday(.narrow).onCampus)).font(.caption)
-                            Text(verbatim: String(AcademicTerm.campusCalendar.component(.day, from: day.id))).font(
-                                .headline)
-                            Circle().frame(width: 5, height: 5).opacity(day.entries.isEmpty ? 0 : 1)
-                        }
-                        .frame(maxWidth: .infinity).padding(.vertical, 8)
-                        .foregroundStyle(active ? Color.white : today ? Color.accentColor : Color.primary)
-                        .background(active ? Color.accentColor : Color.clear, in: .capsule)
-                    }
-                    .accessibilityLabel(day.id.formatted(.dateTime.weekday(.wide).month().day().onCampus))
-                    .accessibilityAddTraits(active ? .isSelected : [])
-                }
-            }.buttonStyle(.plain).dynamicTypeSize(...DynamicTypeSize.xxLarge)
-                .padding(.leading, showHours ? 34 : 0)
-            if showHours {
-                WeekTimeline(week: week, selected: selected)
+    private var datePicker: some View {
+        DatePicker(
+            "Jump to date",
+            selection: Binding(
+                get: { date },
+                set: {
+                    date = $0
+                    selected = AcademicTerm.campusCalendar.startOfDay(for: $0)
+                }), displayedComponents: .date
+        )
+        .environment(\.timeZone, ICalParser.defaultTimeZone)
+        // Keep the localized compact date within the row. The selected day also appears in the agenda.
+        .labelsHidden()
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .fixedSize()
+    }
+
+    private func weekNavigation(inline: Bool) -> some View {
+        HStack(spacing: 12) {
+            Button {
+                shift(-7)
+            } label: {
+                Label("Previous week", systemImage: "chevron.left").frame(minWidth: 44, minHeight: 44)
             }
+            if inline { datePicker } else { Spacer() }
+            Button {
+                shift(7)
+            } label: {
+                Label("Next week", systemImage: "chevron.right").frame(minWidth: 44, minHeight: 44)
+            }
+        }.labelStyle(.iconOnly).buttonStyle(.borderless)
+    }
+
+    private func weekHeader(_ week: AcademicWeek) -> some View {
+        let showHours = !typeSize.isAccessibilitySize && week.days.contains { $0.entries.contains { !$0.allDay } }
+        return VStack(spacing: 12) {
+            ViewThatFits(in: .horizontal) {
+                if typeSize < .xxLarge {
+                    weekNavigation(inline: true).fixedSize(horizontal: true, vertical: false)
+                }
+                VStack {
+                    datePicker
+                    weekNavigation(inline: false)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            ScrollView(.horizontal) {
+                VStack(spacing: 12) {
+                    HStack(spacing: 0) {
+                        ForEach(week.days) { day in
+                            let active = selected == day.id
+                            let today = AcademicTerm.campusCalendar.isDate(day.id, inSameDayAs: .now)
+                            Button {
+                                selected = active ? nil : day.id
+                                date = day.id
+                            } label: {
+                                VStack(spacing: 6) {
+                                    Text(day.id.formatted(.dateTime.weekday(.narrow).onCampus)).font(.caption)
+                                    Text(verbatim: String(AcademicTerm.campusCalendar.component(.day, from: day.id)))
+                                        .font(
+                                            .headline)
+                                    Circle().frame(width: 5, height: 5).opacity(day.entries.isEmpty ? 0 : 1)
+                                }
+                                .frame(minWidth: 36, maxWidth: .infinity).padding(.vertical, 8)
+                                .foregroundStyle(active ? Color.white : today ? Color.accentColor : Color.primary)
+                                .background(active ? Color.accentColor : Color.clear, in: .capsule)
+                            }
+                            .accessibilityLabel(day.id.formatted(.dateTime.weekday(.wide).month().day().onCampus))
+                            .accessibilityValue(
+                                day.entries.isEmpty ? Text("No plans") : Text(day.entries.count, format: .number)
+                            )
+                            .accessibilityAddTraits(active ? .isSelected : [])
+                        }
+                    }.buttonStyle(.plain).dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                        .padding(.leading, showHours ? 34 : 0)
+                    if showHours {
+                        WeekTimeline(week: week, selected: selected)
+                    }
+                }
+                .containerRelativeFrame(.horizontal) { length, _ in
+                    CampusLayout.weekWidth(available: length, timeline: showHours)
+                }
+            }.scrollBounceBehavior(.basedOnSize)
         }.padding(.vertical, 4)
     }
 
@@ -133,6 +195,7 @@ struct WeeklyScheduleView: View {
 
 @MainActor
 private struct WeekEntryRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let entry: AcademicWeek.Entry
 
     var body: some View {
@@ -153,7 +216,10 @@ private struct WeekEntryRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(entry.title).font(.headline)
                 if entry.kind != .deadline {
-                    HStack {
+                    let layout =
+                        typeSize.isAccessibilitySize
+                        ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
+                    layout {
                         if entry.allDay { Text("All day") } else { Text(time) }
                         if entry.estimated { Text("Estimated").foregroundStyle(.secondary) }
                     }.font(.subheadline)
@@ -190,7 +256,7 @@ extension AcademicWeek.Entry {
     }
 }
 
-/// Compact, time-proportional overview. All entries have full labels in the accessible agenda below.
+/// Compact, time-proportional overview. All entries have full labels in the accessible agenda.
 @MainActor
 private struct WeekTimeline: View {
     let week: AcademicWeek

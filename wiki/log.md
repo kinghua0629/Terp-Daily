@@ -128,3 +128,9 @@ Compared issue 8 with the app and [[improvement-backlog]]. Recorded four [[next-
 
 ## [2026-12-28] change | Academic planning in 1.3.0
 Added [[academic-planning]] in More and a preview before changing the [[class-schedule]]. Discarding manual exam settings requires confirmation. Timed events use Maryland time across [[event-planning]] and [[siri]]. Old HTTP subscriptions upgrade to HTTPS with the same IDs. App and widget are 1.3.0 (build 5). The 143 simulator tests passed, including 13 new tests. Checked a Spring 2027 CMSC132 section, the agenda and deadlines, term progress and GPA inputs in the simulator. The weekly screenshot is in `docs/screenshots/week.png`. Live personal calendars and notification delivery still need device checks.
+
+## [2026-12-29] change | Adaptive layouts on iPhone Duo
+Enabled both iPhone landscape orientations. The [[academic-planning]] date selector and [[campus-map]] details use side panels in wide windows. Updated [[ui]] feed rows, Today and the [[full-story]] reading column. The Duo simulator exposed clipping in the large Chinese date picker. Fixed it and retested in Simplified Chinese at the largest accessibility size. See [[gotchas]] and [[testing-and-debugging]] for display limitations.
+
+## [2026-12-29] change | Keep regular iPhones in portrait
+Scoped landscape support to expanded displays through the app delegate. Added portrait and resizing regression cases to CampusLayoutTests. The entire suite passed on iPhone 17e and iPhone 18 Pro Max (148 tests each). Checked week switching and Today, event list and detail, the campus map and large text on the 17e. Checked the Simplified Chinese welcome and weekly schedule on Pro Max. See [[ui]] and [[testing-and-debugging]].

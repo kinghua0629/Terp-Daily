@@ -17,6 +17,7 @@ struct CampusMapView: View {
         latitudinalMeters: 1400, longitudinalMeters: 1300)
 
     @Environment(AppSettings.self) private var settings
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var camera: MapCameraPosition
     @State private var selection: String?
     @State private var filter: Filter = .kind(.academic)
@@ -59,17 +60,21 @@ struct CampusMapView: View {
     }
 
     var body: some View {
-        Map(position: $camera, selection: $selection) {
-            ForEach(visible) { building in
-                marker(building).tint(building.kind.color).tag(building.id)
-            }
-        }
-        // Our own markers already name the buildings.
-        .mapStyle(.standard(pointsOfInterest: .excludingAll))
-        .safeAreaInset(edge: .bottom) {
-            if let selected, searchText.isEmpty {
-                BuildingCard(building: selected, classes: classes[selected.id] ?? [])
-            }
+        GeometryReader { proxy in
+            let side = CampusLayout.hasRoomForSidebar(proxy.size, accessibility: typeSize.isAccessibilitySize)
+            campusMap
+                .safeAreaInset(edge: .trailing, spacing: 0) {
+                    if side, let selected, searchText.isEmpty {
+                        BuildingCard(building: selected, classes: classes[selected.id] ?? [], maxHeight: proxy.size.height)
+                            .frame(width: CampusLayout.sidebarWidth(proxy.size.width))
+                    }
+                }
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if !side, let selected, searchText.isEmpty {
+                        BuildingCard(building: selected, classes: classes[selected.id] ?? [],
+                                     maxHeight: CampusLayout.mapCardHeight(proxy.size.height))
+                    }
+                }
         }
         .overlay {
             if !searchText.isEmpty { results }
@@ -112,6 +117,16 @@ struct CampusMapView: View {
         }
     }
 
+    private var campusMap: some View {
+        Map(position: $camera, selection: $selection) {
+            ForEach(visible) { building in
+                marker(building).tint(building.kind.color).tag(building.id)
+            }
+        }
+        // Our own markers already name the buildings.
+        .mapStyle(.standard(pointsOfInterest: .excludingAll))
+    }
+
     @ViewBuilder private var results: some View {
         let found = CampusBuilding.search(searchText)
         List(found) { building in
@@ -151,14 +166,36 @@ struct CampusMapView: View {
 private struct BuildingCard: View {
     let building: CampusBuilding
     let classes: [ClassSection]
+    let maxHeight: CGFloat
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var hours: LibraryHours?
     @State private var isLoading = false
 
     var body: some View {
+        ViewThatFits(in: .vertical) {
+            details.fixedSize(horizontal: false, vertical: true)
+            ScrollView { details }
+                .frame(height: max(0, maxHeight - 8))
+                .id(building.id)
+        }
+        .background(.regularMaterial, in: .rect(cornerRadius: 20))
+        .padding(.horizontal)
+        .padding(.bottom, 8)
+        .task(id: building.id) {
+            guard LibraryHours.hasLibrary(building) else { return }
+            isLoading = hours == nil
+            hours = await LibraryHours.today()
+            isLoading = false
+        }
+    }
+
+    private var details: some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(alignment: .leading, spacing: 3) {
                 Text(building.name).font(.headline)
-                HStack(spacing: 6) {
+                let layout = typeSize.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout(spacing: 6))
+                layout {
                     Label { Text(building.kind.title) } icon: { Image(systemName: building.kind.symbol) }
                         .foregroundStyle(building.kind.color)
                     if !building.code.isEmpty { Text(verbatim: "· \(building.code)") }
@@ -181,15 +218,6 @@ private struct BuildingCard: View {
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial, in: .rect(cornerRadius: 20))
-        .padding(.horizontal)
-        .padding(.bottom, 8)
-        .task(id: building.id) {
-            guard LibraryHours.hasLibrary(building) else { return }
-            isLoading = hours == nil
-            hours = await LibraryHours.today()
-            isLoading = false
-        }
     }
 
     private var libraryHours: some View {
